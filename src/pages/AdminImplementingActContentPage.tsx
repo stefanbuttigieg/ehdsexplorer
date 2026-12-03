@@ -50,6 +50,17 @@ function IAFootnoteSection({ type, parentId }: { type: "article" | "recital"; pa
 }
 import { Progress } from "@/components/ui/progress";
 
+/** Upload a figure for implementing act text to public storage and return its URL. */
+async function uploadIAFigure(file: File): Promise<string> {
+  if (!/^image\/(png|jpeg|webp|gif)$/.test(file.type)) throw new Error("Please choose a PNG, JPEG, WebP or GIF image.");
+  if (file.size > 5 * 1024 * 1024) throw new Error("Images must be 5 MB or smaller.");
+  const ext = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
+  const path = `ia-figures/${crypto.randomUUID()}.${ext}`;
+  const { error } = await supabase.storage.from("resources").upload(path, file, { contentType: file.type });
+  if (error) throw new Error(`Image upload failed: ${error.message}`);
+  return supabase.storage.from("resources").getPublicUrl(path).data.publicUrl;
+}
+
 const AdminImplementingActContentPage = () => {
   const { id } = useParams();
   const queryClient = useQueryClient();
@@ -687,6 +698,7 @@ const AdminImplementingActContentPage = () => {
                         <MarkdownEditor
                           value={newArticle.content}
                           onChange={(v) => setNewArticle({ ...newArticle, content: v })}
+                        onUploadImage={uploadIAFigure}
                         />
                       </div>
                       <Button onClick={() => addArticleMutation.mutate(newArticle)} disabled={addArticleMutation.isPending}>
@@ -786,6 +798,7 @@ const AdminImplementingActContentPage = () => {
                       <MarkdownEditor
                         value={editingArticle.content}
                         onChange={(v) => setEditingArticle({ ...editingArticle, content: v })}
+                        onUploadImage={uploadIAFigure}
                       />
                     </div>
                     <IAFootnoteSection type="article" parentId={editingArticle.id} />
@@ -832,6 +845,7 @@ const AdminImplementingActContentPage = () => {
                         <MarkdownEditor
                           value={newRecital.content}
                           onChange={(v) => setNewRecital({ ...newRecital, content: v })}
+                        onUploadImage={uploadIAFigure}
                         />
                       </div>
                       <Button onClick={() => addRecitalMutation.mutate(newRecital)} disabled={addRecitalMutation.isPending}>
@@ -898,6 +912,7 @@ const AdminImplementingActContentPage = () => {
                       <MarkdownEditor
                         value={editingRecital.content}
                         onChange={(v) => setEditingRecital({ ...editingRecital, content: v })}
+                        onUploadImage={uploadIAFigure}
                       />
                     </div>
                     <IAFootnoteSection type="recital" parentId={editingRecital.id} />

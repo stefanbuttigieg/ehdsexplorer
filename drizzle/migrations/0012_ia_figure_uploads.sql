@@ -1,0 +1,3 @@
+CREATE POLICY "Editors upload IA figures" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'resources' AND (storage.foldername(name))[1] = 'ia-figures' AND public.is_admin_or_editor(auth.uid()));
+CREATE POLICY "Editors update IA figures" ON storage.objects FOR UPDATE TO authenticated USING (bucket_id = 'resources' AND (storage.foldername(name))[1] = 'ia-figures' AND public.is_admin_or_editor(auth.uid())) WITH CHECK (bucket_id = 'resources' AND (storage.foldername(name))[1] = 'ia-figures' AND public.is_admin_or_editor(auth.uid()));
+CREATE POLICY "Editors delete IA figures" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'resources' AND (storage.foldername(name))[1] = 'ia-figures' AND public.is_admin_or_editor(auth.uid()));

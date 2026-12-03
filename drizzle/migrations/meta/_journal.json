@@ -85,6 +85,13 @@
       "when": 1795776069947,
       "tag": "0011_preserve_ia_rows_on_column_key_change",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796288876990,
+      "tag": "0012_ia_figure_uploads",
+      "breakpoints": true
     }
   ]
 }

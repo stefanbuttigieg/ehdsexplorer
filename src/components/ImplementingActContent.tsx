@@ -18,10 +18,20 @@ import { AnnotatedContent } from "@/components/AnnotatedContent";
 import { useFootnotesByIAArticle, useFootnotesByIARecital } from "@/hooks/useFootnotes";
 import ContentWithFootnotes from "@/components/ContentWithFootnotes";
 import FootnotesSection from "@/components/FootnotesSection";
+import RichLegalContent from "@/components/RichLegalContent";
+import { hasRichLegalContent } from "@/lib/rich-legal-content";
 
 /** Inline wrapper: fetches & renders footnotes for a single IA article */
 function IAArticleFootnotes({ articleId, content }: { articleId: string; content: string }) {
   const { data: footnotes = [] } = useFootnotesByIAArticle(articleId);
+  if (hasRichLegalContent(content)) {
+    return (
+      <div className="space-y-4">
+        <RichLegalContent content={content} />
+        {footnotes.length > 0 && <FootnotesSection footnotes={footnotes} />}
+      </div>
+    );
+  }
   if (footnotes.length === 0) return <div className="whitespace-pre-wrap legal-text">{content}</div>;
   return (
     <div className="space-y-4">
@@ -34,6 +44,14 @@ function IAArticleFootnotes({ articleId, content }: { articleId: string; content
 /** Inline wrapper: fetches & renders footnotes for a single IA recital */
 function IARecitalFootnotes({ recitalId, content }: { recitalId: string; content: string }) {
   const { data: footnotes = [] } = useFootnotesByIARecital(recitalId);
+  if (hasRichLegalContent(content)) {
+    return (
+      <div className="space-y-4">
+        <RichLegalContent content={content} />
+        {footnotes.length > 0 && <FootnotesSection footnotes={footnotes} />}
+      </div>
+    );
+  }
   if (footnotes.length === 0) return <div className="whitespace-pre-wrap legal-text">{content}</div>;
   return (
     <div className="space-y-4">

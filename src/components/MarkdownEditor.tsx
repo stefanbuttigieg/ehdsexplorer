@@ -1,5 +1,8 @@
 import { useState, useRef, useCallback } from 'react';
-import { Eye, Edit2, Bold, Italic, Heading1, Heading2, Heading3, List, ListOrdered, Link, Quote, Table2 } from 'lucide-react';
+import { Eye, Edit2, Bold, Italic, Heading1, Heading2, Heading3, List, ListOrdered, Link, Quote, Table2, ImagePlus, Sigma, Loader2 } from 'lucide-react';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
+import 'katex/dist/katex.min.css';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -58,6 +61,8 @@ interface MarkdownEditorProps {
   onChange: (value: string) => void;
   rows?: number;
   placeholder?: string;
+  /** When provided, shows Image and Equation buttons; returns the public URL of the uploaded image. */
+  onUploadImage?: (file: File) => Promise<string>;
 }
 
 interface ToolbarButton {
@@ -67,8 +72,10 @@ interface ToolbarButton {
   shortcut?: string;
 }
 
-const MarkdownEditor = ({ value, onChange, rows = 16, placeholder }: MarkdownEditorProps) => {
+const MarkdownEditor = ({ value, onChange, rows = 16, placeholder, onUploadImage }: MarkdownEditorProps) => {
   const [activeTab, setActiveTab] = useState<string>('write');
+  const [uploading, setUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const insertText = useCallback((before: string, after: string = '', placeholder: string = '') => {
@@ -189,7 +196,36 @@ const MarkdownEditor = ({ value, onChange, rows = 16, placeholder }: MarkdownEdi
       label: 'Insert Table',
       action: insertTable,
     },
+    ...(onUploadImage ? ([
+      'separator',
+      {
+        icon: uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImagePlus className="h-4 w-4" />,
+        label: 'Insert Image / Figure',
+        action: () => fileInputRef.current?.click(),
+      },
+      {
+        icon: <Sigma className="h-4 w-4" />,
+        label: 'Insert Equation (LaTeX)',
+        action: () => insertText('\n$$\n', '\n$$\n', '\\text{Total Score} = \\sum_{i=1}^{D} W_i'),
+      },
+    ] as (ToolbarButton | 'separator')[]) : []),
   ];
+
+  const handleImageFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file || !onUploadImage) return;
+    setUploading(true);
+    try {
+      const url = await onUploadImage(file);
+      const caption = file.name.replace(/\.[^.]+$/, '').replace(/[[\]]/g, '');
+      insertText(`\n![${caption}](${url})\n`, '', '');
+    } catch (err) {
+      alert(err instanceof Error ? err.message : 'Image upload failed');
+    } finally {
+      setUploading(false);
+    }
+  };
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.ctrlKey || e.metaKey) {
@@ -244,6 +280,9 @@ const MarkdownEditor = ({ value, onChange, rows = 16, placeholder }: MarkdownEdi
           )}
         </div>
         
+        {onUploadImage && (
+          <input ref={fileInputRef} type="file" accept="image/png,image/jpeg,image/webp,image/gif" className="hidden" onChange={handleImageFile} />
+        )}
         {activeTab === 'write' && (
           <div className="bg-muted/30 border-b px-2 py-1 flex items-center gap-0.5 flex-wrap">
             {toolbarButtons.map((item, index) => {
@@ -292,7 +331,7 @@ const MarkdownEditor = ({ value, onChange, rows = 16, placeholder }: MarkdownEdi
             style={{ minHeight: `${rows * 1.5}rem` }}
           >
             {value ? (
-              <ReactMarkdown remarkPlugins={[remarkBreaks, remarkGfm]}>{fixNumberedLists(value)}</ReactMarkdown>
+              <ReactMarkdown remarkPlugins={[remarkBreaks, remarkGfm, remarkMath]} rehypePlugins={[rehypeKatex]}>{fixNumberedLists(value)}</ReactMarkdown>
             ) : (
               <p className="text-muted-foreground italic">Nothing to preview</p>
             )}

@@ -142,6 +142,18 @@ export default function ToolsHubPage() {
             <div className="grid sm:grid-cols-3 gap-4">
               <Card className="hover:border-primary/40 transition-colors">
                 <CardContent className="py-5 flex items-center gap-3">
+                  <ClipboardCheck className="h-5 w-5 text-primary shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <h3 className="font-medium text-sm">Data Quality and Utility Label</h3>
+                    <p className="text-xs text-muted-foreground">Simulate the draft Art. 78 label</p>
+                  </div>
+                  <Button variant="ghost" size="icon" asChild>
+                    <Link to="/tools/data-quality-label" aria-label="Data Quality and Utility Label"><ArrowRight className="h-4 w-4" /></Link>
+                  </Button>
+                </CardContent>
+              </Card>
+              <Card className="hover:border-primary/40 transition-colors">
+                <CardContent className="py-5 flex items-center gap-3">
                   <BookOpen className="h-5 w-5 text-primary shrink-0" />
                   <div className="flex-1 min-w-0">
                     <h3 className="font-medium text-sm">Full Checklist</h3>

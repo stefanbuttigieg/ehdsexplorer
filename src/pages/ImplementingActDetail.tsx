@@ -115,6 +115,11 @@ const ImplementingActDetail = () => {
             <h1 className="text-xl sm:text-3xl font-bold font-serif break-words">{act.title}</h1>
           </div>
           <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap sm:shrink-0">
+            {act.id === "art-78" && (
+              <Button size="sm" asChild>
+                <Link to="/tools/data-quality-label">Try the label simulator</Link>
+              </Button>
+            )}
             <CompareButton
               item={{
                 id: act.id,

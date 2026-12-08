@@ -127,6 +127,7 @@ const AdminSEOPage = lazy(() => import("./pages/AdminSEOPage"));
 const AdminSecuritySettingsPage = lazy(() => import("./pages/AdminSecuritySettingsPage"));
 const AdminTranslationImportPage = lazy(() => import("./pages/AdminTranslationImportPage"));
 const ToolsHubPage = lazy(() => import("./pages/ToolsHubPage"));
+const DqulLabelPage = lazy(() => import("./pages/DqulLabelPage"));
 const AdminToolkitQuestionsPage = lazy(() => import("./pages/AdminToolkitQuestionsPage"));
 const AdminAISettingsPage = lazy(() => import("./pages/AdminAISettingsPage"));
 const WhoAmIGamePage = lazy(() => import("./pages/WhoAmIGamePage"));
@@ -247,6 +248,7 @@ const App = () => (
             <Route path="/scenario-finder" element={<ScenarioFinderPage />} />
             <Route path="/topic-index" element={<TopicIndexPage />} />
             <Route path="/tools" element={<ToolsHubPage />} />
+            <Route path="/tools/data-quality-label" element={<DqulLabelPage />} />
             <Route path="/leaderboard" element={<LeaderboardPage />} />
             <Route path="/article-dependencies" element={<ArticleDependencyGraphPage />} />
             <Route path="/content-network" element={<ContentNetworkPage />} />

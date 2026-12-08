@@ -10,6 +10,11 @@ import {
   renderLabelSvg, SAMPLE_STATE, starRating, toJson, type DqulState, type LevelDimension,
 } from '@/lib/dqul/dqul';
 
+/** Form order follows Annex I numbering; the label ring keeps the Annex III figure order. */
+const FORM_CATEGORIES = CATEGORIES
+  .map((c) => ({ ...c, dimensions: [...c.dimensions].sort((a, b) => a.no - b.no) }))
+  .sort((a, b) => a.dimensions[0].no - b.dimensions[0].no);
+
 const save = (blob: Blob, name: string) => {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -100,7 +105,7 @@ export function DqulLabelTool() {
               Total = Σ dimensions (Σ metrics option ÷ (options − 1) × metric weight) × dimension weight.
             </CardContent>
           </Card>
-          {CATEGORIES.map((c) => (
+          {FORM_CATEGORIES.map((c) => (
             <Card key={c.key}>
               <CardHeader className="pb-2">
                 <CardTitle className="flex items-center gap-2 text-lg">

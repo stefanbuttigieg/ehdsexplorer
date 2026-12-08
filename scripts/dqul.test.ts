@@ -40,3 +40,14 @@ describe('DQUL', () => {
     expect(svg).toContain('SIMULATION');
   });
 });
+
+describe('inner ring categories', () => {
+  it('are the sum of dimension contributions and add up to the total', () => {
+    const all = (v: number) => Object.fromEntries(CATEGORIES.flatMap((c) => c.dimensions.flatMap((d) => d.metrics.map((mt) => [metricId(d, mt), v ? mt.options.length - 1 : 0]))));
+    const full = computeScores(all(1));
+    expect(full.categories).toEqual({ access: 9, coverage: 13, documentation: 24, technical: 54 });
+    const s = computeScores(SAMPLE_STATE.answers);
+    const sum = Object.values(s.categories).reduce((a, b) => a + b, 0);
+    expect(sum).toBeCloseTo(s.total, 9);
+  });
+});

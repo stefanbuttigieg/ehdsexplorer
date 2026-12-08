@@ -73,7 +73,7 @@ export function DqulLabelTool() {
       <Alert>
         <AlertDescription>
           Simulation based on the draft act under Article 78, which may change before adoption. Example values are invented.
-          {' '}Scores follow the Annex II formula using the Annex I options and weights. The draft does not define category scores; they are shown as the weighted average of their dimensions.
+          {' '}Scores follow the Annex II formula using the Annex I options and weights. The draft does not define category scores; each is shown as the sum of its dimensions' contributions to the total, so the four inner-ring values add up to the total score.
         </AlertDescription>
       </Alert>
       <div className="grid gap-6 lg:grid-cols-2">

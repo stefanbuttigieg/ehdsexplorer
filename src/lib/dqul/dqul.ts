@@ -94,21 +94,22 @@ const pick = (a: Record<string, number>, key: string, max: number) => {
 
 /**
  * Annex II A: Total = Σ_i (Σ_j O_ij/(K_ij−1) · W_ij/100) · W_i/100, as 0–100 %.
- * Category scores (not defined in the draft) are the dimension-weighted average within the category.
+ * Category scores (not defined in the draft) are the sum of their dimensions' contributions to the total,
+ * so the four inner-ring values add up to the total score.
  */
 export function computeScores(answers: Record<string, number>): DqulScores {
   const dimensions: Record<string, number> = {};
   const categories = {} as Record<CategoryKey, number>;
   let total = 0;
   for (const c of CATEGORIES) {
-    let sum = 0, weight = 0;
+    let sum = 0;
     for (const d of c.dimensions) {
       const score = d.metrics.reduce((n, mt) => n + (pick(answers, metricId(d, mt), mt.options.length - 1) / (mt.options.length - 1)) * (mt.weight / 100), 0);
       dimensions[d.key] = score * 100;
       total += score * d.weight;
-      sum += score * d.weight; weight += d.weight;
+      sum += score * d.weight;
     }
-    categories[c.key] = (sum / weight) * 100;
+    categories[c.key] = sum;
   }
   return { categories, dimensions, total };
 }

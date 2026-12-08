@@ -11,7 +11,7 @@ export default function DqulLabelPage() {
       <div className="container mx-auto max-w-6xl px-4 py-8">
         <Link to="/implementing-acts/art-78" className="text-sm text-primary hover:underline">Read the draft act (Art. 78)</Link>
         <h1 className="mb-2 mt-2 text-3xl font-bold">Data Quality and Utility Label simulator</h1>
-        <p className="mb-6 text-muted-foreground">Tap an outer segment, change its score and see the label update.</p>
+        <p className="mb-6 text-muted-foreground">Tap an outer segment, answer the Annex I questions and see the label update.</p>
         <DqulLabelTool />
       </div>
     </Layout>

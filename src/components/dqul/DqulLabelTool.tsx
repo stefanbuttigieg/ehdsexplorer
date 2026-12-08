@@ -6,8 +6,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import {
-  CATEGORIES, clampScore, displayPct, getScores, renderLabelSvg, SAMPLE_STATE, toJson,
-  type DqulState, type ScoreMethod,
+  CATEGORIES, computeLevel, displayPct, getScores, MATURITY_DIMENSIONS, metricId, MODIFICATION_DIMENSIONS,
+  renderLabelSvg, SAMPLE_STATE, starRating, toJson, type DqulState, type LevelDimension,
 } from '@/lib/dqul/dqul';
 
 const save = (blob: Blob, name: string) => {
@@ -26,8 +26,7 @@ export function DqulLabelTool() {
   const scores = getScores(s);
   const svg = useMemo(() => renderLabelSvg(s, selected), [s, selected]);
   const patch = (p: Partial<DqulState>) => setS((v) => ({ ...v, ...p }));
-  const setDim = (key: string, value: number) =>
-    setS((v) => ({ ...v, dimensions: { ...v.dimensions, [key]: clampScore(value) } }));
+  const setAnswer = (key: string, value: number) => setS((v) => ({ ...v, answers: { ...v.answers, [key]: value } }));
 
   const exportSvg = () => renderLabelSvg(s).replace('width="100%"', 'width="800" height="960"');
   const downloadPng = () => {
@@ -45,26 +44,36 @@ export function DqulLabelTool() {
     img.src = url;
   };
 
-  const slider = (key: string, name: string, value: number, color: string, onChange: (n: number) => void) => (
-    <label key={key} className="block py-1 text-sm">
-      <span className="flex justify-between gap-3"><span>{name}</span><span className="font-semibold tabular-nums">{displayPct(value)}</span></span>
-      <input type="range" min={0} max={100} value={value} onChange={(e) => onChange(Number(e.target.value))}
-        className="h-11 w-full cursor-pointer" style={{ accentColor: color === '#3F3F3E' ? '#7A7B7A' : color }} />
-    </label>
+  const choice = (id: string, label: string, options: string[], note?: string, onPick?: () => void) => (
+    <div key={id} className="space-y-1 py-1">
+      <Label htmlFor={`dqul-${id}`} className="text-sm">{label}{note && <span className="ml-1 text-xs font-normal text-muted-foreground">{note}</span>}</Label>
+      <select id={`dqul-${id}`} value={s.answers[id] ?? 0} className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm"
+        onChange={(e) => { onPick?.(); setAnswer(id, Number(e.target.value)); }}>
+        {options.map((o, i) => <option key={i} value={i}>{i}: {o}</option>)}
+      </select>
+    </div>
   );
   const cat = CATEGORIES.find((c) => c.dimensions.some((d) => d.key === selected))!;
   const dim = cat.dimensions.find((d) => d.key === selected)!;
   const fields: [keyof DqulState, string, string][] = [
     ['datasetId', 'Dataset ID', 'text'], ['date', 'Assessment date', 'date'], ['version', 'Label version', 'text'],
-    ['modificationLevel', 'Data modification level', 'text'], ['maturityLevel', 'Quality management maturity level', 'text'],
   ];
+  const levelCard = (title: string, dims: LevelDimension[]) => (
+    <Card>
+      <CardHeader className="pb-2"><CardTitle className="flex text-lg"><span className="flex-1">{title}</span><span>Level {computeLevel(s.answers, dims)}</span></CardTitle></CardHeader>
+      <CardContent>
+        {dims.map((d) => choice(d.key, `${d.no}. ${d.name}`, d.options))}
+        <p className="pt-2 text-xs text-muted-foreground">Annex II B: average of the levels, rounded half up.</p>
+      </CardContent>
+    </Card>
+  );
 
   return (
     <div className="space-y-6">
       <Alert>
         <AlertDescription>
           Simulation based on the draft act under Article 78, which may change before adoption. Example values are invented.
-          {s.method !== 'manual' && ' Category and total scores are simple averages, not the Annex II calculation.'}
+          {' '}Scores follow the Annex II formula using the Annex I options and weights. The draft does not define category scores; they are shown as the weighted average of their dimensions.
         </AlertDescription>
       </Alert>
       <div className="grid gap-6 lg:grid-cols-2">
@@ -74,8 +83,8 @@ export function DqulLabelTool() {
             if (key) { setSelected(key); panel.current?.scrollIntoView({ block: 'nearest' }); }
           }} dangerouslySetInnerHTML={{ __html: svg }} />
           <div ref={panel} className="rounded-lg border bg-card p-4">
-            <p className="text-xs text-muted-foreground">{cat.name}</p>
-            {slider('selected', dim.name, s.dimensions[selected], cat.color, (n) => setDim(selected, n))}
+            <p className="text-xs text-muted-foreground">{cat.name} · Dimension {dim.no} · weight {dim.weight}% · score {displayPct(scores.dimensions[dim.key])}</p>
+            {dim.metrics.map((mt) => choice(metricId(dim, mt), mt.name, mt.options, dim.metrics.length > 1 ? `(${mt.weight}%)` : undefined))}
           </div>
           <div className="flex flex-wrap gap-2">
             <Button onClick={downloadPng}>Download PNG</Button>
@@ -86,25 +95,9 @@ export function DqulLabelTool() {
         </div>
         <div className="space-y-4">
           <Card>
-            <CardHeader><CardTitle className="text-lg">Scoring</CardTitle></CardHeader>
-            <CardContent className="space-y-3">
-              <Label htmlFor="dqul-method">Category and total scores</Label>
-              <select id="dqul-method" value={s.method} className="h-11 w-full rounded-md border border-input bg-background px-3"
-                onChange={(e) => {
-                  const method = e.target.value as ScoreMethod;
-                  patch(method === 'manual' ? { method, manual: scores } : { method });
-                }}>
-                <option value="categories">Estimate: categories count equally</option>
-                <option value="dimensions">Estimate: dimensions count equally</option>
-                <option value="manual">Enter my own calculated scores</option>
-              </select>
-              {s.method === 'manual' && (
-                <>
-                  {slider('total', 'Total score', s.manual.total, '#004190', (total) => patch({ manual: { ...s.manual, total } }))}
-                  {CATEGORIES.map((c) => slider(c.key, c.name, s.manual.categories[c.key], c.color,
-                    (n) => patch({ manual: { ...s.manual, categories: { ...s.manual.categories, [c.key]: n } } })))}
-                </>
-              )}
+            <CardHeader><CardTitle className="flex text-lg"><span className="flex-1">Total score</span><span>{displayPct(scores.total)} · {starRating(scores.total)}★</span></CardTitle></CardHeader>
+            <CardContent className="text-sm text-muted-foreground">
+              Total = Σ dimensions (Σ metrics option ÷ (options − 1) × metric weight) × dimension weight.
             </CardContent>
           </Card>
           {CATEGORIES.map((c) => (
@@ -116,10 +109,17 @@ export function DqulLabelTool() {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                {c.dimensions.map((d) => slider(d.key, d.name, s.dimensions[d.key], c.color, (n) => { setSelected(d.key); setDim(d.key, n); }))}
+                {c.dimensions.map((d) => (
+                  <div key={d.key} className="border-t py-2 first:border-t-0">
+                    <p className="flex text-sm font-semibold"><span className="flex-1">{d.no}. {d.name} <span className="font-normal text-muted-foreground">({d.weight}% of total)</span></span><span className="tabular-nums">{displayPct(scores.dimensions[d.key])}</span></p>
+                    {d.metrics.map((mt) => choice(metricId(d, mt), mt.name, mt.options, d.metrics.length > 1 ? `(${mt.weight}%)` : undefined, () => setSelected(d.key)))}
+                  </div>
+                ))}
               </CardContent>
             </Card>
           ))}
+          {levelCard('Information on data modification', MODIFICATION_DIMENSIONS)}
+          {levelCard('Maturity of data quality management', MATURITY_DIMENSIONS)}
           <Card>
             <CardHeader><CardTitle className="text-lg">Label details</CardTitle></CardHeader>
             <CardContent className="grid gap-4 sm:grid-cols-2">

@@ -1,71 +1,124 @@
 /**
  * EHDS Data Quality and Utility Label (DQUL): data, scoring and SVG rendering.
- * Source: draft implementing act under Art. 78 EHDS, Annex III, Ares(2026)11261333.
- * Stars, colours and label elements follow Annex III.
- * PROVISIONAL: estimateScores() is NOT the Annex II formula. Replace it when that is coded.
+ * Source: draft implementing act under Art. 78 EHDS, Ares(2026)11261333.
+ * Annex I: dimensions, metrics and assessment options. Annex II: weights and formulae.
+ * Annex III: stars, colours, rounding and label elements.
  */
 export type CategoryKey = 'technical' | 'access' | 'coverage' | 'documentation';
-export type ScoreMethod = 'categories' | 'dimensions' | 'manual';
 
-export interface Dimension { key: string; name: string; lines: string[]; sweep: number }
+export interface Metric { key: string; name: string; weight: number; options: string[] }
+export interface Dimension { key: string; no: number; name: string; lines: string[]; sweep: number; weight: number; metrics: Metric[] }
 export interface Category {
   key: CategoryKey; name: string; lines: string[]; color: string;
   bands: [string, string, string, string]; dimensions: Dimension[];
 }
+export interface LevelDimension { key: string; no: number; name: string; options: string[] }
 
-const dim = (key: string, name: string, sweep: number, lines = [name]): Dimension => ({ key, name, sweep, lines });
+const m = (key: string, name: string, options: string[], weight = 100): Metric => ({ key, name, weight, options });
+const dim = (key: string, no: number, name: string, sweep: number, weight: number, metrics: Metric[], lines = [name]): Dimension =>
+  ({ key, no, name, sweep, weight, metrics, lines });
+const report = (none: string, some: string, all: string) => [none, some, all];
 
-/** Clockwise from 3 o'clock. Sweeps (degrees) approximate the Annex III figure; they are not weights. */
+/** Clockwise from 3 o'clock. Sweeps approximate the Annex III figure; weights are Annex II Table 1. */
 export const CATEGORIES: Category[] = [
   { key: 'access', name: 'Information on access and provision', lines: ['Information', 'on access', 'and provision'],
     color: '#004190', bands: ['#D1DDEC', '#A4BCD9', '#769BC5', '#4879B2'],
-    dimensions: [dim('accessibility', 'Data accessibility', 36, ['Data', 'accessibility'])] },
+    dimensions: [dim('accessibility', 12, 'Data accessibility', 36, 9, [m('accessibility', 'Time to provide data after a data permit is issued', ['More than 3 months', '1 to 3 months', 'Less than 1 month'])], ['Data', 'accessibility'])] },
   { key: 'coverage', name: 'Coverage', lines: ['Coverage'],
     color: '#FDCD02', bands: ['#FFF7DD', '#FFEEAC', '#FEE683', '#FEDD59'],
     dimensions: [
-      dim('targetPopulation', 'Coverage of target population', 22, ['Coverage', 'of target', 'population']),
-      dim('representativeness', 'Population representativeness', 31, ['Population', 'representativeness'])] },
+      dim('targetPopulation', 11, 'Coverage of target population', 22, 6, [m('targetPopulation', 'Share of the target population represented in the dataset',
+        ['Below 40 %: limited coverage', '40 to below 80 %: good coverage', '80 to below 90 %: very good coverage', '90 to 100 %: near-universal or universal coverage'])], ['Coverage', 'of target', 'population']),
+      dim('representativeness', 10, 'Population representativeness', 31, 7, [m('representativeness', 'How closely the observed population matches the defined target population',
+        ['No sampling information', 'Sampling information available but does not show representativeness', 'Sampling information shows representativeness', 'Sampling information shows the dataset contains the entire target population'])], ['Population', 'representativeness'])] },
   { key: 'documentation', name: 'Data documentation', lines: ['Data', 'documentation'],
     color: '#3F3F3E', bands: ['#DEDEDE', '#BDBDBD', '#9B9C9B', '#7A7B7A'],
-    dimensions: [dim('compliance', 'Compliance', 27), dim('dataSource', 'Data source', 28, ['Data', 'source']), dim('metadata', 'Metadata', 30)] },
+    dimensions: [
+      dim('compliance', 2, 'Compliance', 27, 8, [m('compliance', 'Documentation of compliance with ethical standards, protocols or regulatory frameworks',
+        ['No documentation', 'Applicable standards documented, but not deviations or compliance', 'Applicable standards and deviations or compliance documented'])]),
+      dim('dataSource', 3, 'Data source', 28, 8, [
+        m('source', 'Is the source of the dataset documented?', ['No', 'Yes'], 50),
+        m('processes', 'Are the processes and operations on the data documented?',
+          ['No documentation', 'Some documentation, not structured or standard-compliant', 'Full, structured, machine-readable provenance documentation'], 50)], ['Data', 'source']),
+      dim('metadata', 1, 'Metadata', 30, 8, [
+        m('metadata', 'Standardised metadata describing the dataset (HealthDCAT-AP)', ['Mandatory level', 'Mandatory and recommended level', 'Mandatory, recommended and optional level'], 40),
+        m('dictionary', 'Data dictionary at variable level', ['No data dictionary', 'Partial data dictionary', 'Complete data dictionary'], 60)])] },
   { key: 'technical', name: 'Technical quality', lines: ['Technical', 'quality'],
     color: '#F08F20', bands: ['#FDEBDB', '#FAD7AF', '#F8C383', '#F5AF59'],
-    dimensions: [dim('precision', 'Precision', 21), dim('validity', 'Validity', 29), dim('completeness', 'Completeness', 32),
-      dim('coherence', 'Coherence', 32), dim('consistency', 'Consistency', 36), dim('accuracy', 'Accuracy', 36)] },
+    dimensions: [
+      dim('precision', 5, 'Precision', 21, 6, [m('precision', 'Availability of a precision report', report('Not documented', 'Some variables documented', 'All variables documented'))]),
+      dim('validity', 8, 'Validity', 29, 8, [m('validity', 'Conformity report for the data model', report('No report', 'Report for some variables', 'Report for all variables'))]),
+      dim('completeness', 9, 'Completeness', 32, 10, [m('completeness', 'Availability of a completeness report', report('No report', 'Some variables analysed', 'All variables analysed'))]),
+      dim('coherence', 6, 'Coherence', 32, 10, [m('coherence', 'Availability of a coherence report', report('No report', 'Some entities, attributes and relations', 'All entities, attributes and relations'))]),
+      dim('consistency', 7, 'Consistency', 36, 10, [m('consistency', 'Availability of a consistency report', report('Not documented', 'Some variables documented', 'All variables documented'))]),
+      dim('accuracy', 4, 'Accuracy', 36, 10, [m('accuracy', 'Availability of an accuracy report', report('No report', 'Report on efforts to ensure accuracy', 'Report with statistical information on accuracy'))])] },
 ];
 
-export interface DqulScores { categories: Record<CategoryKey, number>; total: number }
+/** Annex I dimensions 13 to 15, levels 0 to 3. */
+export const MATURITY_DIMENSIONS: LevelDimension[] = [
+  { key: 'collection', no: 13, name: 'Data collection processes', options: ['No processes', 'Ad hoc processes', 'Documented processes', 'Documented, automated and continuously improved'] },
+  { key: 'management', no: 14, name: 'Data management processes', options: ['No data management plan', 'Documented plan available', 'Compliance with the plan demonstrated', 'Externally verified compliance'] },
+  { key: 'infrastructure', no: 15, name: 'Data management infrastructure', options: ['None available', 'Emerging, some validation', 'Defined and confirmed', 'Automated, verified and validated'] },
+];
+/** Annex I dimensions 16 and 17, levels 0 to 3. */
+export const MODIFICATION_DIMENSIONS: LevelDimension[] = [
+  { key: 'improvement', no: 16, name: 'Data improvement', options: ['No improvement', 'Some techniques, not properly documented', 'Well-defined, documented techniques', 'Comprehensive techniques incl. mapping to a common data model'] },
+  { key: 'enrichment', no: 17, name: 'Data enrichment', options: ['No enrichment', 'Additional derived fields', 'Derived fields and linked other sources', 'As before, using a peer-reviewed algorithm'] },
+];
+
+export interface DqulScores { categories: Record<CategoryKey, number>; dimensions: Record<string, number>; total: number }
 export interface DqulState {
-  dimensions: Record<string, number>;
-  method: ScoreMethod;
-  /** Category and total scores calculated elsewhere; used when method is 'manual'. */
-  manual: DqulScores;
-  modificationLevel: string; maturityLevel: string;
+  /** Chosen option index per metric (`dimension.metric`) and per level dimension. */
+  answers: Record<string, number>;
   datasetId: string; date: string; version: string;
 }
 
-/** Invented example values. */
+export const metricId = (d: Dimension, mt: Metric) => `${d.key}.${mt.key}`;
+
+/** Invented example answers. */
 export const SAMPLE_STATE: DqulState = {
-  dimensions: { accessibility: 82, targetPopulation: 74, representativeness: 58, compliance: 90, dataSource: 70, metadata: 45,
-    precision: 66, validity: 88, completeness: 71, coherence: 48, consistency: 79, accuracy: 84 },
-  method: 'categories',
-  manual: { categories: { access: 82, coverage: 66, documentation: 68, technical: 73 }, total: 72 },
-  modificationLevel: 'X', maturityLevel: 'Y', datasetId: 'EXAMPLE-001', date: '2026-12-08', version: '1.0',
+  answers: {
+    'accessibility.accessibility': 2, 'targetPopulation.targetPopulation': 2, 'representativeness.representativeness': 1,
+    'compliance.compliance': 2, 'dataSource.source': 1, 'dataSource.processes': 1, 'metadata.metadata': 0, 'metadata.dictionary': 1,
+    'precision.precision': 1, 'validity.validity': 2, 'completeness.completeness': 1, 'coherence.coherence': 1,
+    'consistency.consistency': 2, 'accuracy.accuracy': 2,
+    collection: 2, management: 1, infrastructure: 2, improvement: 2, enrichment: 1,
+  },
+  datasetId: 'EXAMPLE-001', date: '2026-12-08', version: '1.0',
 };
 
-const mean = (n: number[]) => n.reduce((a, b) => a + b, 0) / n.length;
-export const clampScore = (n: number) => (Number.isFinite(n) ? Math.min(100, Math.max(0, n)) : 0);
+const pick = (a: Record<string, number>, key: string, max: number) => {
+  const v = Math.round(Number(a[key]));
+  return Number.isFinite(v) ? Math.min(max, Math.max(0, v)) : 0;
+};
 
-/** PROVISIONAL simple means. Replace with the Annex II formulae. */
-export function estimateScores(dimensions: Record<string, number>, method: 'categories' | 'dimensions'): DqulScores {
+/**
+ * Annex II A: Total = Σ_i (Σ_j O_ij/(K_ij−1) · W_ij/100) · W_i/100, as 0–100 %.
+ * Category scores (not defined in the draft) are the dimension-weighted average within the category.
+ */
+export function computeScores(answers: Record<string, number>): DqulScores {
+  const dimensions: Record<string, number> = {};
   const categories = {} as Record<CategoryKey, number>;
-  for (const c of CATEGORIES) categories[c.key] = mean(c.dimensions.map((d) => clampScore(dimensions[d.key])));
-  const total = method === 'categories'
-    ? mean(CATEGORIES.map((c) => categories[c.key]))
-    : mean(CATEGORIES.flatMap((c) => c.dimensions.map((d) => clampScore(dimensions[d.key]))));
-  return { categories, total };
+  let total = 0;
+  for (const c of CATEGORIES) {
+    let sum = 0, weight = 0;
+    for (const d of c.dimensions) {
+      const score = d.metrics.reduce((n, mt) => n + (pick(answers, metricId(d, mt), mt.options.length - 1) / (mt.options.length - 1)) * (mt.weight / 100), 0);
+      dimensions[d.key] = score * 100;
+      total += score * d.weight;
+      sum += score * d.weight; weight += d.weight;
+    }
+    categories[c.key] = (sum / weight) * 100;
+  }
+  return { categories, dimensions, total };
 }
-export const getScores = (s: DqulState): DqulScores => (s.method === 'manual' ? s.manual : estimateScores(s.dimensions, s.method));
+
+/** Annex II B: mean of levels, rounded half up. */
+export const computeLevel = (answers: Record<string, number>, dims: LevelDimension[]) =>
+  Math.floor(dims.reduce((n, d) => n + pick(answers, d.key, d.options.length - 1), 0) / dims.length + 0.5);
+
+export const getScores = (s: DqulState) => computeScores(s.answers);
+export const clampScore = (n: number) => (Number.isFinite(n) ? Math.min(100, Math.max(0, n)) : 0);
 
 /** Annex III Table 1, on the unrounded total. */
 export const starRating = (t: number) => (t <= 25 ? 1 : t <= 45 ? 2 : t <= 60 ? 3 : t <= 80 ? 4 : 5);
@@ -79,12 +132,14 @@ export function toJson(s: DqulState) {
   return JSON.stringify({
     status: 'simulation',
     basis: 'Draft implementing act under Article 78 EHDS, Ares(2026)11261333',
-    scoring: s.method === 'manual' ? 'user-supplied category and total scores' : `provisional mean of ${s.method}; not Annex II`,
+    scoring: 'Annex II formulae',
     datasetId: s.datasetId, assessmentDate: s.date, labelVersion: s.version,
     totalScore: scores.total, stars: starRating(scores.total),
-    modificationLevel: s.modificationLevel, maturityLevel: s.maturityLevel,
+    modificationLevel: computeLevel(s.answers, MODIFICATION_DIMENSIONS), maturityLevel: computeLevel(s.answers, MATURITY_DIMENSIONS),
     categories: CATEGORIES.map((c) => ({ key: c.key, name: c.name, score: scores.categories[c.key],
-      dimensions: c.dimensions.map((d) => ({ key: d.key, name: d.name, score: s.dimensions[d.key] })) })),
+      dimensions: c.dimensions.map((d) => ({ key: d.key, no: d.no, name: d.name, weight: d.weight, score: scores.dimensions[d.key],
+        metrics: d.metrics.map((mt) => ({ name: mt.name, weight: mt.weight, option: pick(s.answers, metricId(d, mt), mt.options.length - 1) })) })) })),
+    levels: [...MATURITY_DIMENSIONS, ...MODIFICATION_DIMENSIONS].map((d) => ({ no: d.no, name: d.name, level: pick(s.answers, d.key, 3) })),
   }, null, 2);
 }
 
@@ -124,7 +179,7 @@ export function renderLabelSvg(s: DqulState, selected?: string): string {
   for (const c of CATEGORIES) {
     const start = a;
     for (const d of c.dimensions) {
-      const v = clampScore(s.dimensions[d.key]), fill = c.bands[bandIndex(v)], mid = a + d.sweep / 2;
+      const v = clampScore(scores.dimensions[d.key]), fill = c.bands[bandIndex(v)], mid = a + d.sweep / 2;
       const path = arc(206, 310, a, a + d.sweep);
       rings += `<path d="${path}" fill="${fill}" stroke="#fff" stroke-width="2" data-dim="${d.key}" style="cursor:pointer"><title>${d.name}: ${displayPct(v)}</title></path>`
         + textBlock([...d.lines, displayPct(v)], 258, mid, d.key === 'representativeness' ? 13.5 : d.sweep < 25 ? 14 : 15.5, inkOn(fill));
@@ -141,5 +196,5 @@ export function renderLabelSvg(s: DqulState, selected?: string): string {
   const cut = (t: string, n: number) => esc(t.length > n ? `${t.slice(0, n - 1)}…` : t);
   const date = s.date.split('-').reverse().join('/');
   const summary = `Simulated label. ${stars} of 5 stars, total ${displayPct(scores.total)}. ${CATEGORIES.map((c) => `${c.name} ${displayPct(scores.categories[c.key])}`).join(', ')}.`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 960" width="100%" role="img" aria-label="${summary}" font-family="Inter,Arial,sans-serif"><rect x="1" y="1" width="798" height="958" fill="#fff" stroke="#222" stroke-width="2"/>${flag}<text x="160" y="67" font-size="32" fill="#111">Data Quality and Utility Label</text><g transform="translate(-24 -25.5) scale(1.06)">${rings}${highlight}</g>${[0, 1, 2, 3, 4].slice(0, stars).map((i) => star(400 + (i - (stars - 1) / 2) * 30, 408, 14, '#111')).join('')}<text x="400" y="460" text-anchor="middle" font-size="32" font-weight="700" fill="#111">${displayPct(scores.total)}</text>${servers}<text x="136" y="801" font-size="24" fill="#111">Level ${cut(s.modificationLevel, 12)}</text>${clip}<text x="566" y="801" font-size="24" fill="#111">Level ${cut(s.maturityLevel, 10)}</text><text x="48" y="880" font-size="20" fill="#111">Dataset ID: ${cut(s.datasetId, 32)}</text><rect x="500" y="846" width="252" height="62" fill="none" stroke="#111" stroke-width="2"/><text x="514" y="871" font-size="18" fill="#111">Date: ${cut(date, 14)}</text><text x="514" y="896" font-size="18" fill="#111">Version No: ${cut(s.version, 12)}</text><rect x="1" y="922" width="798" height="37" fill="#111"/><text x="400" y="946" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">SIMULATION based on a draft act. Not an official EU label.</text></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 960" width="100%" role="img" aria-label="${summary}" font-family="Inter,Arial,sans-serif"><rect x="1" y="1" width="798" height="958" fill="#fff" stroke="#222" stroke-width="2"/>${flag}<text x="160" y="67" font-size="32" fill="#111">Data Quality and Utility Label</text><g transform="translate(-24 -25.5) scale(1.06)">${rings}${highlight}</g>${[0, 1, 2, 3, 4].slice(0, stars).map((i) => star(400 + (i - (stars - 1) / 2) * 30, 408, 14, '#111')).join('')}<text x="400" y="460" text-anchor="middle" font-size="32" font-weight="700" fill="#111">${displayPct(scores.total)}</text>${servers}<text x="136" y="801" font-size="24" fill="#111">Level ${computeLevel(s.answers, MODIFICATION_DIMENSIONS)}</text>${clip}<text x="566" y="801" font-size="24" fill="#111">Level ${computeLevel(s.answers, MATURITY_DIMENSIONS)}</text><text x="48" y="880" font-size="20" fill="#111">Dataset ID: ${cut(s.datasetId, 32)}</text><rect x="500" y="846" width="252" height="62" fill="none" stroke="#111" stroke-width="2"/><text x="514" y="871" font-size="18" fill="#111">Date: ${cut(date, 14)}</text><text x="514" y="896" font-size="18" fill="#111">Version No: ${cut(s.version, 12)}</text><rect x="1" y="922" width="798" height="37" fill="#111"/><text x="400" y="946" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">SIMULATION based on a draft act. Not an official EU label.</text></svg>`;
 }

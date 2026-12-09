@@ -15,7 +15,7 @@ interface FirecrawlSearchResult {
 
 interface FirecrawlSearchResponse {
   success: boolean;
-  data?: FirecrawlSearchResult[];
+  data?: { web?: FirecrawlSearchResult[] };
   error?: string;
 }
 
@@ -133,7 +133,7 @@ Deno.serve(async (req) => {
       console.log(`Searching: ${query.substring(0, 50)}...`);
       
       try {
-        const response = await fetch('https://api.firecrawl.dev/v1/search', {
+        const response = await fetch('https://api.firecrawl.dev/v2/search', {
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${firecrawlApiKey}`,
@@ -154,8 +154,8 @@ Deno.serve(async (req) => {
 
         const data: FirecrawlSearchResponse = await response.json();
         
-        if (data.success && data.data) {
-          for (const result of data.data) {
+        if (data.success && data.data?.web) {
+          for (const result of data.data.web) {
             const normalizedUrl = normalizeUrl(result.url);
             
             // Skip excluded domains (social media, etc.)

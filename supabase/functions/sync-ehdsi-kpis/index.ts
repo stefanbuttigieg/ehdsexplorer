@@ -7,7 +7,7 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type",
 };
 
-// eHDSI KPI definitions - using the main dashboard URL with extract mode
+// eHDSI KPI definitions - using the main dashboard URL with structured JSON
 const KPI_DEFINITIONS = [
   {
     id: "KPI-1.1",
@@ -135,16 +135,16 @@ function getBaselineKpiData(): Array<{
   return records;
 }
 
-// Try to scrape using Firecrawl with extract mode
+// Try to scrape using Firecrawl v2 structured JSON
 async function scrapeWithExtract(
   firecrawlKey: string
 ): Promise<any[]> {
   const dashboardUrl = "https://webgate.ec.europa.eu/santegis/eHDSI/";
   
   try {
-    console.log(`Attempting to scrape eHDSI dashboard with extract mode...`);
+    console.log(`Attempting to scrape eHDSI dashboard with structured JSON...`);
 
-    const response = await fetch("https://api.firecrawl.dev/v1/scrape", {
+    const response = await fetch("https://api.firecrawl.dev/v2/scrape", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${firecrawlKey}`,
@@ -152,8 +152,9 @@ async function scrapeWithExtract(
       },
       body: JSON.stringify({
         url: dashboardUrl,
-        formats: ["extract"],
-        extract: {
+        maxAge: 0, // Always check the current source, not a cached v2 scrape.
+        formats: [{
+          type: "json",
           schema: {
             type: "object",
             properties: {
@@ -177,22 +178,22 @@ async function scrapeWithExtract(
             },
           },
           prompt: "Extract all country-level KPI data from this eHDSI monitoring dashboard. For each country, get the NCPeH operational status, number of ePrescriptions exchanged, Patient Summaries exchanged, pharmacies operational, and hospitals operational with MyHealth@EU services.",
-        },
+        }],
         waitFor: 10000, // Wait 10 seconds for JS to render
       }),
     });
 
     if (!response.ok) {
       const errorText = await response.text();
-      console.error(`Firecrawl extract error: ${response.status} - ${errorText}`);
+      console.error(`Firecrawl JSON scrape error: ${response.status} - ${errorText}`);
       return [];
     }
 
     const data = await response.json();
-    console.log(`Firecrawl extract response:`, JSON.stringify(data).substring(0, 500));
+    console.log(`Firecrawl JSON scrape response:`, JSON.stringify(data).substring(0, 500));
 
-    if (data.data?.extract?.countries && Array.isArray(data.data.extract.countries)) {
-      const extractedCountries = data.data.extract.countries;
+    if (data.success && Array.isArray(data.data?.json?.countries)) {
+      const extractedCountries = data.data.json.countries;
       console.log(`Extracted ${extractedCountries.length} countries from dashboard`);
       
       return extractedCountries.flatMap((c: any) => {
@@ -258,7 +259,7 @@ async function scrapeWithExtract(
 
     return [];
   } catch (error) {
-    console.error(`Error with extract mode:`, error);
+    console.error(`Error with structured JSON scrape:`, error);
     return [];
   }
 }

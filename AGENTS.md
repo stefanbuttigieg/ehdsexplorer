@@ -1,5 +1,7 @@
 # Agent rules
 
+- Firecrawl backend calls use REST v2 with the linked connection's direct/gateway transport; search reads data.web and structured scrape reads data.json — preserves ingestion when v1 is retired without mixing credential modes.
+
 - IA column name edits leave data unchanged; key edits use a security-invoker database trigger to migrate row values atomically and reject collisions under existing verified-staff policies — prevents orphaned or overwritten cells.
 
 - Two-step verification uses native TOTP or server-only, keyed, session/purpose-bound email challenges consumed atomically; restrictive RLS and authenticated edge actions check the server-owned verified session, never browser flags — prevents password-only bypass and code replay without changing public reads.

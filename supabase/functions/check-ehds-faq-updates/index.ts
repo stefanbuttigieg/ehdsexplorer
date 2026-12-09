@@ -27,7 +27,7 @@ serve(async (req) => {
     let pdfUrl: string | null = null;
 
     if (FIRECRAWL_API_KEY) {
-      const scrapeResponse = await fetch("https://api.firecrawl.dev/v1/scrape", {
+      const scrapeResponse = await fetch("https://api.firecrawl.dev/v2/scrape", {
         method: "POST",
         headers: {
           Authorization: `Bearer ${FIRECRAWL_API_KEY}`,
@@ -35,6 +35,7 @@ serve(async (req) => {
         },
         body: JSON.stringify({
           url: sourceUrl,
+          maxAge: 0, // Always check the current source, not a cached v2 scrape.
           formats: ["links"],
           onlyMainContent: false,
         }),

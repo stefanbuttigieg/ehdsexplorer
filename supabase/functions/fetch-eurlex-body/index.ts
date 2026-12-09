@@ -148,7 +148,7 @@ Deno.serve(async (req) => {
       for (const url of urls.slice(0, 2)) {
         console.log(`Firecrawl fetch: ${url}`);
         try {
-          const fcResponse = await fetch('https://api.firecrawl.dev/v1/scrape', {
+          const fcResponse = await fetch('https://api.firecrawl.dev/v2/scrape', {
             method: 'POST',
             headers: {
               'Authorization': `Bearer ${firecrawlKey}`,
@@ -156,6 +156,7 @@ Deno.serve(async (req) => {
             },
             body: JSON.stringify({
               url,
+              maxAge: 0, // Always check the current source, not a cached v2 scrape.
               formats: ['markdown', 'html'],
               onlyMainContent: false,
               waitFor: 5000,

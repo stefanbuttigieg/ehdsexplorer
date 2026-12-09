@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
+import { useLocation } from 'react-router-dom';
+import { reloadIfNewBuild } from '@/lib/staleBundleRecovery';
 
 /**
  * Handles PWA service worker registration and auto-updates.
@@ -59,7 +61,10 @@ const ActiveServiceWorkerReloadPrompt = () => {
 
   useEffect(() => {
     const onVisibilityChange = () => {
-      if (document.visibilityState === 'visible') void checkForUpdate();
+      if (document.visibilityState === 'visible') {
+        void checkForUpdate();
+        void reloadIfNewBuild(true);
+      }
     };
     const onFocus = () => void checkForUpdate();
     const onOnline = () => void checkForUpdate();
@@ -80,6 +85,21 @@ const ActiveServiceWorkerReloadPrompt = () => {
     };
   }, [checkForUpdate]);
 
+  // When a new worker takes control, reload once so the page uses new code.
+  useEffect(() => {
+    const sw = navigator.serviceWorker;
+    if (!sw) return;
+    const hadController = !!sw.controller;
+    let reloaded = false;
+    const onChange = () => {
+      if (!hadController || reloaded) return;
+      reloaded = true;
+      window.location.reload();
+    };
+    sw.addEventListener('controllerchange', onChange);
+    return () => sw.removeEventListener('controllerchange', onChange);
+  }, []);
+
   useEffect(() => {
     if (needRefresh) void updateServiceWorker(true);
   }, [needRefresh, updateServiceWorker]);
@@ -87,11 +107,22 @@ const ActiveServiceWorkerReloadPrompt = () => {
   return null;
 };
 
+const VersionWatcher = () => {
+  const { pathname } = useLocation();
+  useEffect(() => { void reloadIfNewBuild(); }, [pathname]);
+  return null;
+};
+
 const ReloadPrompt = () => {
   // Never register a SW in preview or iframe contexts
   if (isPreviewEnvironment() || isInIframe) return null;
 
-  return <ActiveServiceWorkerReloadPrompt />;
+  return (
+    <>
+      <ActiveServiceWorkerReloadPrompt />
+      <VersionWatcher />
+    </>
+  );
 };
 
 export default ReloadPrompt;

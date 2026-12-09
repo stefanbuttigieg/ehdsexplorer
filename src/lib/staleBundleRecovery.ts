@@ -24,7 +24,7 @@ async function recover() {
     const regs = (await navigator.serviceWorker?.getRegistrations()) ?? [];
     await Promise.all(regs.map((r) => r.update().catch(() => undefined)));
     const keys = (await globalThis.caches?.keys()) ?? [];
-    await Promise.all(keys.filter((k) => k.includes("precache")).map((k) => caches.delete(k)));
+    await Promise.all(keys.filter((k) => k.includes("precache") || k === "ehds-pages").map((k) => caches.delete(k)));
   } catch { /* still reload */ }
   window.location.reload();
 }
@@ -46,3 +46,20 @@ export function installStaleBundleRecovery() {
 }
 
 export { recover as recoverFromStaleBundle };
+
+// Compare the running build with the published one; reload when a newer
+// release is live. Called when the tab becomes visible again (phones freeze
+// timers in the background) and on in-app navigation, at most every 30s.
+let lastCheck = 0;
+export async function reloadIfNewBuild(force = false) {
+  if (!import.meta.env.PROD) return;
+  const now = Date.now();
+  if (!force && now - lastCheck < 30_000) return;
+  lastCheck = now;
+  try {
+    const res = await fetch(`/version.json?t=${now}`, { cache: "no-store" });
+    if (!res.ok) return;
+    const { build } = (await res.json()) as { build?: string };
+    if (build && build !== __BUILD_HASH__ && claimReload()) await recover();
+  } catch { /* offline: keep running */ }
+}

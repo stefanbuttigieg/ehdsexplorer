@@ -22,6 +22,13 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     react(),
+    {
+      // Publishes the current build id so open tabs can detect a newer release.
+      name: "emit-version-json",
+      generateBundle() {
+        this.emitFile({ type: "asset", fileName: "version.json", source: JSON.stringify({ build: buildHash }) });
+      },
+    },
     mcpPlugin(),
     mode === "development" && componentTagger(),
     VitePWA({
@@ -56,15 +63,25 @@ export default defineConfig(({ mode }) => ({
           },
         ],
       },
+      injectRegister: null,
+      devOptions: { enabled: false },
       workbox: {
-      skipWaiting: true,
+        skipWaiting: true,
         clientsClaim: true,
+        cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024, // 3 MB
-        globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
-        navigateFallback: "index.html",
-        navigateFallbackDenylist: [/^\/api/, /^\/functions/, /^\/~oauth/],
-        // No runtimeCaching – rely on precache only.
-        // Backend responses and navigations should always hit the network.
+        // HTML is never precached: pages always ask the server for the newest
+        // index.html, so it never points at code files deleted by a release.
+        globPatterns: ["**/*.{js,css,ico,png,svg,woff2}"],
+        navigateFallback: null,
+        runtimeCaching: [
+          {
+            urlPattern: ({ request, url }) =>
+              request.mode === "navigate" && !url.pathname.startsWith("/~oauth"),
+            handler: "NetworkFirst",
+            options: { cacheName: "ehds-pages", networkTimeoutSeconds: 4 },
+          },
+        ],
       },
     }),
   ].filter(Boolean),

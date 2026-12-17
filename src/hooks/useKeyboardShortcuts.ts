@@ -1,10 +1,11 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useEffect, useCallback } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation } from "@/lib/router-compat";
 
 interface ShortcutHandlers {
-  onBookmark?: () => void;
-  onSearch?: () => void;
-  onHelp?: () => void;
+  onBookmark?: (() => void) | undefined;
+  onSearch?: (() => void) | undefined;
+  onHelp?: (() => void) | undefined;
 }
 
 export const useKeyboardShortcuts = (handlers: ShortcutHandlers = {}) => {
@@ -25,7 +26,7 @@ export const useKeyboardShortcuts = (handlers: ShortcutHandlers = {}) => {
 
       // Extract article ID from current path
       const articleMatch = location.pathname.match(/\/article\/(\d+)/);
-      const currentArticleId = articleMatch ? parseInt(articleMatch[1]) : null;
+      const currentArticleId = articleMatch ? parseInt(requireDefined(articleMatch[1])) : null;
 
       // Ctrl+Shift+C for Compare page
       if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === "c") {

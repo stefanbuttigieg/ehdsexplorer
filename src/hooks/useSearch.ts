@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useMemo } from 'react';
 import Fuse, { FuseResult, IFuseOptions } from 'fuse.js';
 import { useArticles } from './useArticles';
@@ -13,8 +14,8 @@ export const romanToNumber = (roman: string): number => {
   const map: Record<string, number> = { I: 1, V: 5, X: 10, L: 50, C: 100 };
   let result = 0;
   for (let i = 0; i < roman.length; i++) {
-    const curr = map[roman[i]] || 0;
-    const next = map[roman[i + 1]] || 0;
+    const curr = map[requireDefined(roman[i])] || 0;
+    const next = map[requireDefined(roman[i + 1])] || 0;
     result += curr < next ? -curr : curr;
   }
   return result;
@@ -307,28 +308,28 @@ export const useSearch = (): UseSearchReturn => {
     
     const articleMatch = trimmed.match(matchPatterns.article);
     if (articleMatch) {
-      const num = parseInt(articleMatch[1]);
+      const num = parseInt(requireDefined(articleMatch[1]));
       const article = searchableData.articles.find(a => a.article_number === num);
       return article ? { type: 'article', item: article } : null;
     }
 
     const recitalMatch = trimmed.match(matchPatterns.recital);
     if (recitalMatch) {
-      const num = parseInt(recitalMatch[1]);
+      const num = parseInt(requireDefined(recitalMatch[1]));
       const recital = searchableData.recitals.find(r => r.recital_number === num);
       return recital ? { type: 'recital', item: recital } : null;
     }
 
     const chapterMatch = trimmed.match(matchPatterns.chapter);
     if (chapterMatch) {
-      const num = parseInt(chapterMatch[1]);
+      const num = parseInt(requireDefined(chapterMatch[1]));
       const chapter = searchableData.chapters.find(c => c.chapter_number === num);
       return chapter ? { type: 'chapter', item: chapter } : null;
     }
 
     const annexMatch = trimmed.match(matchPatterns.annex);
     if (annexMatch) {
-      const input = annexMatch[1].toUpperCase();
+      const input = requireDefined(annexMatch[1]).toUpperCase();
       const annexId = /^\d+$/.test(input) ? numberToRoman(parseInt(input)) : input;
       const annex = searchableData.annexes.find(a => a.id === annexId);
       return annex ? { type: 'annex', item: annex } : null;
@@ -337,7 +338,7 @@ export const useSearch = (): UseSearchReturn => {
     // Check for standalone number - prioritize article match
     const numberMatch = trimmed.match(matchPatterns.number);
     if (numberMatch) {
-      const num = parseInt(numberMatch[1]);
+      const num = parseInt(requireDefined(numberMatch[1]));
       const article = searchableData.articles.find(a => a.article_number === num);
       if (article) {
         return { type: 'article', item: article };

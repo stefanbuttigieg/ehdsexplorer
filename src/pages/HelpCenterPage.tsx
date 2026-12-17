@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import { requireDefined } from "@/lib/require-defined";
+import { Link } from '@/lib/router-compat';
 import { 
   BookOpen, FileText, Scale, Files, ListChecks, Search, Bookmark,
   ArrowLeft, ChevronRight, Info, Keyboard, HelpCircle, ExternalLink,
@@ -31,7 +32,7 @@ const HelpCenterPage = () => {
     if (!acc[faq.category]) {
       acc[faq.category] = [];
     }
-    acc[faq.category].push(faq);
+    requireDefined(acc[faq.category]).push(faq);
     return acc;
   }, {} as Record<string, typeof dynamicFaqs>) || {};
 

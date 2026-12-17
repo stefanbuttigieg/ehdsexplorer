@@ -1,3 +1,4 @@
+import { definedProperties } from "@/lib/defined-properties";
 import { useState } from 'react';
 import { Plus, Search, Trash2, Edit, ExternalLink, Filter, FileText, ArrowLeft, Upload } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -13,7 +14,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Skeleton } from '@/components/ui/skeleton';
 import Layout from '@/components/Layout';
 import { useAuth } from '@/hooks/useAuth';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link } from '@/lib/router-compat';
 import { useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { useForm } from 'react-hook-form';
@@ -201,7 +202,7 @@ export default function AdminCountryLegislationPage() {
     const country = EU_COUNTRIES.find(c => c.code === data.country_code);
     if (!country) return;
 
-    const input: CreateLegislationInput = {
+    const input: CreateLegislationInput = definedProperties({
       country_code: data.country_code,
       country_name: country.name,
       title: data.title,
@@ -219,7 +220,7 @@ export default function AdminCountryLegislationPage() {
       ehds_articles_referenced: selectedArticles,
       implementing_act_ids: selectedActs,
       enforcement_measures: selectedEnforcement,
-    };
+    });
 
     try {
       let legislationId: string;

@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -19,7 +20,7 @@ import { useToast } from '@/hooks/use-toast';
 interface ToolkitOption {
   value: string;
   label: string;
-  description?: string;
+  description?: (string) | undefined;
 }
 
 interface ToolkitQuestion {
@@ -174,7 +175,7 @@ const AdminToolkitQuestionsPage = () => {
   const updateOption = (idx: number, field: keyof ToolkitOption, val: string) => {
     if (!editing) return;
     const opts = [...(editing.options ?? [])];
-    opts[idx] = { ...opts[idx], [field]: val };
+    opts[idx] = { ...requireDefined(opts[idx]), [field]: val };
     setEditing({ ...editing, options: opts });
   };
 

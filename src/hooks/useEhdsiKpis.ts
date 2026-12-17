@@ -1,3 +1,4 @@
+import { definedProperties } from "@/lib/defined-properties";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -177,16 +178,16 @@ export const useRejectKpiData = () => {
     }: {
       stagingIds: string[];
       userId: string;
-      notes?: string;
+      notes?: (string) | undefined;
     }) => {
       const { error } = await supabase
         .from("ehdsi_kpi_staging")
-        .update({
+        .update(definedProperties({
           status: "rejected",
           reviewed_by: userId,
           reviewed_at: new Date().toISOString(),
           review_notes: notes,
-        })
+        }))
         .in("id", stagingIds);
 
       if (error) throw error;

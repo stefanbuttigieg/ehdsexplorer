@@ -48,7 +48,7 @@ const getActivityDescription = (activity: TeamActivity) => {
       return (
         <>
           <span className="font-medium">{userName}</span> invited{' '}
-          <span className="font-medium">{metadata.invited_email as string}</span> as {metadata.role as string}
+          <span className="font-medium">{metadata["invited_email"] as string}</span> as {metadata["role"] as string}
         </>
       );
     case 'removed_member':
@@ -60,14 +60,14 @@ const getActivityDescription = (activity: TeamActivity) => {
     case 'member_joined':
       return (
         <>
-          <span className="font-medium">{userName}</span> joined the team as {metadata.role as string}
+          <span className="font-medium">{userName}</span> joined the team as {metadata["role"] as string}
         </>
       );
     case 'updated_role':
       return (
         <>
           <span className="font-medium">{userName}</span> updated a member's role to{' '}
-          <span className="font-medium">{metadata.new_role as string}</span>
+          <span className="font-medium">{metadata["new_role"] as string}</span>
         </>
       );
     case 'shared_annotation':

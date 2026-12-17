@@ -5,7 +5,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
 
 interface AchievementsGridProps {
-  showFilters?: boolean;
+  showFilters?: (boolean) | undefined;
 }
 
 export const AchievementsGrid = ({ showFilters = true }: AchievementsGridProps) => {

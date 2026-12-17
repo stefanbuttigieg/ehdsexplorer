@@ -1,3 +1,4 @@
+import { useHydratedState } from "@/hooks/useHydratedState";
 import { createContext, useContext, useState, useCallback, useEffect, ReactNode } from "react";
 
 export type ComparisonItemType = "article" | "recital" | "implementing-act";
@@ -6,7 +7,7 @@ export interface ComparisonItem {
   id: string;
   type: ComparisonItemType;
   title: string;
-  number?: number;
+  number?: (number) | undefined;
 }
 
 interface ComparisonContextType {
@@ -26,7 +27,7 @@ const STORAGE_KEY = "ehds-comparison-items";
 const MAX_ITEMS = 4;
 
 export const ComparisonProvider = ({ children }: { children: ReactNode }) => {
-  const [items, setItems] = useState<ComparisonItem[]>(() => {
+  const [items, setItems, hydrated] = useHydratedState<ComparisonItem[]>([], () => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
       return stored ? JSON.parse(stored) : [];
@@ -37,8 +38,9 @@ export const ComparisonProvider = ({ children }: { children: ReactNode }) => {
 
   // Persist to localStorage
   useEffect(() => {
+    if (!hydrated) return;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-  }, [items]);
+  }, [items, hydrated]);
 
   const addItem = useCallback((item: ComparisonItem) => {
     setItems((prev) => {

@@ -1,3 +1,4 @@
+import { invokeService } from "@/lib/invoke-service";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -71,7 +72,7 @@ export const useGenerateProductUpdates = () => {
 
   return useMutation({
     mutationFn: async (changelog?: string) => {
-      const { data, error } = await supabase.functions.invoke("generate-product-updates", {
+      const { data, error } = await invokeService('generate-product-updates', {
         body: changelog ? { changelog } : undefined,
       });
       if (error) throw error;

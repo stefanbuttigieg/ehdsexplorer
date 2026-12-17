@@ -1,5 +1,6 @@
+import { useHydratedState } from "@/hooks/useHydratedState";
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from '@/lib/router-compat';
 import { useKidsMode } from '@/contexts/KidsModeContext';
 import { BETA_DEFAULT_KEY, BETA_TRIAL_KEY, classicDestination, isBetaEligible, readBetaChoice, shouldUseBeta, writeBetaChoice } from '@/lib/beta-experience';
 import { announceBetaChoice } from '@/lib/beta-analytics';
@@ -20,10 +21,10 @@ export function BetaExperienceProvider({ children }: { children: ReactNode }) {
   const location = useLocation();
   const navigate = useNavigate();
   const { isKidsMode } = useKidsMode();
-  const [adopted, setAdopted] = useState(() => readBetaChoice(localStorage, BETA_DEFAULT_KEY));
-  const [trial, setTrial] = useState(() => readBetaChoice(sessionStorage, BETA_TRIAL_KEY));
+  const [adopted, setAdopted] = useHydratedState(false, () => readBetaChoice(localStorage, BETA_DEFAULT_KEY));
+  const [trial, setTrial] = useHydratedState(false, () => readBetaChoice(sessionStorage, BETA_TRIAL_KEY));
   const [storageError, setStorageError] = useState<string | null>(null);
-  const [searchReturn, setSearchReturn] = useState<string | null>(() => {
+  const [searchReturn, setSearchReturn] = useHydratedState<string | null>(null, () => {
     try { return sessionStorage.getItem('ehds-beta-search-return'); } catch { return null; }
   });
   const active = shouldUseBeta(location.pathname, isKidsMode, trial, adopted);

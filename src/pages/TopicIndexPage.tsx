@@ -1,6 +1,7 @@
+import { requireDefined } from "@/lib/require-defined";
 import { SEOHead, BreadcrumbSchema } from "@/components/seo";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Search, ExternalLink, BookOpen, Users, Building2, Stethoscope, FileText, Book } from "lucide-react";
 import Layout from "@/components/Layout";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -173,7 +174,7 @@ const TopicIndexPage = () => {
                       {letter}
                     </h3>
                     <div className="space-y-3">
-                      {groupedDefinitions[letter].map((def) => (
+                      {requireDefined(groupedDefinitions[letter]).map((def) => (
                         <Card key={def.id} id={def.term.toLowerCase().replace(/\s+/g, '-')}>
                           <CardContent className="p-4">
                             <div className="flex items-start justify-between gap-2 mb-2">

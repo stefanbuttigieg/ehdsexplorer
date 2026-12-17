@@ -5,7 +5,7 @@ interface ArticleMetadata {
   articleNumber: number;
   title: string;
   content: string;
-  chapterNumber?: number;
+  chapterNumber?: number | undefined;
 }
 
 interface RecitalMetadata {

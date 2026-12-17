@@ -1,5 +1,6 @@
+import { invokeService } from "@/lib/invoke-service";
 import { useEffect, useState } from "react";
-import { useSearchParams, Link } from "react-router-dom";
+import { useSearchParams, Link } from "@/lib/router-compat";
 import { CheckCircle, XCircle, Loader2 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -20,7 +21,7 @@ const UnsubscribePage = () => {
 
       try {
         // Use the secure edge function instead of direct database access
-        const { data, error } = await supabase.functions.invoke("handle-unsubscribe", {
+        const { data, error } = await invokeService('handle-unsubscribe', {
           body: { token, action: "unsubscribe" },
         });
 

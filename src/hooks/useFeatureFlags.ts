@@ -1,3 +1,4 @@
+import { definedProperties } from "@/lib/defined-properties";
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
@@ -51,10 +52,10 @@ export const useFeatureFlags = () => {
   });
 
   const updateFlag = useMutation({
-    mutationFn: async ({ id, name, description }: { id: string; name: string; description?: string }) => {
+    mutationFn: async ({ id, name, description }: { id: string; name: string; description?: (string) | undefined }) => {
       const { data, error } = await supabase
         .from('feature_flags')
-        .update({ name, description })
+        .update(definedProperties({ name, description }))
         .eq('id', id)
         .select()
         .single();
@@ -73,10 +74,10 @@ export const useFeatureFlags = () => {
   });
 
   const createFlag = useMutation({
-    mutationFn: async ({ id, name, description, is_enabled }: { id: string; name: string; description?: string; is_enabled?: boolean }) => {
+    mutationFn: async ({ id, name, description, is_enabled }: { id: string; name: string; description?: (string) | undefined; is_enabled?: (boolean) | undefined }) => {
       const { data, error } = await supabase
         .from('feature_flags')
-        .insert({ id, name, description, is_enabled: is_enabled ?? true })
+        .insert(definedProperties({ id, name, description, is_enabled: is_enabled ?? true }))
         .select()
         .single();
 

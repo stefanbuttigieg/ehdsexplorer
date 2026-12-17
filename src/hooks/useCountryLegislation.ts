@@ -1,3 +1,4 @@
+import { definedProperties } from "@/lib/defined-properties";
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
@@ -33,7 +34,7 @@ export interface CreateLegislationInput {
   country_code: string;
   country_name: string;
   title: string;
-  official_title?: string;
+  official_title?: (string) | undefined;
   url?: string;
   language?: string;
   summary?: string;
@@ -149,7 +150,7 @@ export function useCreateLegislation() {
     mutationFn: async (input: CreateLegislationInput) => {
       const { data, error } = await supabase
         .from('country_legislation')
-        .insert([input])
+        .insert([definedProperties(input)])
         .select()
         .single();
 
@@ -173,7 +174,7 @@ export function useUpdateLegislation() {
     mutationFn: async ({ id, ...updates }: { id: string } & Partial<CreateLegislationInput>) => {
       const { data, error } = await supabase
         .from('country_legislation')
-        .update(updates)
+        .update(definedProperties(updates))
         .eq('id', id)
         .select()
         .single();

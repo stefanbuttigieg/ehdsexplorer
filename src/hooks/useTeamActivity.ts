@@ -11,10 +11,10 @@ export interface TeamActivity {
   entity_id: string | null;
   metadata: Record<string, unknown> | null;
   created_at: string;
-  profile?: {
+  profile?: ({
     display_name: string | null;
     email: string | null;
-  };
+  }) | undefined;
 }
 
 export const useTeamActivity = (teamId: string | null) => {

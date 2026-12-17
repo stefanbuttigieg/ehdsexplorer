@@ -140,11 +140,11 @@ export const useUserNotes = () => {
     mutationFn: async (input: UpdateNoteInput) => {
       if (user) {
         const updateData: Record<string, unknown> = {};
-        if (input.title !== undefined) updateData.title = input.title;
-        if (input.content !== undefined) updateData.content = input.content;
-        if (input.tags !== undefined) updateData.tags = input.tags;
-        if (input.related_content !== undefined) updateData.related_content = input.related_content;
-        if (input.is_pinned !== undefined) updateData.is_pinned = input.is_pinned;
+        if (input.title !== undefined) updateData["title"] = input.title;
+        if (input.content !== undefined) updateData["content"] = input.content;
+        if (input.tags !== undefined) updateData["tags"] = input.tags;
+        if (input.related_content !== undefined) updateData["related_content"] = input.related_content;
+        if (input.is_pinned !== undefined) updateData["is_pinned"] = input.is_pinned;
 
         const { data, error } = await supabase
           .from('user_notes')

@@ -1,5 +1,6 @@
+import { requireDefined } from "@/lib/require-defined";
 import { SEOHead, BreadcrumbSchema } from "@/components/seo";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link } from "@/lib/router-compat";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -19,7 +20,7 @@ const fixTables = (text: string): string => {
   const isRow = (l: string) => /^\s*\|.*\|\s*$/.test(l);
   const isDivider = (l: string) => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(l);
   for (let i = 0; i < lines.length; i++) {
-    const l = lines[i];
+    const l = requireDefined(lines[i]);
     const prev = out[out.length - 1];
     if (isRow(l) && (prev === undefined || !isRow(prev))) {
       if (prev !== undefined && prev.trim() !== "") out.push("");

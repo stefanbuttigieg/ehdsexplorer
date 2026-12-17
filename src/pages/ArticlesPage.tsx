@@ -1,6 +1,7 @@
+import { requireDefined } from "@/lib/require-defined";
 import { SEOHead, BreadcrumbSchema } from "@/components/seo";
 import { useState, useMemo } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -66,7 +67,7 @@ const ArticlesPage = () => {
     // Check for direct article number match
     const articleMatch = searchQuery.match(/^(?:article|art\.?)\s*(\d+)$/i);
     if (articleMatch) {
-      const num = parseInt(articleMatch[1]);
+      const num = parseInt(requireDefined(articleMatch[1]));
       const article = searchableArticles.find(a => a.article_number === num);
       return article ? [article] : [];
     }
@@ -74,7 +75,7 @@ const ArticlesPage = () => {
     // Check for plain number match
     const numMatch = searchQuery.match(/^(\d+)$/);
     if (numMatch) {
-      const num = parseInt(numMatch[1]);
+      const num = parseInt(requireDefined(numMatch[1]));
       const article = searchableArticles.find(a => a.article_number === num);
       if (article) return [article];
     }

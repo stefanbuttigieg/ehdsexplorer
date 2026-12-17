@@ -186,7 +186,7 @@ export default function AdminImplementationTrackerPage() {
 
   // Group obligations by category
   const obligationsByCategory = useMemo(() => {
-    if (!obligations) return {};
+    if (!obligations) return { general: [], primary_use: [], secondary_use: [] };
     return obligations.reduce((acc, ob) => {
       if (!acc[ob.category]) acc[ob.category] = [];
       acc[ob.category].push(ob);

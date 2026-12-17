@@ -1,5 +1,6 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useMemo } from 'react';
-import { Navigate, Link } from 'react-router-dom';
+import { Navigate, Link } from '@/lib/router-compat';
 import { useAuth } from '@/hooks/useAuth';
 import { useCountryAssignments } from '@/hooks/useCountryAssignments';
 import { useEhdsObligations, useCountryObligationStatuses } from '@/hooks/useEhdsObligations';
@@ -82,7 +83,7 @@ export default function CountryManagerDashboard() {
     const map: Record<string, Record<string, { status: string; notes: string | null }>> = {};
     statuses.forEach(s => {
       if (!map[s.country_code]) map[s.country_code] = {};
-      map[s.country_code][s.obligation_id] = { 
+      requireDefined(map[s.country_code])[s.obligation_id] = { 
         status: s.status, 
         notes: s.status_notes 
       };
@@ -321,29 +322,29 @@ export default function CountryManagerDashboard() {
               <CardContent className="flex-1 p-3 sm:p-6 pt-0 sm:pt-0 space-y-3 sm:space-y-4">
                 {/* Status Summary - Compact on mobile */}
                 <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                  <Badge className={`text-xs ${STATUS_COLORS.completed}`}>
+                  <Badge className={`text-xs ${STATUS_COLORS["completed"]}`}>
                     <CheckCircle2 className="h-3 w-3 mr-1" />
                     {country.completed}
                   </Badge>
                   {country.inProgress > 0 && (
-                    <Badge className={`text-xs ${STATUS_COLORS.in_progress}`}>
+                    <Badge className={`text-xs ${STATUS_COLORS["in_progress"]}`}>
                       <Clock className="h-3 w-3 mr-1" />
                       {country.inProgress}
                     </Badge>
                   )}
                   {country.delayed > 0 && (
-                    <Badge className={`text-xs ${STATUS_COLORS.delayed}`}>
+                    <Badge className={`text-xs ${STATUS_COLORS["delayed"]}`}>
                       <AlertCircle className="h-3 w-3 mr-1" />
                       {country.delayed}
                     </Badge>
                   )}
                   {country.blocked > 0 && (
-                    <Badge className={`text-xs ${STATUS_COLORS.blocked}`}>
+                    <Badge className={`text-xs ${STATUS_COLORS["blocked"]}`}>
                       {country.blocked}
                     </Badge>
                   )}
                   {country.pending > 0 && (
-                    <Badge className={`text-xs ${STATUS_COLORS.not_started}`}>
+                    <Badge className={`text-xs ${STATUS_COLORS["not_started"]}`}>
                       {country.pending}
                     </Badge>
                   )}

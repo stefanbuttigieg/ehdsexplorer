@@ -1,5 +1,6 @@
+import { invokeService } from "@/lib/invoke-service";
 import { useState, useEffect, useMemo } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link } from '@/lib/router-compat';
 import { Search, Edit, Save, X, ArrowLeft, Plus, Trash2, FileText, GitCompareArrows, Pencil } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -342,7 +343,7 @@ const AdminImplementingActsPage = () => {
       // Send email alerts if status changed
       if (statusChanged) {
         try {
-          const { error: alertError } = await supabase.functions.invoke('send-status-alert', {
+          const { error: alertError } = await invokeService('send-status-alert', {
             body: {
               implementing_act_id: editedId.trim(),
               old_status: oldStatus,
@@ -443,10 +444,10 @@ const AdminImplementingActsPage = () => {
       const updates = acts.map(act => {
         const patch: Record<string, unknown> = {};
         if (bulkStatus !== '__keep__') {
-          if (act.status !== bulkStatus) patch.previous_status = act.status;
-          patch.status = bulkStatus;
+          if (act.status !== bulkStatus) patch["previous_status"] = act.status;
+          patch["status"] = bulkStatus;
         }
-        if (bulkType !== '__keep__') patch.type = bulkType;
+        if (bulkType !== '__keep__') patch["type"] = bulkType;
         if (bulkThemesMode !== 'keep') {
           const current = act.themes && act.themes.length > 0 ? act.themes : [act.theme];
           let next: string[] = current;
@@ -454,8 +455,8 @@ const AdminImplementingActsPage = () => {
           else if (bulkThemesMode === 'add') next = Array.from(new Set([...current, ...bulkThemes]));
           else if (bulkThemesMode === 'remove') next = current.filter(t => !bulkThemes.includes(t));
           if (next.length === 0) next = [act.theme];
-          patch.themes = next;
-          patch.theme = next[0];
+          patch["themes"] = next;
+          patch["theme"] = next[0];
         }
         return { id: act.id, patch };
       }).filter(u => Object.keys(u.patch).length > 0);

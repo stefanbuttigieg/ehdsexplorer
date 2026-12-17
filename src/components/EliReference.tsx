@@ -10,7 +10,7 @@ import { ELI_LINKS } from "./JsonLdMetadata";
 
 interface EliReferenceProps {
   type: "article" | "recital" | "regulation";
-  number?: number;
+  number?: (number) | undefined;
   showLabel?: boolean;
 }
 

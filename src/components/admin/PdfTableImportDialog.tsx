@@ -1,3 +1,6 @@
+import { definedProperties } from "@/lib/defined-properties";
+import { invokeService } from "@/lib/invoke-service";
+import { requireDefined } from "@/lib/require-defined";
 import { useState } from "react";
 import { FileUp, Loader2, Merge } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -31,7 +34,7 @@ export function PdfTableImportDialog({ actId, open, onOpenChange, startOrder }: 
         .upload(path, file, { contentType: "application/pdf", upsert: false });
       if (upErr) throw upErr;
       const { data: pub } = supabase.storage.from("temp-pdf-imports").getPublicUrl(path);
-      const { data, error } = await supabase.functions.invoke("parse-implementing-act-pdf", { body: { pdfUrl: pub.publicUrl } });
+      const { data, error } = await invokeService('parse-implementing-act-pdf', { body: { pdfUrl: pub.publicUrl } });
       if (error) throw error;
       if (!data?.success) throw new Error(data?.error || "Could not read the PDF");
       const found = extractMarkdownTables(data.content as string);
@@ -59,7 +62,7 @@ export function PdfTableImportDialog({ actId, open, onOpenChange, startOrder }: 
         if (error) throw error;
         const keys = columnKeys(c.headers);
         const { error: colErr } = await supabase.from("implementing_act_data_columns")
-          .insert(c.headers.map((h, i) => ({ table_id: table.id, name: h, column_key: keys[i], sort_order: i })));
+          .insert(definedProperties(c.headers.map((h, i) => ({ table_id: table.id, name: h, column_key: requireDefined(keys[i]), sort_order: i }))));
         if (colErr) throw colErr;
         const { error: rowErr } = await supabase.from("implementing_act_data_rows").insert(
           c.rows.map((r, i) => ({ table_id: table.id, sort_order: i, values: Object.fromEntries(keys.map((k, j) => [k, r[j] ?? ""])) })),
@@ -78,12 +81,12 @@ export function PdfTableImportDialog({ actId, open, onOpenChange, startOrder }: 
   const joinSelected = () => {
     const idx = candidates.map((c, i) => (c.selected ? i : -1)).filter((i) => i >= 0);
     if (idx.length < 2) return;
-    const merged = { ...mergeTables(idx.map((i) => candidates[i])), selected: true, name: candidates[idx[0]].name };
+    const merged = { ...mergeTables(idx.map((i) => requireDefined(candidates[i]))), selected: true, name: requireDefined(candidates[requireDefined(idx[0])]).name };
     setCandidates((cs) => cs.flatMap((c, i) => (i === idx[0] ? [merged] : idx.includes(i) ? [] : [c])));
     toast({ title: `Joined ${idx.length} tables`, description: "Rows follow page order under the first table's columns." });
   };
   const joinWithPrevious = (i: number) => {
-    const merged = { ...mergeTables([candidates[i - 1], candidates[i]]), selected: true, name: candidates[i - 1].name };
+    const merged = { ...mergeTables([requireDefined(candidates[i - 1]), requireDefined(candidates[i])]), selected: true, name: requireDefined(candidates[i - 1]).name };
     setCandidates((cs) => cs.flatMap((c, j) => (j === i - 1 ? [merged] : j === i ? [] : [c])));
   };
 

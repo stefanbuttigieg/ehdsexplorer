@@ -1,5 +1,6 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from '@/lib/router-compat';
 import { ArrowLeft, Plus, Pencil, Trash2, Eye, EyeOff, GripVertical, HelpCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -134,7 +135,7 @@ const AdminHelpCenterFaqPage = () => {
     if (!acc[faq.category]) {
       acc[faq.category] = [];
     }
-    acc[faq.category].push(faq);
+    requireDefined(acc[faq.category]).push(faq);
     return acc;
   }, {} as Record<string, HelpCenterFaq[]>) || {};
 

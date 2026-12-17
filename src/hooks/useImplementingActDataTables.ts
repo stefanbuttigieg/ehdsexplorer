@@ -1,3 +1,5 @@
+import { definedProperties } from "@/lib/defined-properties";
+import { requireDefined } from "@/lib/require-defined";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -100,7 +102,7 @@ export function useDataTableMutations(implementingActId: string) {
   };
 
   const createTable = useMutation({
-    mutationFn: async (input: { name: string; description?: string }) => {
+    mutationFn: async (input: { name: string; description?: (string) | undefined }) => {
       const { data, error } = await supabase
         .from("implementing_act_data_tables")
         .insert({ implementing_act_id: implementingActId, name: input.name, description: input.description || null })
@@ -113,9 +115,9 @@ export function useDataTableMutations(implementingActId: string) {
   });
 
   const updateTable = useMutation({
-    mutationFn: async (input: { id: string; name?: string; description?: string; is_published?: boolean; sort_order?: number }) => {
+    mutationFn: async (input: { id: string; name?: (string) | undefined; description?: (string) | undefined; is_published?: (boolean) | undefined; sort_order?: (number) | undefined }) => {
       const { id, ...rest } = input;
-      const { error } = await supabase.from("implementing_act_data_tables").update(rest).eq("id", id);
+      const { error } = await supabase.from("implementing_act_data_tables").update(definedProperties(rest)).eq("id", id);
       if (error) throw error;
     },
     onSuccess: invalidate,
@@ -156,7 +158,7 @@ export function useDataTableMutations(implementingActId: string) {
         }
         for (let i = 0; i < moving.length; i++) {
           const { error } = await supabase.from("implementing_act_data_rows")
-            .update({ table_id: created.id, sort_order: i }).eq("id", moving[i]).eq("table_id", input.table.id);
+            .update({ table_id: created.id, sort_order: i }).eq("id", requireDefined(moving[i])).eq("table_id", input.table.id);
           if (error) throw error;
         }
       } catch (e) {
@@ -177,7 +179,7 @@ export function useDataTableMutations(implementingActId: string) {
   const reorderTables = useMutation({
     mutationFn: async (orderedIds: string[]) => {
       for (let i = 0; i < orderedIds.length; i++) {
-        const { error } = await supabase.from("implementing_act_data_tables").update({ sort_order: i }).eq("id", orderedIds[i]);
+        const { error } = await supabase.from("implementing_act_data_tables").update({ sort_order: i }).eq("id", requireDefined(orderedIds[i]));
         if (error) throw error;
       }
     },
@@ -196,19 +198,19 @@ export function useDataColumnMutations(tableId: string) {
   };
 
   const createColumn = useMutation({
-    mutationFn: async (input: { name: string; column_key: string; sort_order?: number }) => {
+    mutationFn: async (input: { name: string; column_key: string; sort_order?: (number) | undefined }) => {
       const { error } = await supabase
         .from("implementing_act_data_columns")
-        .insert({ table_id: tableId, ...input });
+        .insert(definedProperties({ table_id: tableId, ...input }));
       if (error) throw error;
     },
     onSuccess: invalidate,
   });
 
   const updateColumn = useMutation({
-    mutationFn: async (input: { id: string; name?: string; column_key?: string }) => {
+    mutationFn: async (input: { id: string; name?: (string) | undefined; column_key?: (string) | undefined }) => {
       const { id, ...rest } = input;
-      const { error } = await supabase.from("implementing_act_data_columns").update(rest).eq("id", id).eq("table_id", tableId).select("id").single();
+      const { error } = await supabase.from("implementing_act_data_columns").update(definedProperties(rest)).eq("id", id).eq("table_id", tableId).select("id").single();
       if (error) throw error;
     },
     onSuccess: invalidate,
@@ -230,7 +232,7 @@ export function useDataRowMutations(tableId: string) {
   const invalidate = () => qc.invalidateQueries({ queryKey: ["ia-data-rows", tableId] });
 
   const createRow = useMutation({
-    mutationFn: async (input: { values: Record<string, string>; sort_order?: number }) => {
+    mutationFn: async (input: { values: Record<string, string>; sort_order?: (number) | undefined }) => {
       const { error } = await supabase
         .from("implementing_act_data_rows")
         .insert({ table_id: tableId, values: input.values, sort_order: input.sort_order || 0 });

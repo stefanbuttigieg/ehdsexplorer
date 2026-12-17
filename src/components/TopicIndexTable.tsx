@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
 interface TopicIndexTableProps {
   stakeholderType: 'citizen' | 'healthtech' | 'healthcare_professional' | 'researcher' | 'policy_maker';
   title?: string;
-  description?: string;
+  description?: (string) | undefined;
   showRecitals?: boolean;
   className?: string;
 }

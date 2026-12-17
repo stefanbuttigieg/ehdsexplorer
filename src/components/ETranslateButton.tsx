@@ -51,14 +51,14 @@ const EU_LANGUAGES: { code: string; name: string }[] = [
 
 interface ETranslateButtonProps {
   text: string;
-  sourceLanguage?: string;
-  targetType?: ETranslationTargetType;
-  targetId?: string;
-  targetField?: string;
-  variant?: "default" | "outline" | "ghost" | "secondary";
-  size?: "default" | "sm" | "lg" | "icon";
-  label?: string;
-  defaultTarget?: string;
+  sourceLanguage?: (string) | undefined;
+  targetType?: (ETranslationTargetType) | undefined;
+  targetId?: (string) | undefined;
+  targetField?: (string) | undefined;
+  variant?: ("default" | "outline" | "ghost" | "secondary") | undefined;
+  size?: ("default" | "sm" | "lg" | "icon") | undefined;
+  label?: (string) | undefined;
+  defaultTarget?: (string) | undefined;
 }
 
 export function ETranslateButton({

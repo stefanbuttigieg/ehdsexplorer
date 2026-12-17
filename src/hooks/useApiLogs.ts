@@ -32,7 +32,7 @@ export interface ApiLogWithDetails extends ApiLog {
 export const useApiLogs = (filters?: {
   userId?: string;
   apiKeyId?: string;
-  statusCode?: number;
+  statusCode?: (number) | undefined;
   limit?: number;
 }) => {
   const { user, isAdmin, isSuperAdmin } = useAuth();

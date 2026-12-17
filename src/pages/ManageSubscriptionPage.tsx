@@ -1,5 +1,6 @@
+import { invokeService } from "@/lib/invoke-service";
 import { useEffect, useState } from "react";
-import { useSearchParams, Link } from "react-router-dom";
+import { useSearchParams, Link } from "@/lib/router-compat";
 import { Mail, Trash2, Loader2, Bell, Globe, FileText, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -95,7 +96,7 @@ const ManageSubscriptionPage = () => {
       if (!subscription) return;
 
       // Send confirmation email first, while the subscription still proves ownership
-      await supabase.functions.invoke("send-unsubscribe-confirmation", {
+      await invokeService('send-unsubscribe-confirmation', {
         body: { token: subscription.unsubscribe_token },
       }).catch(() => {});
 
@@ -127,7 +128,7 @@ const ManageSubscriptionPage = () => {
     try {
       // Send confirmation email first, while a subscription still proves ownership
       if (subscriptions[0]) {
-        await supabase.functions.invoke("send-unsubscribe-confirmation", {
+        await invokeService('send-unsubscribe-confirmation', {
           body: { token: subscriptions[0].unsubscribe_token, unsubscribed_from: "all" },
         }).catch(() => {});
       }

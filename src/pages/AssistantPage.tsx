@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { 
   Send, Trash2, Loader2, User, AlertCircle, ThumbsUp, ThumbsDown, 
@@ -18,7 +19,7 @@ import ReactMarkdown from 'react-markdown';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
 import { format } from 'date-fns';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import AIRoleSelector from '@/components/AIRoleSelector';
 import AIContextSuggestions from '@/components/AIContextSuggestions';
 import AIConversationActions from '@/components/AIConversationActions';
@@ -91,11 +92,11 @@ const AssistantPage: React.FC = () => {
   };
 
   const handleFeedback = async (messageIndex: number, feedbackType: 'positive' | 'negative') => {
-    const assistantMessage = messages[messageIndex];
+    const assistantMessage = requireDefined(messages[messageIndex]);
     if (assistantMessage.role !== 'assistant') return;
     let userQuery = '';
     for (let i = messageIndex - 1; i >= 0; i--) {
-      if (messages[i].role === 'user') { userQuery = messages[i].content; break; }
+      if (requireDefined(messages[i]).role === 'user') { userQuery = requireDefined(messages[i]).content; break; }
     }
     try {
       const { data: { user } } = await supabase.auth.getUser();
@@ -150,7 +151,7 @@ const AssistantPage: React.FC = () => {
       formData.append('audio', audioBlob, 'recording.webm');
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) throw new Error('Sign in required');
-      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/elevenlabs-stt`, {
+      const response = await fetch(`/api/services/elevenlabs-stt`, {
         method: 'POST', headers: { 'Authorization': `Bearer ${session.access_token}` }, body: formData,
       });
       if (!response.ok) throw new Error('Transcription failed');
@@ -167,7 +168,7 @@ const AssistantPage: React.FC = () => {
       const cleanText = text.replace(/\*\*/g, '').replace(/\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/#{1,6}\s/g, '').replace(/`[^`]+`/g, '').replace(/\n+/g, ' ');
       const { data: { session } } = await supabase.auth.getSession();
   if (!session) throw new Error('Sign in required');
-      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/elevenlabs-tts`, {
+      const response = await fetch(`/api/services/elevenlabs-tts`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${session.access_token}` },
         body: JSON.stringify({ text: cleanText }),
@@ -462,7 +463,7 @@ const AssistantPage: React.FC = () => {
               ))}
 
               {/* Feedback row for last assistant message */}
-              {messages.length > 0 && messages[messages.length - 1].role === 'assistant' && !isLoading && (
+              {messages.length > 0 && requireDefined(messages[messages.length - 1]).role === 'assistant' && !isLoading && (
                 <div className="flex items-center gap-1 pl-11">
                   <Button
                     variant="ghost"
@@ -486,7 +487,7 @@ const AssistantPage: React.FC = () => {
                     variant="ghost"
                     size="icon"
                     className="h-7 w-7"
-                    onClick={() => isSpeaking ? stopSpeaking() : speakText(messages[messages.length - 1].content)}
+                    onClick={() => isSpeaking ? stopSpeaking() : speakText(requireDefined(messages[messages.length - 1]).content)}
                   >
                     {isSpeaking ? <Square className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
                   </Button>

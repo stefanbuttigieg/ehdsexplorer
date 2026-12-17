@@ -1,5 +1,6 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useState, useEffect, useCallback, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { Helmet } from "react-helmet-async";
 import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
@@ -166,7 +167,7 @@ const QuizGamePage = () => {
     }
     
     const timeSpent = QUESTION_TIME_LIMIT;
-    const currentQuestion = questions[currentIndex];
+    const currentQuestion = requireDefined(questions[currentIndex]);
     
     setResults(prev => [...prev, {
       questionId: currentQuestion.id,
@@ -191,7 +192,7 @@ const QuizGamePage = () => {
     }
     
     const timeSpent = QUESTION_TIME_LIMIT - timeRemaining;
-    const currentQuestion = questions[currentIndex];
+    const currentQuestion = requireDefined(questions[currentIndex]);
     const isCorrect = selectedOption === currentQuestion.correctIndex;
     
     setResults(prev => [...prev, {

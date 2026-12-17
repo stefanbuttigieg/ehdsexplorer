@@ -1,3 +1,5 @@
+import { definedProperties } from "@/lib/defined-properties";
+import { requireDefined } from "@/lib/require-defined";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { DefinitionSource } from "./useDefinitions";
@@ -55,8 +57,8 @@ export const useAddDefinitionSource = () => {
       definition_id: number;
       source: DefinitionSource;
       source_text: string;
-      source_article?: number | null;
-      implementing_act_id?: string | null;
+      source_article?: (number | null) | undefined;
+      implementing_act_id?: (string | null) | undefined;
     }) => {
       const { data, error } = await supabase
         .from("definition_sources")
@@ -87,16 +89,16 @@ export const useUpdateDefinitionSource = () => {
     mutationFn: async (params: {
       id: string;
       source_text: string;
-      source_article?: number | null;
-      implementing_act_id?: string | null;
+      source_article?: (number | null) | undefined;
+      implementing_act_id?: (string | null) | undefined;
     }) => {
       const { data, error } = await supabase
         .from("definition_sources")
-        .update({
+        .update(definedProperties({
           source_text: params.source_text,
           source_article: params.source_article,
           implementing_act_id: params.implementing_act_id !== undefined ? params.implementing_act_id : undefined,
-        })
+        }))
         .eq("id", params.id)
         .select()
         .single();
@@ -134,7 +136,7 @@ export const groupSourcesByDefinition = (sources: DefinitionSourceRecord[]) => {
     if (!acc[source.definition_id]) {
       acc[source.definition_id] = [];
     }
-    acc[source.definition_id].push(source);
+    requireDefined(acc[source.definition_id]).push(source);
     return acc;
   }, {} as Record<number, DefinitionSourceRecord[]>);
 };

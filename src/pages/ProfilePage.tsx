@@ -1,5 +1,6 @@
+import { invokeService } from "@/lib/invoke-service";
 import { useState, useEffect } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "@/lib/router-compat";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import Layout from "@/components/Layout";
@@ -183,7 +184,7 @@ const ProfilePage = () => {
 
     setIsUpdatingPassword(true);
     try {
-      const { data, error } = await supabase.functions.invoke("update-own-password", {
+      const { data, error } = await invokeService('update-own-password', {
         body: { newPassword },
       });
 

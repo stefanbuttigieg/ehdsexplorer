@@ -1,3 +1,5 @@
+import { requireDefined } from "@/lib/require-defined";
+import { useHydratedState } from "@/hooks/useHydratedState";
 import { useState, useEffect, useCallback } from "react";
 
 export type FontSize = "small" | "medium" | "large" | "x-large";
@@ -17,7 +19,7 @@ const fontSizeLabels: Record<FontSize, string> = {
 };
 
 export function useFontSize() {
-  const [fontSize, setFontSizeState] = useState<FontSize>(() => {
+  const [fontSize, setFontSizeState] = useHydratedState<FontSize>("medium", () => {
     const stored = localStorage.getItem("ehds-font-size");
     return (stored as FontSize) || "medium";
   });
@@ -36,7 +38,7 @@ export function useFontSize() {
     const sizes: FontSize[] = ["small", "medium", "large", "x-large"];
     const currentIndex = sizes.indexOf(fontSize);
     if (currentIndex < sizes.length - 1) {
-      setFontSize(sizes[currentIndex + 1]);
+      setFontSize(requireDefined(sizes[currentIndex + 1]));
     }
   }, [fontSize, setFontSize]);
 
@@ -44,7 +46,7 @@ export function useFontSize() {
     const sizes: FontSize[] = ["small", "medium", "large", "x-large"];
     const currentIndex = sizes.indexOf(fontSize);
     if (currentIndex > 0) {
-      setFontSize(sizes[currentIndex - 1]);
+      setFontSize(requireDefined(sizes[currentIndex - 1]));
     }
   }, [fontSize, setFontSize]);
 

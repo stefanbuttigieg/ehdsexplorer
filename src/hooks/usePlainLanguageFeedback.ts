@@ -1,3 +1,4 @@
+import { invokeService } from "@/lib/invoke-service";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -23,7 +24,7 @@ export const usePlainLanguageFeedback = (translationId: string) => {
     setIsSubmitting(true);
     try {
       // Use edge function for rate-limited feedback submission
-      const response = await supabase.functions.invoke("submit-feedback", {
+      const response = await invokeService('submit-feedback', {
         body: {
           translation_id: translationId,
           feedback_type: type,

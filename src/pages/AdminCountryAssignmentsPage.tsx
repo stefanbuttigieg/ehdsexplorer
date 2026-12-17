@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -115,7 +116,7 @@ export default function AdminCountryAssignmentsPage() {
       if (!grouped[assignment.user_id]) {
         grouped[assignment.user_id] = [];
       }
-      grouped[assignment.user_id].push(assignment);
+      requireDefined(grouped[assignment.user_id]).push(assignment);
     });
     return grouped;
   }, [assignments]);

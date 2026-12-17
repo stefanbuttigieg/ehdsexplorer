@@ -18,7 +18,7 @@ export function safeCell(v: unknown): string {
   return /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
 }
 
-export async function buildAllTablesWorkbook(acts: { id: string; articleReference?: string; title: string }[]): Promise<Blob> {
+export async function buildAllTablesWorkbook(acts: { id: string; articleReference?: (string) | undefined; title: string }[]): Promise<Blob> {
   const [{ data: tables, error: e1 }, { data: cols, error: e2 }, { data: rows, error: e3 }] = await Promise.all([
     supabase.from("implementing_act_data_tables").select("*").order("sort_order"),
     supabase.from("implementing_act_data_columns").select("*").order("sort_order"),
@@ -37,7 +37,7 @@ export async function buildAllTablesWorkbook(acts: { id: string; articleReferenc
   const used = new Set(["contents"]);
   const actOrder = new Map(acts.map((a, i) => [a.id, i]));
   const sorted = [...(tables ?? [])].sort((a, b) =>
-    (actOrder.get(a.implementing_act_id) ?? 1e9) - (actOrder.get(b.implementing_act_id) ?? 1e9) || a.sort_order - b.sort_order);
+    (actOrder.get(a.implementing_act_id) ?? 1e9) - (actOrder.get(b.implementing_act_id) ?? 1e9) || (a.sort_order ?? 0) - (b.sort_order ?? 0));
   for (const t of sorted) {
     const act = acts.find(a => a.id === t.implementing_act_id);
     const ref = act?.articleReference || t.implementing_act_id;

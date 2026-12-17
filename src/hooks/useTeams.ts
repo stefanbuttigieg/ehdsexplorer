@@ -24,26 +24,26 @@ export interface TeamMembership {
 }
 
 export interface TeamMemberWithProfile extends TeamMembership {
-  profile?: {
+  profile?: ({
     display_name: string | null;
     email: string | null;
-  };
+  }) | undefined;
 }
 
 export interface TeamWithMembership extends Team {
-  membership?: TeamMembership;
-  member_count?: number;
+  membership?: (TeamMembership) | undefined;
+  member_count?: (number) | undefined;
 }
 
 interface CreateTeamInput {
   name: string;
-  description?: string;
+  description?: (string) | undefined;
 }
 
 interface UpdateTeamInput {
   id: string;
-  name?: string;
-  description?: string;
+  name?: (string) | undefined;
+  description?: (string) | undefined;
 }
 
 interface InviteMemberInput {

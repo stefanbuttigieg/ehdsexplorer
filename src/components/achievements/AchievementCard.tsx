@@ -12,7 +12,7 @@ interface AchievementCardProps {
   tier: AchievementTier;
   points: number;
   isUnlocked: boolean;
-  unlockedAt?: string;
+  unlockedAt?: string | undefined;
   progress?: number;
   requirementValue: number;
   currentValue?: number;

@@ -52,7 +52,7 @@ Keep your response focused, practical, and actionable.`;
 
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ehds-assistant`,
+        `/api/services/ehds-assistant`,
         {
           method: 'POST',
           headers: {

@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -61,7 +62,7 @@ export const groupByRegulation = (references: CrossRegulationReference[]) => {
         references: [],
       };
     }
-    acc[ref.regulation_short_name].references.push(ref);
+    requireDefined(acc[ref.regulation_short_name]).references.push(ref);
     return acc;
   }, {} as Record<string, { name: string; shortName: string; references: CrossRegulationReference[] }>);
 };

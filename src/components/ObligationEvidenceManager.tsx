@@ -32,7 +32,7 @@ interface ObligationEvidenceManagerProps {
   countryCode: string;
   obligationId: string;
   obligationName: string;
-  canEdit?: boolean;
+  canEdit?: (boolean) | undefined;
 }
 
 export const ObligationEvidenceManager = ({

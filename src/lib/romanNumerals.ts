@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 export const toRoman = (num: number): string => {
   const romanNumerals: [number, string][] = [
     [1000, 'M'],
@@ -43,8 +44,8 @@ export const fromRoman = (roman: string): number => {
   const upperRoman = roman.toUpperCase();
 
   for (let i = 0; i < upperRoman.length; i++) {
-    const current = romanValues[upperRoman[i]];
-    const next = romanValues[upperRoman[i + 1]];
+    const current = requireDefined(romanValues[requireDefined(upperRoman[i])]);
+    const next = romanValues[requireDefined(upperRoman[i + 1])];
 
     if (next && current < next) {
       result -= current;

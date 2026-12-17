@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useState } from "react";
 import { ArrowUp, ArrowDown, Plus, Trash2, Eye, EyeOff, Pencil, GripVertical, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -76,7 +77,7 @@ const AdminSidebarPage = () => {
   const handleMoveUp = async (item: SidebarItem, sectionItems: SidebarItem[]) => {
     const idx = sectionItems.findIndex(i => i.id === item.id);
     if (idx <= 0) return;
-    const prev = sectionItems[idx - 1];
+    const prev = requireDefined(sectionItems[idx - 1]);
     await Promise.all([
       updateItem.mutateAsync({ id: item.id, updates: { sort_order: prev.sort_order } }),
       updateItem.mutateAsync({ id: prev.id, updates: { sort_order: item.sort_order } }),
@@ -86,7 +87,7 @@ const AdminSidebarPage = () => {
   const handleMoveDown = async (item: SidebarItem, sectionItems: SidebarItem[]) => {
     const idx = sectionItems.findIndex(i => i.id === item.id);
     if (idx >= sectionItems.length - 1) return;
-    const next = sectionItems[idx + 1];
+    const next = requireDefined(sectionItems[idx + 1]);
     await Promise.all([
       updateItem.mutateAsync({ id: item.id, updates: { sort_order: next.sort_order } }),
       updateItem.mutateAsync({ id: next.id, updates: { sort_order: item.sort_order } }),

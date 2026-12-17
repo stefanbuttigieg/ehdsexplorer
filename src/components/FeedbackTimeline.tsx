@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useMemo, useState } from "react";
 import { format, startOfWeek, startOfDay, startOfMonth, addDays, addWeeks, addMonths, parse, isValid } from "date-fns";
 import { Button } from "@/components/ui/button";
@@ -19,10 +20,10 @@ export function deadlineMarkers(deadline: string | null | undefined, name?: stri
   const prefix = name ? `${name}: ` : "";
   const out: TimelineMarker[] = [];
   if (parts.length > 1) {
-    const o = toDate(parts[0]);
+    const o = toDate(requireDefined(parts[0]));
     if (o) out.push({ date: o, label: `${prefix}feedback opened ${format(o, "dd MMM yyyy")}`, kind: "open" });
   }
-  const c = toDate(parts[parts.length - 1]);
+  const c = toDate(requireDefined(parts[parts.length - 1]));
   if (c) out.push({ date: c, label: `${prefix}feedback deadline ${format(c, "dd MMM yyyy")}`, kind: "close" });
   return out;
 }
@@ -39,7 +40,7 @@ const floor = (d: Date, u: Unit) => (u === "day" ? startOfDay(d) : u === "week" 
 const step = (d: Date, u: Unit) => (u === "day" ? addDays(d, 1) : u === "week" ? addWeeks(d, 1) : addMonths(d, 1));
 const labelOf = (d: Date, u: Unit) => (u === "month" ? format(d, "MMM yyyy") : u === "week" ? `Week of ${format(d, "dd MMM yyyy")}` : format(d, "dd MMM yyyy"));
 
-export function FeedbackTimeline({ items, markers = [] }: { items: TimelineItem[]; markers?: TimelineMarker[] }) {
+export function FeedbackTimeline({ items, markers = [] }: { items: TimelineItem[]; markers?: (TimelineMarker[]) | undefined }) {
   const [unit, setUnit] = useState<Unit>("week");
 
   const { buckets, max, dated, first, last, peak } = useMemo(() => {

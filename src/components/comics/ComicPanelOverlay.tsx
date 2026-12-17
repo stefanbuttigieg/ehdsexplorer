@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 /**
  * Speech bubble overlays for comic panels.
  * Renders narration boxes and character speech bubbles on top of the illustration.
@@ -5,7 +6,7 @@
 
 interface ComicPanelOverlayProps {
   narration?: string;
-  dialogue?: { character: string; text: string }[];
+  dialogue?: { character: string; text: string }[] | undefined;
 }
 
 // Positions for speech bubbles — spread across the panel
@@ -53,7 +54,7 @@ export const ComicPanelOverlay = ({ narration, dialogue }: ComicPanelOverlayProp
       {/* Speech bubbles */}
       {hasDialogue &&
         dialogue.map((d, i) => {
-          const pos = BUBBLE_POSITIONS[i % BUBBLE_POSITIONS.length];
+          const pos = requireDefined(BUBBLE_POSITIONS[i % BUBBLE_POSITIONS.length]);
           // Offset narration-caused bubbles downward
           const adjustedPos = narration
             ? { ...pos, top: pos.top ? `${parseInt(pos.top) + 10}%` : pos.top }

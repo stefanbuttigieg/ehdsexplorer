@@ -1,5 +1,6 @@
+import { requireDefined } from "@/lib/require-defined";
 import { SEOHead, BreadcrumbSchema } from "@/components/seo";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link } from "@/lib/router-compat";
 import { useEffect, useState, useMemo } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -70,7 +71,7 @@ const RecitalsPage = () => {
     // Check for direct recital number match
     const recitalMatch = searchQuery.match(/^(?:recital|rec\.?)\s*(\d+)$/i);
     if (recitalMatch) {
-      const num = parseInt(recitalMatch[1]);
+      const num = parseInt(requireDefined(recitalMatch[1]));
       const recital = searchableRecitals.find(r => r.recital_number === num);
       return recital ? [recital] : [];
     }
@@ -78,7 +79,7 @@ const RecitalsPage = () => {
     // Check for plain number match
     const numMatch = searchQuery.match(/^(\d+)$/);
     if (numMatch) {
-      const num = parseInt(numMatch[1]);
+      const num = parseInt(requireDefined(numMatch[1]));
       const recital = searchableRecitals.find(r => r.recital_number === num);
       if (recital) return [recital];
     }
@@ -86,7 +87,7 @@ const RecitalsPage = () => {
     // Check for article reference search (find recitals related to an article)
     const articleMatch = searchQuery.match(/^(?:article|art\.?)\s*(\d+)$/i);
     if (articleMatch) {
-      const articleNum = parseInt(articleMatch[1]);
+      const articleNum = parseInt(requireDefined(articleMatch[1]));
       return searchableRecitals.filter(r => 
         r.related_articles && r.related_articles.includes(articleNum)
       );

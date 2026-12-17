@@ -1,3 +1,4 @@
+import { invokeService } from "@/lib/invoke-service";
 import { useMemo, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -70,7 +71,7 @@ const AnalyticsWidget = () => {
   const { data, isLoading, error, refetch } = useQuery({
     queryKey: ["umami-analytics", dateRange.startAt, dateRange.endAt],
     queryFn: async (): Promise<AnalyticsResponse> => {
-      const { data, error } = await supabase.functions.invoke("get-umami-analytics", {
+      const { data, error } = await invokeService('get-umami-analytics', {
         body: { startAt: dateRange.startAt, endAt: dateRange.endAt },
       });
       if (error) throw error;

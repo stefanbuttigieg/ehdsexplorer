@@ -5,7 +5,7 @@ const getPageProps = (pathname: string): Record<string, unknown> => {
   if (m) return { page_type: m[1], content_number: Number(m[2]), content_key: `${m[1]}-${m[2]}` };
   return { page_type: pathname === '/' ? 'home' : pathname.split('/')[1] || 'other', content_number: null, content_key: null };
 };
-import { useLocation } from 'react-router-dom';
+import { useLocation } from '@/lib/router-compat';
 import posthog from 'posthog-js';
 import { useBetaExperience } from '@/contexts/BetaExperienceContext';
 import { BETA_CHOICE_EVENT, betaEventName, canTrackBeta } from '@/lib/beta-analytics';

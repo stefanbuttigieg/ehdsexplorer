@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useEffect, useState } from 'react';
 import { useAchievements } from '@/hooks/useAchievements';
 import { TIER_COLORS, AchievementTier } from '@/data/achievements';
@@ -6,7 +7,7 @@ import { cn } from '@/lib/utils';
 import { X, ExternalLink } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 
 // Confetti particles for celebration effect
 const ConfettiParticle = ({ delay, color }: { delay: number; color: string }) => (
@@ -47,6 +48,7 @@ export const AchievementUnlockedToast = () => {
       }, 6000);
       return () => clearTimeout(timer);
     }
+    return undefined;
   }, [recentUnlock, clearRecentUnlock]);
 
   if (!recentUnlock) return null;
@@ -75,7 +77,7 @@ export const AchievementUnlockedToast = () => {
               <ConfettiParticle
                 key={i}
                 delay={i * 0.05}
-                color={CONFETTI_COLORS[i % CONFETTI_COLORS.length]}
+                color={requireDefined(CONFETTI_COLORS[i % CONFETTI_COLORS.length])}
               />
             ))}
           </div>

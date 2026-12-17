@@ -1,5 +1,6 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { SearchCommand } from "@/components/SearchCommand";
 import { PopularTopicChips } from "@/components/PopularTopicChips";
 import { Search, Book, FileText, Scale, ListChecks, Bookmark, Files, Clock, MessageSquare, ExternalLink, Gamepad2, StickyNote, Heart, Laptop, Stethoscope, Sparkles, Wrench } from "lucide-react";
@@ -26,8 +27,8 @@ const getFeedbackStatus = (deadline: string) => {
   const parts = deadline.split(" - ");
   if (parts.length !== 2) return null;
   
-  const startDate = parse(parts[0].trim(), "dd MMMM yyyy", new Date());
-  const endDate = parse(parts[1].trim(), "dd MMMM yyyy", new Date());
+  const startDate = parse(requireDefined(parts[0]).trim(), "dd MMMM yyyy", new Date());
+  const endDate = parse(requireDefined(parts[1]).trim(), "dd MMMM yyyy", new Date());
   const now = new Date();
   
   if (isBefore(now, startDate)) {

@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -44,9 +44,9 @@ const typeBadgeColors: Record<ComparisonItemType, string> = {
 interface ContentData {
   title: string;
   content: string;
-  number?: number;
+  number?: (number) | undefined;
   link: string;
-  metadata?: Record<string, string>;
+  metadata?: (Record<string, string>) | undefined;
 }
 
 const ComparePage = () => {

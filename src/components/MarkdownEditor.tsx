@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useState, useRef, useCallback } from 'react';
 import { Eye, Edit2, Bold, Italic, Heading1, Heading2, Heading3, List, ListOrdered, Link, Quote, Table2, ImagePlus, Sigma, Loader2 } from 'lucide-react';
 import remarkMath from 'remark-math';
@@ -24,12 +25,12 @@ const tsvToMarkdownTable = (text: string): string => {
   if (lines.length === 0) return text;
 
   // Detect delimiter: tab or comma
-  const delimiter = lines[0].includes('\t') ? '\t' : ',';
+  const delimiter = requireDefined(lines[0]).includes('\t') ? '\t' : ',';
   const rows = lines.map(line => line.split(delimiter).map(cell => cell.trim()));
 
-  if (rows.length === 0 || rows[0].length === 0) return text;
+  if (rows.length === 0 || requireDefined(rows[0]).length === 0) return text;
 
-  const header = rows[0];
+  const header = requireDefined(rows[0]);
   const divider = header.map(() => '---');
   const dataRows = rows.slice(1);
 
@@ -48,10 +49,10 @@ const tsvToMarkdownTable = (text: string): string => {
 const isTabularText = (text: string): boolean => {
   const lines = text.trim().split(/\r?\n/).filter(l => l.trim());
   if (lines.length < 2) return false;
-  const tabCount = (lines[0].match(/\t/g) || []).length;
+  const tabCount = (requireDefined(lines[0]).match(/\t/g) || []).length;
   if (tabCount >= 1) return true;
   // CSV: consistent comma count across lines
-  const commaCount = (lines[0].match(/,/g) || []).length;
+  const commaCount = (requireDefined(lines[0]).match(/,/g) || []).length;
   if (commaCount >= 2 && lines.slice(1).every(l => (l.match(/,/g) || []).length === commaCount)) return true;
   return false;
 };

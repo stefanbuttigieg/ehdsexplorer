@@ -1,5 +1,5 @@
 import { SEOHead, BreadcrumbSchema } from "@/components/seo";
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { format } from 'date-fns';
 import { Newspaper, Calendar, ChevronRight } from 'lucide-react';
 import Layout from '@/components/Layout';

@@ -1,3 +1,5 @@
+import { invokeService } from "@/lib/invoke-service";
+import { requireDefined } from "@/lib/require-defined";
 import { useState, useMemo, useEffect, useRef } from "react";
 import { Search, Globe, Wand2, Save, Download, RefreshCw, Plus, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -319,11 +321,11 @@ const AdminUITranslationsPage = () => {
     let totalTranslated = 0;
     for (let i = 0; i < chunks.length; i++) {
       try {
-        const { data, error } = await supabase.functions.invoke("translate-ui-strings", {
+        const { data, error } = await invokeService('translate-ui-strings', {
           body: {
             targetLanguage: selectedLang,
             targetLanguageName: lang?.name || selectedLang,
-            keys: chunks[i].map((k) => ({ key: k.key, value: k.value })),
+            keys: requireDefined(chunks[i]).map((k) => ({ key: k.key, value: k.value })),
           },
         });
         if (error) throw error;
@@ -346,7 +348,7 @@ const AdminUITranslationsPage = () => {
 
     const targetLangs = nonEnglishLanguages.filter((l) => l.is_active);
     for (let li = 0; li < targetLangs.length; li++) {
-      const lang = targetLangs[li];
+      const lang = requireDefined(targetLangs[li]);
       const chunkSize = 30;
       const chunks: typeof DEFAULT_UI_KEYS[] = [];
       for (let i = 0; i < allKeys.length; i += chunkSize) {
@@ -355,11 +357,11 @@ const AdminUITranslationsPage = () => {
 
       for (let i = 0; i < chunks.length; i++) {
         try {
-          await supabase.functions.invoke("translate-ui-strings", {
+          await invokeService('translate-ui-strings', {
             body: {
               targetLanguage: lang.code,
               targetLanguageName: lang.name,
-              keys: chunks[i].map((k) => ({ key: k.key, value: k.value })),
+              keys: requireDefined(chunks[i]).map((k) => ({ key: k.key, value: k.value })),
             },
           });
         } catch (e) {

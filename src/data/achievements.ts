@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 export type AchievementTier = 'bronze' | 'silver' | 'gold' | 'platinum';
 export type AchievementCategory = 'reading' | 'chapters' | 'definitions' | 'games' | 'engagement' | 'streaks' | 'exploration';
 
@@ -59,11 +60,11 @@ export const LEVEL_THRESHOLDS = [
 ];
 
 export const getUserLevel = (points: number) => {
-  return LEVEL_THRESHOLDS.find(l => points >= l.minPoints && points <= l.maxPoints) || LEVEL_THRESHOLDS[0];
+  return LEVEL_THRESHOLDS.find(l => points >= l.minPoints && points <= l.maxPoints) || requireDefined(LEVEL_THRESHOLDS[0]);
 };
 
 export const getProgressToNextLevel = (points: number) => {
-  const currentLevel = getUserLevel(points);
+  const currentLevel = requireDefined(getUserLevel(points));
   if (currentLevel.maxPoints === Infinity) return 100;
   
   const pointsInLevel = points - currentLevel.minPoints;

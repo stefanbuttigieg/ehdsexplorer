@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { expect, it } from 'vitest';
 import { fetchCommitteeMeetings } from '../../supabase/functions/scrape-comitology/meetings';
 
@@ -12,8 +13,8 @@ it('fetches later pages so the 11th meeting is included in a ten-record feed', a
   const meetings = await fetchCommitteeMeetings(fetcher);
   expect(calls).toHaveLength(2);
   expect(meetings).toHaveLength(10);
-  expect(meetings[0].title).toBe('11th meeting');
-  expect(meetings[0].date).toBe('22 October 2026');
+  expect(requireDefined(meetings[0]).title).toBe('11th meeting');
+  expect(requireDefined(meetings[0]).date).toBe('22 October 2026');
 });
 
 it('rejects incomplete feeds rather than treating partial retrieval as success', async () => {

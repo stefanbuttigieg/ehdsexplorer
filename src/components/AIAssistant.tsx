@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { MessageCircle, X, Send, Trash2, Loader2, User, AlertCircle, ThumbsUp, ThumbsDown, History, Plus, ChevronLeft, Mic, MicOff, Volume2, Square, Settings2, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -12,7 +13,7 @@ import ReactMarkdown from 'react-markdown';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
 import { format } from 'date-fns';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import AIRoleSelector from './AIRoleSelector';
 import AIContextSuggestions from './AIContextSuggestions';
 import AIConversationActions from './AIConversationActions';
@@ -118,13 +119,13 @@ const AIAssistant: React.FC<AIAssistantProps> = ({ className }) => {
   };
 
   const handleFeedback = async (messageIndex: number, feedbackType: 'positive' | 'negative') => {
-    const assistantMessage = messages[messageIndex];
+    const assistantMessage = requireDefined(messages[messageIndex]);
     if (assistantMessage.role !== 'assistant') return;
 
     let userQuery = '';
     for (let i = messageIndex - 1; i >= 0; i--) {
-      if (messages[i].role === 'user') {
-        userQuery = messages[i].content;
+      if (requireDefined(messages[i]).role === 'user') {
+        userQuery = requireDefined(messages[i]).content;
         break;
       }
     }
@@ -229,7 +230,7 @@ const AIAssistant: React.FC<AIAssistantProps> = ({ className }) => {
       if (!session) throw new Error('Sign in required');
 
       const response = await fetch(
-        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/elevenlabs-stt`,
+        `/api/services/elevenlabs-stt`,
         {
           method: 'POST',
           headers: {
@@ -280,7 +281,7 @@ const AIAssistant: React.FC<AIAssistantProps> = ({ className }) => {
       const { data: { session } } = await supabase.auth.getSession();
   if (!session) throw new Error('Sign in required');
       const response = await fetch(
-        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/elevenlabs-tts`,
+        `/api/services/elevenlabs-tts`,
         {
           method: 'POST',
           headers: {

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { Cookie, X, ChevronUp, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
@@ -40,6 +40,7 @@ const CookieConsentBanner = () => {
         setPreferences(JSON.parse(savedPrefs));
       }
     }
+    return undefined;
   }, []);
 
   useEffect(() => {

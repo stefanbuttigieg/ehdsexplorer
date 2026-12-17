@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useState, useCallback } from 'react';
 import { Upload, FileSpreadsheet, FileJson, FileText, AlertCircle, CheckCircle2, Download, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -28,21 +29,21 @@ interface ParsedRow {
   country_code: string;
   country_name: string;
   title: string;
-  official_title?: string;
-  url?: string;
-  summary?: string;
-  language?: string;
+  official_title?: (string) | undefined;
+  url?: (string) | undefined;
+  summary?: (string) | undefined;
+  language?: (string) | undefined;
   legislation_type: string;
   status: string;
-  status_notes?: string;
-  draft_date?: string;
-  tabled_date?: string;
-  adoption_date?: string;
-  publication_date?: string;
-  effective_date?: string;
-  ehds_articles_referenced?: number[];
-  implementing_act_ids?: string[];
-  enforcement_measures?: string[];
+  status_notes?: (string) | undefined;
+  draft_date?: (string) | undefined;
+  tabled_date?: (string) | undefined;
+  adoption_date?: (string) | undefined;
+  publication_date?: (string) | undefined;
+  effective_date?: (string) | undefined;
+  ehds_articles_referenced?: (number[]) | undefined;
+  implementing_act_ids?: (string[]) | undefined;
+  enforcement_measures?: (string[]) | undefined;
   errors: string[];
 }
 
@@ -69,7 +70,7 @@ function parseCSV(text: string): Record<string, string>[] {
     return result;
   };
 
-  const headers = parseRow(lines[0]).map(h => h.toLowerCase().replace(/\s+/g, '_'));
+  const headers = parseRow(requireDefined(lines[0])).map(h => h.toLowerCase().replace(/\s+/g, '_'));
   return lines.slice(1).map(line => {
     const values = parseRow(line);
     const obj: Record<string, string> = {};
@@ -93,39 +94,39 @@ function parseNumberArray(value: string | undefined): number[] {
 
 function validateRow(raw: Record<string, string>): ParsedRow {
   const errors: string[] = [];
-  const code = (raw.country_code || '').toUpperCase().trim();
+  const code = (raw["country_code"] || '').toUpperCase().trim();
   
   if (!code) errors.push('Missing country_code');
   else if (!EU_COUNTRIES[code]) errors.push(`Invalid country code: ${code}`);
   
-  const title = (raw.title || '').trim();
+  const title = (raw["title"] || '').trim();
   if (!title) errors.push('Missing title');
   
-  const legType = (raw.legislation_type || 'transposition').toLowerCase().trim();
+  const legType = (raw["legislation_type"] || 'transposition').toLowerCase().trim();
   if (!VALID_TYPES.includes(legType)) errors.push(`Invalid type: ${legType}`);
   
-  const status = (raw.status || 'draft').toLowerCase().trim();
+  const status = (raw["status"] || 'draft').toLowerCase().trim();
   if (!VALID_STATUSES.includes(status)) errors.push(`Invalid status: ${status}`);
 
   return {
     country_code: code,
     country_name: EU_COUNTRIES[code] || code,
     title,
-    official_title: raw.official_title || undefined,
-    url: raw.url || undefined,
-    summary: raw.summary || undefined,
-    language: raw.language || undefined,
+    official_title: raw["official_title"] || undefined,
+    url: raw["url"] || undefined,
+    summary: raw["summary"] || undefined,
+    language: raw["language"] || undefined,
     legislation_type: legType,
     status,
-    status_notes: raw.status_notes || undefined,
-    draft_date: raw.draft_date || undefined,
-    tabled_date: raw.tabled_date || undefined,
-    adoption_date: raw.adoption_date || undefined,
-    publication_date: raw.publication_date || undefined,
-    effective_date: raw.effective_date || undefined,
-    ehds_articles_referenced: parseNumberArray(raw.ehds_articles_referenced),
-    implementing_act_ids: parseArrayField(raw.implementing_act_ids),
-    enforcement_measures: parseArrayField(raw.enforcement_measures),
+    status_notes: raw["status_notes"] || undefined,
+    draft_date: raw["draft_date"] || undefined,
+    tabled_date: raw["tabled_date"] || undefined,
+    adoption_date: raw["adoption_date"] || undefined,
+    publication_date: raw["publication_date"] || undefined,
+    effective_date: raw["effective_date"] || undefined,
+    ehds_articles_referenced: parseNumberArray(raw["ehds_articles_referenced"]),
+    implementing_act_ids: parseArrayField(raw["implementing_act_ids"]),
+    enforcement_measures: parseArrayField(raw["enforcement_measures"]),
     errors,
   };
 }
@@ -201,7 +202,7 @@ export default function LegislationBulkImport({ open, onOpenChange }: Props) {
     let success = 0; let failed = 0;
 
     for (let i = 0; i < validRows.length; i++) {
-      const row = validRows[i];
+      const row = requireDefined(validRows[i]);
       const { errors, ...data } = row;
       try {
         const { error } = await supabase.from('country_legislation').insert({

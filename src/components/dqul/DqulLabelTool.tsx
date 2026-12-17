@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useMemo, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -13,7 +14,7 @@ import {
 /** Form order follows Annex I numbering; the label ring keeps the Annex III figure order. */
 const FORM_CATEGORIES = CATEGORIES
   .map((c) => ({ ...c, dimensions: [...c.dimensions].sort((a, b) => a.no - b.no) }))
-  .sort((a, b) => a.dimensions[0].no - b.dimensions[0].no);
+  .sort((a, b) => requireDefined(a.dimensions[0]).no - requireDefined(b.dimensions[0]).no);
 
 const save = (blob: Blob, name: string) => {
   const url = URL.createObjectURL(blob);
@@ -88,7 +89,7 @@ export function DqulLabelTool() {
             if (key) { setSelected(key); panel.current?.scrollIntoView({ block: 'nearest' }); }
           }} dangerouslySetInnerHTML={{ __html: svg }} />
           <div ref={panel} className="rounded-lg border bg-card p-4">
-            <p className="text-xs text-muted-foreground">{cat.name} · Dimension {dim.no} · weight {dim.weight}% · score {displayPct(scores.dimensions[dim.key])}</p>
+            <p className="text-xs text-muted-foreground">{cat.name} · Dimension {dim.no} · weight {dim.weight}% · score {displayPct(requireDefined(scores.dimensions[dim.key]))}</p>
             {dim.metrics.map((mt) => choice(metricId(dim, mt), mt.name, mt.options, dim.metrics.length > 1 ? `(${mt.weight}%)` : undefined))}
           </div>
           <div className="flex flex-wrap gap-2">
@@ -116,7 +117,7 @@ export function DqulLabelTool() {
               <CardContent>
                 {c.dimensions.map((d) => (
                   <div key={d.key} className="border-t py-2 first:border-t-0">
-                    <p className="flex text-sm font-semibold"><span className="flex-1">{d.no}. {d.name} <span className="font-normal text-muted-foreground">({d.weight}% of total)</span></span><span className="tabular-nums">{displayPct(scores.dimensions[d.key])}</span></p>
+                    <p className="flex text-sm font-semibold"><span className="flex-1">{d.no}. {d.name} <span className="font-normal text-muted-foreground">({d.weight}% of total)</span></span><span className="tabular-nums">{displayPct(requireDefined(scores.dimensions[d.key]))}</span></p>
                     {d.metrics.map((mt) => choice(metricId(d, mt), mt.name, mt.options, d.metrics.length > 1 ? `(${mt.weight}%)` : undefined, () => setSelected(d.key)))}
                   </div>
                 ))}

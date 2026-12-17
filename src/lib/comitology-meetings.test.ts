@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { describe, expect, it } from 'vitest';
 import { MEETING_PREVIEW_LIMIT, newestMeetings, isMeetingCacheStale } from './comitology-meetings';
 
@@ -7,8 +8,8 @@ describe('committee meeting preview', () => {
   it('keeps the newest saved copy of each meeting regardless of input order', () => {
     const old = { ...row(1, '15 June 2025'), scraped_at: '2026-10-28T00:00:00Z' };
     const fresh = { ...row(1, '16 June 2025'), scraped_at: '2026-10-30T00:00:00Z' };
-    expect(newestMeetings([fresh, old])[0].date).toBe('16 June 2025');
-    expect(newestMeetings([old, fresh])[0].date).toBe('16 June 2025');
+    expect(requireDefined(newestMeetings([fresh, old])[0]).date).toBe('16 June 2025');
+    expect(requireDefined(newestMeetings([old, fresh])[0]).date).toBe('16 June 2025');
   });
   it('does not refresh again just because an older row remains', () => {
     expect(isMeetingCacheStale([
@@ -30,6 +31,6 @@ describe('committee meeting preview', () => {
   });
   it('counts distinct meetings rather than inferring totals from meeting numbers', () => {
     const rows = Array.from({ length: 10 }, (_, i) => row(i === 9 ? 11 : i + 1, 'TBD'));
-    expect(newestMeetings([...rows, rows[0], { scraped_content: 'invalid' }])).toHaveLength(10);
+    expect(newestMeetings([...rows, requireDefined(rows[0]), { scraped_content: 'invalid' }])).toHaveLength(10);
   });
 });

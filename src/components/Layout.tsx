@@ -1,6 +1,7 @@
+import { useHydratedState } from "@/hooks/useHydratedState";
 import { ReactNode, useState, useEffect, useMemo } from "react";
 import { version } from '../../package.json';
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "@/lib/router-compat";
 import { Book, FileText, Scale, ListChecks, Bookmark, Search, Menu, X, Home, ChevronDown, Files, Keyboard, Github, Shield, Cookie, ScrollText, Accessibility, Code, Newspaper, Settings, HelpCircle, StickyNote, Users, GitCompare, PanelLeftClose, PanelLeft, Trophy, MapPin, Brain, Network, Heart, Laptop, Stethoscope, Sparkles, Wrench, Globe, Medal, MessageCircleQuestion, BookOpen, Layers, ExternalLink, type LucideIcon } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useSidebarItems, type SidebarItem } from "@/hooks/useSidebarItems";
@@ -102,7 +103,7 @@ const ClassicLayout = ({
   children
 }: LayoutProps) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
+  const [sidebarCollapsed, setSidebarCollapsed, sidebarHydrated] = useHydratedState(false, () => {
     const stored = localStorage.getItem('sidebar-collapsed');
     return stored === 'true';
   });
@@ -141,8 +142,9 @@ const ClassicLayout = ({
 
   // Persist collapsed state
   useEffect(() => {
+    if (!sidebarHydrated) return;
     localStorage.setItem('sidebar-collapsed', String(sidebarCollapsed));
-  }, [sidebarCollapsed]);
+  }, [sidebarCollapsed, sidebarHydrated]);
   useKeyboardShortcuts({
     onHelp: () => setShortcutsOpen(true),
     onSearch: () => setSearchOpen(true)

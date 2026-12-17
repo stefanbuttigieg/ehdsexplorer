@@ -1,5 +1,6 @@
+import { requireDefined } from "@/lib/require-defined";
 import { SEOHead, BreadcrumbSchema } from "@/components/seo";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link } from "@/lib/router-compat";
 import { ExternalLink, Calendar, Bookmark, Globe, Clock, CalendarClock, CalendarX, CalendarCheck, Gavel, AlertTriangle } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -26,8 +27,8 @@ const parseFeedbackDeadline = (deadline: string) => {
   const parts = deadline.split(" - ");
   if (parts.length !== 2) return null;
   
-  const startDate = parse(parts[0].trim(), "dd MMMM yyyy", new Date());
-  const endDate = parse(parts[1].trim(), "dd MMMM yyyy", new Date());
+  const startDate = parse(requireDefined(parts[0]).trim(), "dd MMMM yyyy", new Date());
+  const endDate = parse(requireDefined(parts[1]).trim(), "dd MMMM yyyy", new Date());
   
   return { startDate, endDate };
 };

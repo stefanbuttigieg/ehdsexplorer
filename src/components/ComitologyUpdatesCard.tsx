@@ -1,3 +1,4 @@
+import { invokeService } from "@/lib/invoke-service";
 import { useState, useEffect, useCallback } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { ExternalLink, RefreshCw, Calendar, Loader2 } from 'lucide-react';
@@ -30,7 +31,7 @@ export function ComitologyUpdatesCard() {
   const handleRefreshSilent = useCallback(async () => {
     setIsRefreshing(true);
     try {
-      const { data, error } = await supabase.functions.invoke('scrape-comitology');
+      const { data, error } = await invokeService('scrape-comitology');
       if (!error && data?.success) {
         await refetch();
       }
@@ -52,7 +53,7 @@ export function ComitologyUpdatesCard() {
   const handleRefresh = async () => {
     setIsRefreshing(true);
     try {
-      const { data, error } = await supabase.functions.invoke('scrape-comitology');
+      const { data, error } = await invokeService('scrape-comitology');
       if (error) throw error;
       if (data?.success) {
         toast.success(`Found ${data.data?.total || 0} committee meetings`);

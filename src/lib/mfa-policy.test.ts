@@ -1,6 +1,6 @@
 // @ts-ignore Bun runs this focused test; browser dependencies omit Bun types.
 import { describe, test, expect } from 'bun:test';
-import { CODE_PATTERN, RESEND_SECONDS, MAX_ATTEMPTS, sessionIdFromClaims, requiresVerification, codeDigest, generateCode } from '../../supabase/functions/_shared/mfa-policy';
+import { CODE_PATTERN, RESEND_SECONDS, MAX_ATTEMPTS, sessionIdFromClaims, requiresVerification, codeDigest, generateCode } from './services/_shared/mfa-policy';
 
 describe('two-step authentication', () => {
   test('email remains an alternative requiring server verification', () => {

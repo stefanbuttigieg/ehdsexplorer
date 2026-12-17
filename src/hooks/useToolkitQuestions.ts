@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 export interface ToolkitOption {
   value: string;
   label: string;
-  description?: string;
+  description?: (string) | undefined;
 }
 
 export interface ToolkitQuestion {

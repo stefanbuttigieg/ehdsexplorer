@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
@@ -36,7 +37,7 @@ function detectBrowserLanguage(): string {
 function getLanguageFromUrl(): string | null {
   const path = window.location.pathname;
   const match = path.match(/^\/([a-z]{2})(\/|$)/);
-  return match ? match[1] : null;
+  return match ? requireDefined(match[1]) : null;
 }
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
@@ -55,7 +56,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         .order('sort_order');
       
       if (!error && data) {
-        setLanguages(data);
+        setLanguages(data.map(l => ({ ...l, is_active: l.is_active ?? false, sort_order: l.sort_order ?? 0 })));
       }
     }
     fetchLanguages();

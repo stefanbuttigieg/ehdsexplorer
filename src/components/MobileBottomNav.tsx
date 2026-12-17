@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "@/lib/router-compat";
 import { Home, Book, FileText, ListChecks, Search, Menu, Heart, Brain, Scale, Files, Globe, Network, GitCompare, Laptop, Stethoscope, Wrench, Sparkles, Newspaper, MessageCircleQuestion, Bookmark, StickyNote, Trophy, Medal, HelpCircle, Code, Shield, Cookie, ScrollText, Accessibility, Users, Settings, MapPin, BookOpen, Layers, ExternalLink, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useKidsMode } from "@/contexts/KidsModeContext";

@@ -1,3 +1,4 @@
+import { useHydratedState } from "@/hooks/useHydratedState";
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { useSidebarItems } from "@/hooks/useSidebarItems";
 
@@ -20,7 +21,7 @@ const FALLBACK_KIDS_PATHS = new Set([
 export const isKidsFriendlyRoute = (path: string) => FALLBACK_KIDS_PATHS.has(path);
 
 export const KidsModeProvider = ({ children }: { children: ReactNode }) => {
-  const [isKidsMode, setIsKidsMode] = useState(() => {
+  const [isKidsMode, setIsKidsMode, hydrated] = useHydratedState(false, () => {
     return localStorage.getItem("ehds-kids-mode") === "true";
   });
 
@@ -37,13 +38,14 @@ export const KidsModeProvider = ({ children }: { children: ReactNode }) => {
   const checkKidsFriendly = (path: string) => kidsFriendlyPaths.has(path);
 
   useEffect(() => {
+    if (!hydrated) return;
     localStorage.setItem("ehds-kids-mode", String(isKidsMode));
     if (isKidsMode) {
       document.documentElement.classList.add("kids-mode");
     } else {
       document.documentElement.classList.remove("kids-mode");
     }
-  }, [isKidsMode]);
+  }, [isKidsMode, hydrated]);
 
   useEffect(() => {
     if (localStorage.getItem("ehds-kids-mode") === "true") {

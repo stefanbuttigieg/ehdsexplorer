@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useState, useMemo, useRef, useEffect, useCallback, memo } from 'react';
 import { ChevronDown, ChevronRight, Eye, EyeOff, FileText, List, BookOpen, Hash, StickyNote, AlertCircle, MousePointer2 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -21,7 +22,7 @@ interface ExtractionPreviewViewerProps {
   sourceText: string;
   parsedContent: ParsedContent;
   analysis: StructureAnalysis;
-  onReparse?: (content: ParsedContent, analysis: StructureAnalysis) => void;
+  onReparse?: ((content: ParsedContent, analysis: StructureAnalysis) => void) | undefined;
 }
 
 interface ExtractionMatch {
@@ -139,7 +140,7 @@ export function ExtractionPreviewViewer({
         pattern.lastIndex = 0;
         let match;
         while ((match = pattern.exec(sourceText)) !== null) {
-          if (parseInt(match[1]) === a.articleNumber) {
+          if (parseInt(requireDefined(match[1])) === a.articleNumber) {
             found.push({
               type: 'article',
               number: a.articleNumber,
@@ -165,7 +166,7 @@ export function ExtractionPreviewViewer({
         pattern.lastIndex = 0;
         let match;
         while ((match = pattern.exec(sourceText)) !== null) {
-          if (match[1].toUpperCase() === a.romanNumeral) {
+          if (requireDefined(match[1]).toUpperCase() === a.romanNumeral) {
             found.push({
               type: 'annex',
               number: a.annexNumber,
@@ -209,7 +210,7 @@ export function ExtractionPreviewViewer({
     }
     
     // Build segments
-    const segments: Array<{ text: string; match?: ExtractionMatch }> = [];
+    const segments: Array<{ text: string; match?: (ExtractionMatch) | undefined }> = [];
     let lastEnd = 0;
     
     for (const match of matches) {
@@ -421,16 +422,16 @@ export function ExtractionPreviewViewer({
         <div className="flex items-center gap-4">
           <h3 className="font-semibold">Extraction Preview</h3>
           <div className="flex gap-2">
-            <Badge variant="outline" className={TYPE_COLORS.recital.text}>
+            <Badge variant="outline" className={requireDefined(TYPE_COLORS["recital"]).text}>
               {stats.recitals} Recitals
             </Badge>
-            <Badge variant="outline" className={TYPE_COLORS.article.text}>
+            <Badge variant="outline" className={requireDefined(TYPE_COLORS["article"]).text}>
               {stats.articles} Articles
             </Badge>
-            <Badge variant="outline" className={TYPE_COLORS.annex.text}>
+            <Badge variant="outline" className={requireDefined(TYPE_COLORS["annex"]).text}>
               {stats.annexes} Annexes
             </Badge>
-            <Badge variant="outline" className={TYPE_COLORS.footnote.text}>
+            <Badge variant="outline" className={requireDefined(TYPE_COLORS["footnote"]).text}>
               {stats.footnotes} Footnotes
             </Badge>
           </div>
@@ -505,7 +506,7 @@ export function ExtractionPreviewViewer({
               ) : Array.isArray(highlightedSource) ? (
                 highlightedSource.map((segment, i) => {
                   if (segment.match) {
-                    const colors = TYPE_COLORS[segment.match.type];
+                    const colors = requireDefined(TYPE_COLORS[segment.match.type]);
                     const isSelected = 
                       selectedItem?.type === segment.match.type && 
                       selectedItem?.number === segment.match.number;
@@ -548,9 +549,9 @@ export function ExtractionPreviewViewer({
             <ScrollArea className="flex-1">
               <TabsContent value="all" className="m-0 p-2 space-y-2">
                 {/* Recitals */}
-                <Collapsible open={expandedSections.recitals} onOpenChange={() => toggleSection('recitals')}>
+                <Collapsible open={expandedSections["recitals"]} onOpenChange={() => toggleSection('recitals')}>
                   <CollapsibleTrigger className="flex items-center gap-2 w-full p-2 hover:bg-muted rounded">
-                    {expandedSections.recitals ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                    {expandedSections["recitals"] ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
                     <BookOpen className="h-4 w-4 text-blue-500" />
                     <span className="font-medium">Recitals</span>
                     <Badge variant="secondary" className="ml-auto">{stats.recitals}</Badge>
@@ -575,9 +576,9 @@ export function ExtractionPreviewViewer({
                 </Collapsible>
 
                 {/* Articles */}
-                <Collapsible open={expandedSections.articles} onOpenChange={() => toggleSection('articles')}>
+                <Collapsible open={expandedSections["articles"]} onOpenChange={() => toggleSection('articles')}>
                   <CollapsibleTrigger className="flex items-center gap-2 w-full p-2 hover:bg-muted rounded">
-                    {expandedSections.articles ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                    {expandedSections["articles"] ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
                     <List className="h-4 w-4 text-green-500" />
                     <span className="font-medium">Articles</span>
                     <Badge variant="secondary" className="ml-auto">{stats.articles}</Badge>
@@ -611,9 +612,9 @@ export function ExtractionPreviewViewer({
                 </Collapsible>
 
                 {/* Annexes */}
-                <Collapsible open={expandedSections.annexes} onOpenChange={() => toggleSection('annexes')}>
+                <Collapsible open={expandedSections["annexes"]} onOpenChange={() => toggleSection('annexes')}>
                   <CollapsibleTrigger className="flex items-center gap-2 w-full p-2 hover:bg-muted rounded">
-                    {expandedSections.annexes ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                    {expandedSections["annexes"] ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
                     <Hash className="h-4 w-4 text-purple-500" />
                     <span className="font-medium">Annexes</span>
                     <Badge variant="secondary" className="ml-auto">{stats.annexes}</Badge>
@@ -640,9 +641,9 @@ export function ExtractionPreviewViewer({
                 </Collapsible>
 
                 {/* Footnotes */}
-                <Collapsible open={expandedSections.footnotes} onOpenChange={() => toggleSection('footnotes')}>
+                <Collapsible open={expandedSections["footnotes"]} onOpenChange={() => toggleSection('footnotes')}>
                   <CollapsibleTrigger className="flex items-center gap-2 w-full p-2 hover:bg-muted rounded">
-                    {expandedSections.footnotes ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                    {expandedSections["footnotes"] ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
                     <StickyNote className="h-4 w-4 text-amber-500" />
                     <span className="font-medium">Footnotes</span>
                     <Badge variant="secondary" className="ml-auto">{stats.footnotes}</Badge>
@@ -706,7 +707,7 @@ export function ExtractionPreviewViewer({
                         key={a.annexNumber}
                         className={cn(
                           'p-3 border rounded-lg cursor-pointer transition-colors',
-                          TYPE_COLORS.annex.bg,
+                          requireDefined(TYPE_COLORS["annex"]).bg,
                           selectedItem?.type === 'annex' && selectedItem?.number === a.annexNumber && 'ring-2 ring-primary'
                         )}
                         onClick={() => handleItemClick('annex', a.annexNumber)}
@@ -738,7 +739,7 @@ export function ExtractionPreviewViewer({
                         key={f.marker}
                         className={cn(
                           'p-2 border rounded text-xs',
-                          TYPE_COLORS.footnote.bg
+                          requireDefined(TYPE_COLORS["footnote"]).bg
                         )}
                       >
                         <span className="font-mono font-bold">({f.marker})</span>{' '}
@@ -770,13 +771,13 @@ interface ExtractedItemProps {
   type: string;
   number: number | string;
   preview: string;
-  isSelected?: boolean;
-  onClick?: () => void;
-  showContent?: string;
+  isSelected?: (boolean) | undefined;
+  onClick?: (() => void) | undefined;
+  showContent?: (string) | undefined;
 }
 
 const ExtractedItem = ({ type, number, preview, isSelected, onClick, showContent }: ExtractedItemProps) => {
-  const colors = TYPE_COLORS[type] || TYPE_COLORS.article;
+  const colors = requireDefined(TYPE_COLORS[type] || TYPE_COLORS["article"]);
   
   return (
     <div

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { 
   BookOpen, FileText, Scale, Files, ListChecks, Users, Upload, 
   Bell, Link2, BookMarked, StickyNote, Layers, LayoutDashboard,

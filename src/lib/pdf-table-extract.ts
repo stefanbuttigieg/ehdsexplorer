@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 export interface ExtractedTable {
   headers: string[];
   rows: string[][];
@@ -20,18 +21,18 @@ export function extractMarkdownTables(markdown: string): ExtractedTable[] {
   const tables: ExtractedTable[] = [];
   let i = 0;
   while (i < lines.length) {
-    if (isRow(lines[i]) && i + 1 < lines.length && isSeparator(lines[i + 1])) {
-      const headers = cells(lines[i]);
+    if (isRow(requireDefined(lines[i])) && i + 1 < lines.length && isSeparator(requireDefined(lines[i + 1]))) {
+      const headers = cells(requireDefined(lines[i]));
       let context = "";
       for (let j = i - 1; j >= 0 && j >= i - 6; j--) {
-        const t = lines[j].replace(/^#+\s*/, "").replace(/\*\*/g, "").trim();
-        if (t && !isRow(lines[j])) { context = t.slice(0, 200); break; }
+        const t = requireDefined(lines[j]).replace(/^#+\s*/, "").replace(/\*\*/g, "").trim();
+        if (t && !isRow(requireDefined(lines[j]))) { context = t.slice(0, 200); break; }
       }
       const rows: string[][] = [];
       i += 2;
-      while (i < lines.length && isRow(lines[i])) {
-        if (!isSeparator(lines[i])) {
-          const r = cells(lines[i]);
+      while (i < lines.length && isRow(requireDefined(lines[i]))) {
+        if (!isSeparator(requireDefined(lines[i]))) {
+          const r = cells(requireDefined(lines[i]));
           while (r.length < headers.length) r.push("");
           const row = r.slice(0, headers.length);
           if (row.some((c) => c)) rows.push(row);
@@ -66,6 +67,7 @@ export function columnKeys(headers: string[]): string[] {
  */
 export function mergeTables(tables: ExtractedTable[]): ExtractedTable {
   const [first, ...rest] = tables;
+  if (!first) throw new Error("Select at least one table to join");
   const width = first.headers.length;
   const norm = (r: string[]) => r.map((c) => c.trim().toLowerCase()).join("|");
   const fit = (r: string[]) => Array.from({ length: width }, (_, i) =>

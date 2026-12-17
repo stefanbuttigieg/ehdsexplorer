@@ -1,3 +1,5 @@
+import { definedProperties } from "@/lib/defined-properties";
+import { invokeService } from "@/lib/invoke-service";
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -32,10 +34,10 @@ export function useEuRegulationUpdates() {
   });
 
   const updateStatus = useMutation({
-    mutationFn: async ({ id, status, review_notes }: { id: string; status: string; review_notes?: string }) => {
+    mutationFn: async ({ id, status, review_notes }: { id: string; status: string; review_notes?: (string) | undefined }) => {
       const { error } = await supabase
         .from('eu_regulation_updates')
-        .update({ status, review_notes })
+        .update(definedProperties({ status, review_notes }))
         .eq('id', id);
       if (error) throw error;
     },
@@ -63,7 +65,7 @@ export function useEuRegulationUpdates() {
   });
 
   const updateConfig = useMutation({
-    mutationFn: async (updates: { check_times?: string[]; is_enabled?: boolean; target_url?: string }) => {
+    mutationFn: async (updates: { check_times?: (string[]) | undefined; is_enabled?: (boolean) | undefined; target_url?: (string) | undefined }) => {
       const { data: existing } = await supabase
         .from('eu_regulation_check_config')
         .select('id')
@@ -72,7 +74,7 @@ export function useEuRegulationUpdates() {
       if (!existing) throw new Error('No config found');
       const { error } = await supabase
         .from('eu_regulation_check_config')
-        .update(updates)
+        .update(definedProperties(updates))
         .eq('id', existing.id);
       if (error) throw error;
     },
@@ -84,7 +86,7 @@ export function useEuRegulationUpdates() {
 
   const triggerManualCheck = useMutation({
     mutationFn: async () => {
-      const { data, error } = await supabase.functions.invoke('check-eu-regulation-updates');
+      const { data, error } = await invokeService('check-eu-regulation-updates');
       if (error) throw error;
       return data;
     },

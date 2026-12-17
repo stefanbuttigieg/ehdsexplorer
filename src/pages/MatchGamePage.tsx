@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -130,6 +130,7 @@ const MatchGamePage = () => {
       setAttempts((prev) => prev + 1);
       
       const [first, second] = newSelected;
+      if (!first || !second) return;
       
       if (first.matchId === second.matchId && first.type !== second.type) {
         // Match found!

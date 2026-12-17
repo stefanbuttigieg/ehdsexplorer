@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { MessageSquareText, RefreshCw, Users, Globe, Search, X, Paperclip, Swords, Grid3x3 } from "lucide-react";
@@ -34,7 +35,7 @@ const ART_RE = /\b(?:article|art\.?|artikel|articolo|art[ií]culo|artigo|artikke
 
 function articleRefs(text: string): number[] {
   const s = new Set<number>();
-  for (const m of text.matchAll(ART_RE)) { const n = +m[1]; if (n > 0 && n < 200) s.add(n); }
+  for (const m of text.matchAll(ART_RE)) { const n = +requireDefined(m[1]); if (n > 0 && n < 200) s.add(n); }
   return [...s];
 }
 
@@ -169,7 +170,7 @@ export default function ActFeedbackInsights({ implementingActId }: { implementin
   const themes = (a?.key_themes ?? []) as Theme[];
   const byType = (a?.by_user_type ?? []) as Group[];
   const byCountry = ((a?.by_country ?? []) as Group[]).slice(0, 10);
-  const analyzed = (counts.positive ?? 0) + (counts.neutral ?? 0) + (counts.negative ?? 0);
+  const analyzed = (counts["positive"] ?? 0) + (counts["neutral"] ?? 0) + (counts["negative"] ?? 0);
   const activeFilters = [
     word && { k: "word", l: `"${word}"`, clear: () => setWord(null) },
     type && { k: "type", l: label(type), clear: () => setType(null) },
@@ -216,7 +217,7 @@ export default function ActFeedbackInsights({ implementingActId }: { implementin
           </div>
           <div>
             <h3 className="text-sm font-semibold mb-2">Sentiment</h3>
-            <SentimentBar g={{ positive: counts.positive ?? 0, neutral: counts.neutral ?? 0, negative: counts.negative ?? 0 }} />
+            <SentimentBar g={{ positive: counts["positive"] ?? 0, neutral: counts["neutral"] ?? 0, negative: counts["negative"] ?? 0 }} />
             <div className="flex gap-2 mt-2 text-xs text-muted-foreground flex-wrap">
               {(["positive", "neutral", "negative"] as const).map((s) => (
                 <button key={s} onClick={() => toggle(sentiment, s, setSentiment)}
@@ -237,7 +238,7 @@ export default function ActFeedbackInsights({ implementingActId }: { implementin
                 {themes.map((t, i) => (
                   <div key={i} className="p-3 rounded-lg bg-muted">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className={`h-2 w-2 rounded-full shrink-0 ${sentimentClass[t.sentiment] ?? sentimentClass.neutral}`} />
+                      <span className={`h-2 w-2 rounded-full shrink-0 ${sentimentClass[t.sentiment] ?? sentimentClass["neutral"]}`} />
                       <span className="text-sm font-medium">{t.theme}</span>
                     </div>
                     <p className="text-xs text-muted-foreground">{t.description}</p>

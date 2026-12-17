@@ -3,14 +3,14 @@
 // supabase function: mcp
 // Bundled from src/lib/mcp/index.ts by @lovable.dev/mcp-js.
 // src/lib/mcp/index.ts
-import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@3.1.1";
+import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@3.7.1";
 
 // src/lib/mcp/tools/search-articles.ts
-import { defineTool } from "npm:@lovable.dev/mcp-js@3.1.1";
+import { defineTool } from "npm:@lovable.dev/mcp-js@3.7.1";
 import { z } from "npm:zod@^3.25.76";
 
 // src/lib/mcp/supabase.ts
-import { createClient } from "npm:@supabase/supabase-js@^2.117.2";
+import { createClient } from "npm:@supabase/supabase-js@2.120.1";
 function runtimeEnv(name) {
   const runtime = globalThis;
   return runtime.Deno?.env?.get?.(name) ?? runtime.process?.env?.[name];
@@ -36,7 +36,7 @@ function supabasePublishableKey() {
       const parsed = JSON.parse(keyset);
       if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
         const keys = parsed;
-        const key = [keys.default, ...Object.values(keys)].find((v) => typeof v === "string" && v.trim().startsWith("sb_publishable_"))?.trim();
+        const key = [keys["default"], ...Object.values(keys)].find((v) => typeof v === "string" && v.trim().startsWith("sb_publishable_"))?.trim();
         if (key) return key;
       }
     } catch {
@@ -88,7 +88,7 @@ var search_articles_default = defineTool({
 });
 
 // src/lib/mcp/tools/get-article.ts
-import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@3.1.1";
+import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@3.7.1";
 import { z as z2 } from "npm:zod@^3.25.76";
 var get_article_default = defineTool2({
   name: "get_article",
@@ -104,7 +104,7 @@ var get_article_default = defineTool2({
 });
 
 // src/lib/mcp/tools/get-recital.ts
-import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@3.1.1";
+import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@3.7.1";
 import { z as z3 } from "npm:zod@^3.25.76";
 var get_recital_default = defineTool3({
   name: "get_recital",
@@ -120,7 +120,7 @@ var get_recital_default = defineTool3({
 });
 
 // src/lib/mcp/tools/search-definitions.ts
-import { defineTool as defineTool4 } from "npm:@lovable.dev/mcp-js@3.1.1";
+import { defineTool as defineTool4 } from "npm:@lovable.dev/mcp-js@3.7.1";
 import { z as z4 } from "npm:zod@^3.25.76";
 var search_definitions_default = defineTool4({
   name: "search_definitions",
@@ -142,7 +142,7 @@ var search_definitions_default = defineTool4({
 });
 
 // src/lib/mcp/tools/search-faqs.ts
-import { defineTool as defineTool5 } from "npm:@lovable.dev/mcp-js@3.1.1";
+import { defineTool as defineTool5 } from "npm:@lovable.dev/mcp-js@3.7.1";
 import { z as z5 } from "npm:zod@^3.25.76";
 
 // src/lib/mcp/faq-content.ts
@@ -176,7 +176,7 @@ var search_faqs_default = defineTool5({
 });
 
 // src/lib/mcp/tools/list-implementing-acts.ts
-import { defineTool as defineTool6 } from "npm:@lovable.dev/mcp-js@3.1.1";
+import { defineTool as defineTool6 } from "npm:@lovable.dev/mcp-js@3.7.1";
 import { z as z6 } from "npm:zod@^3.25.76";
 var list_implementing_acts_default = defineTool6({
   name: "list_implementing_acts",
@@ -194,7 +194,7 @@ var list_implementing_acts_default = defineTool6({
 });
 
 // src/lib/mcp/tools/get-feedback-insights.ts
-import { defineTool as defineTool7 } from "npm:@lovable.dev/mcp-js@3.1.1";
+import { defineTool as defineTool7 } from "npm:@lovable.dev/mcp-js@3.7.1";
 import { z as z7 } from "npm:zod@^3.25.76";
 var get_feedback_insights_default = defineTool7({
   name: "get_feedback_insights",
@@ -212,7 +212,7 @@ var get_feedback_insights_default = defineTool7({
 });
 
 // src/lib/mcp/tools/get-implementing-act.ts
-import { defineTool as defineTool8 } from "npm:@lovable.dev/mcp-js@3.1.1";
+import { defineTool as defineTool8 } from "npm:@lovable.dev/mcp-js@3.7.1";
 import { z as z8 } from "npm:zod@^3.25.76";
 var get_implementing_act_default = defineTool8({
   name: "get_implementing_act",
@@ -242,7 +242,7 @@ var get_implementing_act_default = defineTool8({
 });
 
 // src/lib/mcp/tools/list-data-tables.ts
-import { defineTool as defineTool9 } from "npm:@lovable.dev/mcp-js@3.1.1";
+import { defineTool as defineTool9 } from "npm:@lovable.dev/mcp-js@3.7.1";
 import { z as z9 } from "npm:zod@^3.25.76";
 var list_data_tables_default = defineTool9({
   name: "list_implementing_act_data_tables",
@@ -265,7 +265,7 @@ var list_data_tables_default = defineTool9({
 });
 
 // src/lib/mcp/tools/get-data-table.ts
-import { defineTool as defineTool10 } from "npm:@lovable.dev/mcp-js@3.1.1";
+import { defineTool as defineTool10 } from "npm:@lovable.dev/mcp-js@3.7.1";
 import { z as z10 } from "npm:zod@^3.25.76";
 var get_data_table_default = defineTool10({
   name: "get_implementing_act_data_table",
@@ -315,5 +315,5 @@ var mcp_default = defineMcp({
 });
 
 // lovable-mcp-supabase-entry.ts
-import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@3.1.1/stacks/supabase";
+import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@3.7.1/stacks/supabase";
 Deno.serve(createSupabaseHandler(mcp_default, { functionName: "mcp" }));

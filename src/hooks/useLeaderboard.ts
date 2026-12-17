@@ -1,3 +1,4 @@
+import { invokeService } from "@/lib/invoke-service";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useCallback, useEffect, useRef } from "react";
@@ -177,7 +178,7 @@ export function useTrackLeaderboard() {
       try {
         const country = countryRef.current;
 
-        await supabase.functions.invoke("track-leaderboard", {
+        await invokeService('track-leaderboard', {
           body: {
             category,
             points,

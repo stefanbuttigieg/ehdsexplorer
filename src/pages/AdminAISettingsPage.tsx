@@ -1,3 +1,5 @@
+import { definedProperties } from "@/lib/defined-properties";
+import { requireDefined } from "@/lib/require-defined";
 import { useState, useEffect } from 'react';
 import { Bot, Save, Edit2, BarChart3, Clock, Zap, AlertTriangle, ThumbsUp, ThumbsDown, Database, CheckCircle2, XCircle, Send, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -179,7 +181,7 @@ const AdminAISettingsPage = () => {
     setTestResponse('');
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ehds-assistant`,
+        `/api/services/ehds-assistant`,
         {
           method: 'POST',
           headers: {
@@ -232,7 +234,7 @@ const AdminAISettingsPage = () => {
       const { data: { user } } = await supabase.auth.getUser();
       const { error } = await supabase
         .from('site_settings')
-        .update({ ai_model: selectedModel, updated_at: new Date().toISOString(), updated_by: user?.id })
+        .update(definedProperties({ ai_model: selectedModel, updated_at: new Date().toISOString(), updated_by: user?.id }))
         .eq('id', 'default');
       if (error) throw error;
       toast({ title: 'AI model updated', description: `Now using ${AI_MODELS.find(m => m.id === selectedModel)?.label}` });
@@ -291,7 +293,7 @@ const AdminAISettingsPage = () => {
 
   const groupedPrompts = prompts.reduce((acc, p) => {
     if (!acc[p.category]) acc[p.category] = [];
-    acc[p.category].push(p);
+    requireDefined(acc[p.category]).push(p);
     return acc;
   }, {} as Record<string, PromptConfig[]>);
 

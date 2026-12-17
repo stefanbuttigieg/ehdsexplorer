@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 
@@ -6,7 +7,7 @@ export interface ParsedArticle {
   articleNumber: number;
   title: string;
   content: string;
-  chapterNumber?: number;
+  chapterNumber?: (number) | undefined;
 }
 
 export interface ParsedRecital {
@@ -42,12 +43,12 @@ export interface ParsedContent {
 }
 
 export interface PatternConfig {
-  recitalTablePattern?: string;
-  articleHeaderPattern?: string;
-  recitalMarkerPattern?: string;
-  footnotePattern?: string;
-  adoptionMarker?: string;
-  annexPattern?: string;
+  recitalTablePattern?: (string) | undefined;
+  articleHeaderPattern?: (string) | undefined;
+  recitalMarkerPattern?: (string) | undefined;
+  footnotePattern?: (string) | undefined;
+  adoptionMarker?: (string) | undefined;
+  annexPattern?: (string) | undefined;
 }
 
 // === Language-specific patterns ===
@@ -169,8 +170,8 @@ function romanToNumber(roman: string): number {
   let result = 0;
   const upper = roman.toUpperCase();
   for (let i = 0; i < upper.length; i++) {
-    const current = romanMap[upper[i]] || 0;
-    const next = romanMap[upper[i + 1]] || 0;
+    const current = romanMap[requireDefined(upper[i])] || 0;
+    const next = romanMap[requireDefined(upper[i + 1])] || 0;
     result += current < next ? -current : current;
   }
   return result;
@@ -245,7 +246,7 @@ export function analyzeStructure(text: string): StructureAnalysis {
   let firstAnnexIndex = -1;
   
   for (let i = 0; i < lines.length; i++) {
-    const line = lines[i].trim();
+    const line = requireDefined(lines[i]).trim();
     
     if (adoptionLineIndex === -1) {
       for (const marker of ADOPTION_MARKERS) {
@@ -283,7 +284,7 @@ export function analyzeStructure(text: string): StructureAnalysis {
   for (const [lang, pattern] of Object.entries(ARTICLE_PATTERNS)) {
     let count = 0;
     for (let i = 0; i < scanLimit; i++) {
-      if (pattern.test(lines[i].trim())) {
+      if (pattern.test(requireDefined(lines[i]).trim())) {
         count++;
       }
     }
@@ -292,7 +293,7 @@ export function analyzeStructure(text: string): StructureAnalysis {
   // Pick language with most hits; in case of tie, prefer specific over generic
   if (Object.keys(langHits).length > 0) {
     const sorted = Object.entries(langHits).sort((a, b) => b[1] - a[1]);
-    detectedLanguage = sorted[0][0];
+    detectedLanguage = requireDefined(sorted[0])[0];
   }
   
   // Sample recitals for preview
@@ -300,12 +301,12 @@ export function analyzeStructure(text: string): StructureAnalysis {
   if (tableFormat === 'two-column') {
     const matches = text.matchAll(/^\|\s*\((\d+)\)\s*\|\s*(.+?)\s*\|$/gm);
     for (const m of Array.from(matches).slice(0, 3)) {
-      sampleRecitals.push({ num: parseInt(m[1]), sample: m[2].slice(0, 100) });
+      sampleRecitals.push({ num: parseInt(requireDefined(m[1])), sample: requireDefined(m[2]).slice(0, 100) });
     }
   } else {
     const matches = text.matchAll(/^\s*\((\d+)\)\s+(.+)/gm);
     for (const m of Array.from(matches).slice(0, 3)) {
-      sampleRecitals.push({ num: parseInt(m[1]), sample: m[2].slice(0, 100) });
+      sampleRecitals.push({ num: parseInt(requireDefined(m[1])), sample: requireDefined(m[2]).slice(0, 100) });
     }
   }
   
@@ -314,7 +315,7 @@ export function analyzeStructure(text: string): StructureAnalysis {
   if (footnoteFormat === 'numbered-paren') {
     const matches = text.matchAll(/^\((\d+)\)\s+(OJ\s.{0,50})/gm);
     for (const m of Array.from(matches).slice(0, 3)) {
-      sampleFootnotes.push({ marker: m[1], sample: m[2] });
+      sampleFootnotes.push({ marker: requireDefined(m[1]), sample: requireDefined(m[2]) });
     }
   }
   
@@ -457,12 +458,12 @@ export function parseRecitals(lines: string[], lang: string, endLine: number): P
   const standaloneNumberPattern = /^\((\d+)\)\s*$/;
   
   for (let i = 0; i < endLine && i < lines.length; i++) {
-    const trimmedLine = lines[i].trim();
+    const trimmedLine = requireDefined(lines[i]).trim();
     if (!trimmedLine) continue;
     
     const match = trimmedLine.match(recitalPattern);
     if (match) {
-      const num = parseInt(match[1], 10);
+      const num = parseInt(requireDefined(match[1]), 10);
       
       // Validate: recital numbers should be roughly sequential
       // Skip if number is way out of order (likely a numbered sub-point inside content)
@@ -491,7 +492,7 @@ export function parseRecitals(lines: string[], lang: string, endLine: number): P
       // If this line is JUST the number "(N)" with no content, grab the next non-empty line
       if (!initialContent && standaloneNumberPattern.test(trimmedLine)) {
         for (let j = i + 1; j < endLine && j < lines.length; j++) {
-          const nextLine = lines[j].trim();
+          const nextLine = requireDefined(lines[j]).trim();
           if (nextLine && !recitalPattern.test(nextLine)) {
             initialContent = nextLine;
             i = j; // skip ahead
@@ -526,30 +527,30 @@ export function parseRecitals(lines: string[], lang: string, endLine: number): P
 export function parseArticles(lines: string[], lang: string, startLine: number, endLine: number): ParsedArticle[] {
   const articles: ParsedArticle[] = [];
   const seenNumbers = new Set<number>();
-  const pattern = ARTICLE_PATTERNS[lang] || ARTICLE_PATTERNS.en;
-  const chapterPattern = CHAPTER_PATTERNS[lang] || CHAPTER_PATTERNS.en;
+  const pattern = ARTICLE_PATTERNS[lang] || ARTICLE_PATTERNS["en"];
+  const chapterPattern = CHAPTER_PATTERNS[lang] || CHAPTER_PATTERNS["en"];
   
   let currentArticle: ParsedArticle | null = null;
   let currentChapter = 0;
   let contentLines: string[] = [];
   
   for (let i = startLine; i < endLine && i < lines.length; i++) {
-    const trimmedLine = lines[i].trim();
+    const trimmedLine = requireDefined(lines[i]).trim();
     
     // Check for chapter
-    const chapterMatch = trimmedLine.match(chapterPattern);
+    const chapterMatch = trimmedLine.match(requireDefined(chapterPattern));
     if (chapterMatch) {
-      currentChapter = romanToNumber(chapterMatch[1]);
+      currentChapter = romanToNumber(requireDefined(chapterMatch[1]));
       continue;
     }
     
     // Check for article - only match if line STARTS with article pattern (not inline references)
-    const articleMatch = trimmedLine.match(pattern);
+    const articleMatch = trimmedLine.match(requireDefined(pattern));
     if (articleMatch) {
-      const articleNumber = parseInt(articleMatch[1], 10);
+      const articleNumber = parseInt(requireDefined(articleMatch[1]), 10);
       
       // Get the text after the article number
-      const afterMatch = trimmedLine.replace(pattern, '').trim();
+      const afterMatch = trimmedLine.replace(requireDefined(pattern), '').trim();
       
       // Distinguish real headings from inline references:
       // 1. Real heading: "Article 1" (standalone) or "Article 1\nSubject matter" (title on next line)  
@@ -562,7 +563,7 @@ export function parseArticles(lines: string[], lang: string, startLine: number, 
         (afterMatch.length > 300 && /[.;,]/.test(afterMatch));
       
       if (isInlineReference && currentArticle) {
-        contentLines.push(lines[i]);
+        contentLines.push(requireDefined(lines[i]));
         continue;
       }
       
@@ -601,7 +602,7 @@ export function parseArticles(lines: string[], lang: string, startLine: number, 
       if (isTitlePlaceholder && trimmedLine && contentLines.length === 0) {
         currentArticle.title = trimmedLine;
       } else {
-        contentLines.push(lines[i]);
+        contentLines.push(requireDefined(lines[i]));
       }
     }
   }
@@ -638,7 +639,7 @@ export function parseDefinitions(articles: ParsedArticle[]): ParsedDefinition[] 
     
     let match = null;
     for (const pattern of patterns) {
-      match = trimmed.match(pattern);
+      match = trimmed.match(requireDefined(pattern));
       if (match) break;
     }
     
@@ -649,8 +650,8 @@ export function parseDefinitions(articles: ParsedArticle[]): ParsedDefinition[] 
       }
       
       currentDef = {
-        definitionNumber: parseInt(match[1], 10),
-        term: match[2].trim().replace(/['\"';,]$/, ''),
+        definitionNumber: parseInt(requireDefined(match[1]), 10),
+        term: requireDefined(match[2]).trim().replace(/['\"';,]$/, ''),
         definition: trimmed.replace(match[0], '').trim(),
       };
       defContent = [];
@@ -671,23 +672,23 @@ export function parseDefinitions(articles: ParsedArticle[]): ParsedDefinition[] 
 
 export function parseAnnexes(lines: string[], lang: string, startLine: number): ParsedAnnex[] {
   const annexes: ParsedAnnex[] = [];
-  const pattern = ANNEX_PATTERNS[lang] || ANNEX_PATTERNS.en;
+  const pattern = ANNEX_PATTERNS[lang] || ANNEX_PATTERNS["en"];
   
   let currentAnnex: ParsedAnnex | null = null;
   let contentLines: string[] = [];
   let titleSet = false;
   
   for (let i = startLine; i < lines.length; i++) {
-    const trimmedLine = lines[i].trim();
+    const trimmedLine = requireDefined(lines[i]).trim();
     
-    const annexMatch = trimmedLine.match(pattern);
+    const annexMatch = trimmedLine.match(requireDefined(pattern));
     if (annexMatch) {
       if (currentAnnex) {
         currentAnnex.content = contentLines.join('\n').trim();
         annexes.push(currentAnnex);
       }
       
-      const romanNumeral = annexMatch[1].toUpperCase();
+      const romanNumeral = requireDefined(annexMatch[1]).toUpperCase();
       currentAnnex = {
         annexNumber: romanToNumber(romanNumeral),
         romanNumeral,
@@ -701,7 +702,7 @@ export function parseAnnexes(lines: string[], lang: string, startLine: number): 
         currentAnnex.title = trimmedLine;
         titleSet = true;
       } else {
-        contentLines.push(lines[i]);
+        contentLines.push(requireDefined(lines[i]));
       }
     }
   }
@@ -725,7 +726,7 @@ export function parseFootnotes(text: string, analysis: StructureAnalysis): Parse
   // Find the footnote section - usually at very end after annexes
   let footnoteStart = lines.length;
   for (let i = lines.length - 1; i >= Math.max(0, lines.length - 300); i--) {
-    const line = lines[i].trim();
+    const line = requireDefined(lines[i]).trim();
     // Footnotes look like: (1) OJ L 257, 28.8.2014, p. 73.
     if (/^\([\d*]+\)\s+(?:OJ|ABl\.|GU|DO|Dz\.U\.|HL|JO)/i.test(line)) {
       footnoteStart = Math.min(footnoteStart, i);
@@ -743,8 +744,8 @@ export function parseFootnotes(text: string, analysis: StructureAnalysis): Parse
   const footnotePattern = /^\((\d+|\*{1,3})\)\s+(.+)$/gm;
   let match;
   while ((match = footnotePattern.exec(footnoteSection)) !== null) {
-    const marker = match[1];
-    const content = match[2].trim();
+    const marker = requireDefined(match[1]);
+    const content = requireDefined(match[2]).trim();
     
     // Validate it looks like a legal reference
     if (content.length > 10 && !seenMarkers.has(marker)) {
@@ -758,8 +759,8 @@ export function parseFootnotes(text: string, analysis: StructureAnalysis): Parse
   // Also check for inline [^n]: definitions
   const caretPattern = /\[\^(\d+)\]:\s*(.+)$/gm;
   while ((match = caretPattern.exec(text)) !== null) {
-    const marker = match[1];
-    const content = match[2].trim();
+    const marker = requireDefined(match[1]);
+    const content = requireDefined(match[2]).trim();
     if (content.length > 5 && !seenMarkers.has(marker)) {
       footnotes.push({ marker, content });
       seenMarkers.add(marker);
@@ -776,7 +777,7 @@ export function parseFootnotes(text: string, analysis: StructureAnalysis): Parse
 // === Main parsing function ===
 export async function parseDocumentAdaptive(
   text: string,
-  options?: { requestedLanguage?: string }
+  options?: { requestedLanguage?: (string) | undefined }
 ): Promise<{
   content: ParsedContent;
   analysis: StructureAnalysis;
@@ -795,7 +796,7 @@ export async function parseDocumentAdaptive(
   let annexesStart = lines.length;
   
   for (let i = 0; i < lines.length; i++) {
-    const line = lines[i].trim();
+    const line = requireDefined(lines[i]).trim();
     
     if (adoptionLine === -1) {
       for (const marker of ADOPTION_MARKERS) {
@@ -881,11 +882,11 @@ export async function saveSuccessfulPattern(
   languageCode: string,
   sourceType: string,
   patterns: {
-    articlePattern?: string;
-    recitalPattern?: string;
-    chapterPattern?: string;
-    annexPattern?: string;
-    adoptionMarker?: string;
+    articlePattern?: (string) | undefined;
+    recitalPattern?: (string) | undefined;
+    chapterPattern?: (string) | undefined;
+    annexPattern?: (string) | undefined;
+    adoptionMarker?: (string) | undefined;
   },
   success: boolean
 ): Promise<void> {
@@ -941,11 +942,11 @@ export async function saveSuccessfulPattern(
 }
 
 export async function getLearnedPatterns(languageCode: string): Promise<{
-  articlePattern?: string;
-  recitalPattern?: string;
-  chapterPattern?: string;
-  annexPattern?: string;
-  adoptionMarker?: string;
+  articlePattern?: (string) | undefined;
+  recitalPattern?: (string) | undefined;
+  chapterPattern?: (string) | undefined;
+  annexPattern?: (string) | undefined;
+  adoptionMarker?: (string) | undefined;
 } | null> {
   try {
     const { data, error } = await supabase
@@ -971,21 +972,21 @@ export async function getLearnedPatterns(languageCode: string): Promise<{
 
 // === Section boundaries for manual corrections ===
 export interface SectionBoundaries {
-  recitalStart?: number;
-  recitalEnd?: number;
-  articleStart?: number;
-  articleEnd?: number;
-  annexStart?: number;
-  annexEnd?: number;
-  footnoteStart?: number;
-  footnoteEnd?: number;
+  recitalStart?: (number) | undefined;
+  recitalEnd?: (number) | undefined;
+  articleStart?: (number) | undefined;
+  articleEnd?: (number) | undefined;
+  annexStart?: (number) | undefined;
+  annexEnd?: (number) | undefined;
+  footnoteStart?: (number) | undefined;
+  footnoteEnd?: (number) | undefined;
 }
 
 export interface BoundaryMarkers {
-  recitalStartText?: string;
-  articleStartText?: string;
-  annexStartText?: string;
-  footnoteStartText?: string;
+  recitalStartText?: (string) | undefined;
+  articleStartText?: (string) | undefined;
+  annexStartText?: (string) | undefined;
+  footnoteStartText?: (string) | undefined;
 }
 
 export async function saveSectionBoundaries(

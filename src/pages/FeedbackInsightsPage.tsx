@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { useQuery } from "@tanstack/react-query";
 import { MessageSquareText, Users, Globe, Search, ArrowUpDown, ChevronRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -31,10 +31,10 @@ const SENT = [
 ] as const;
 
 function SentimentBar({ c }: { c: Record<string, number> }) {
-  const total = (c.positive ?? 0) + (c.neutral ?? 0) + (c.negative ?? 0);
+  const total = (c["positive"] ?? 0) + (c["neutral"] ?? 0) + (c["negative"] ?? 0);
   if (!total) return <div className="h-2 rounded-full bg-muted" />;
   return (
-    <div className="flex h-2 w-full overflow-hidden rounded-full bg-muted" aria-label={`Positive ${c.positive}, neutral ${c.neutral}, negative ${c.negative}`}>
+    <div className="flex h-2 w-full overflow-hidden rounded-full bg-muted" aria-label={`Positive ${c["positive"]}, neutral ${c["neutral"]}, negative ${c["negative"]}`}>
       {SENT.map((s) => <div key={s.k} className={s.cls} style={{ width: `${((c[s.k] ?? 0) / total) * 100}%` }} />)}
     </div>
   );
@@ -102,7 +102,7 @@ export default function FeedbackInsightsPage() {
 
   const share = (r: Row, k: string) => {
     const c = r.sentiment_counts ?? {};
-    const t = (c.positive ?? 0) + (c.neutral ?? 0) + (c.negative ?? 0);
+    const t = (c["positive"] ?? 0) + (c["neutral"] ?? 0) + (c["negative"] ?? 0);
     return t ? (c[k] ?? 0) / t : 0;
   };
 

@@ -1,5 +1,6 @@
+import { invokeService } from "@/lib/invoke-service";
 import { useState, useEffect } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link } from "@/lib/router-compat";
 import { Users, ArrowLeft, Shield, ShieldCheck, Trash2, Plus, Search, Mail, Clock, AlertCircle, CheckCircle2, XCircle, RefreshCw, TestTube2, Key, MailCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -199,7 +200,7 @@ const AdminUsersPage = () => {
 
     setIsSubmitting(true);
     try {
-      const { data, error } = await supabase.functions.invoke("manage-user-password", {
+      const { data, error } = await invokeService('manage-user-password', {
         body: {
           userId: selectedUserId,
           password: newPassword,
@@ -242,7 +243,7 @@ const AdminUsersPage = () => {
 
     setIsSubmitting(true);
     try {
-      const { data, error } = await supabase.functions.invoke("send-invite", {
+      const { data, error } = await invokeService('send-invite', {
         body: {
           email: inviteEmail.trim(),
           role: inviteRole,
@@ -312,7 +313,7 @@ const AdminUsersPage = () => {
       await supabase.from("user_invitations").delete().eq("id", invitation.id);
 
       // Then send a new one
-      const { data, error } = await supabase.functions.invoke("send-invite", {
+      const { data, error } = await invokeService('send-invite', {
         body: {
           email: invitation.email,
           role: invitation.role,
@@ -350,7 +351,7 @@ const AdminUsersPage = () => {
   const handleTestEmail = async () => {
     setIsTestingEmail(true);
     try {
-      const { data, error } = await supabase.functions.invoke("test-email");
+      const { data, error } = await invokeService('test-email');
 
       if (error) throw error;
 
@@ -381,7 +382,7 @@ const AdminUsersPage = () => {
   const handleResendConfirmation = async (userId: string, email: string | null) => {
     setResendingConfirmation(userId);
     try {
-      const { data, error } = await supabase.functions.invoke("resend-confirmation-email", {
+      const { data, error } = await invokeService('resend-confirmation-email', {
         body: { userId },
       });
 

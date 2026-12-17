@@ -1,5 +1,6 @@
+import { definedProperties } from "@/lib/defined-properties";
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { Check, X, AlertTriangle, RefreshCw, ClipboardCheck, Loader2, ExternalLink, History, Save, Trash2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -279,7 +280,7 @@ const AdminQAPage = () => {
       pending: checks.filter(c => c.status === "pending").length,
     };
 
-    const { error } = await supabase.from("qa_test_results").insert({
+    const { error } = await supabase.from("qa_test_results").insert(definedProperties({
       run_by: user?.id,
       total_checks: summary.total,
       passed: summary.passed,
@@ -292,7 +293,7 @@ const AdminQAPage = () => {
         status: c.status,
         notes: c.notes,
       })),
-    });
+    }));
 
     if (error) {
       toast.error("Failed to save results");

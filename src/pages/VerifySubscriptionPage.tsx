@@ -1,5 +1,6 @@
+import { invokeService } from "@/lib/invoke-service";
 import { useEffect, useState } from "react";
-import { useSearchParams, Link } from "react-router-dom";
+import { useSearchParams, Link } from "@/lib/router-compat";
 import { CheckCircle, XCircle, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -23,7 +24,7 @@ const VerifySubscriptionPage = () => {
       }
 
       try {
-        const { data, error } = await supabase.functions.invoke("verify-subscription", {
+        const { data, error } = await invokeService('verify-subscription', {
           body: { token, type: type || undefined },
         });
 

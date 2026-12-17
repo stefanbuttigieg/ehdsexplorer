@@ -1,5 +1,6 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useState, useMemo, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "@/lib/router-compat";
 import { Search, ChevronDown, FileText, BookOpen, ScrollText } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -177,8 +178,8 @@ const FAQsPage = () => {
     for (const faq of filtered) {
       if (!groups[faq.chapter]) groups[faq.chapter] = {};
       const sub = faq.sub_category || "_default";
-      if (!groups[faq.chapter][sub]) groups[faq.chapter][sub] = [];
-      groups[faq.chapter][sub].push(faq);
+      if (!requireDefined(groups[faq.chapter])[sub]) requireDefined(groups[faq.chapter])[sub] = [];
+      requireDefined(requireDefined(groups[faq.chapter])[sub]).push(faq);
     }
     return groups;
   }, [filtered]);

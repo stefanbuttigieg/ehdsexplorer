@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useMemo } from "react";
 
 interface HighlightedTextProps {
@@ -55,10 +56,10 @@ export const HighlightedText = ({
     matches.sort((a, b) => a.start - b.start);
     const merged: { start: number; end: number }[] = [];
     for (const match of matches) {
-      if (merged.length === 0 || merged[merged.length - 1].end < match.start) {
+      if (merged.length === 0 || requireDefined(merged[merged.length - 1]).end < match.start) {
         merged.push({ ...match });
       } else {
-        merged[merged.length - 1].end = Math.max(merged[merged.length - 1].end, match.end);
+        requireDefined(merged[merged.length - 1]).end = Math.max(requireDefined(merged[merged.length - 1]).end, match.end);
       }
     }
 
@@ -69,7 +70,7 @@ export const HighlightedText = ({
     let suffix = "";
 
     if (maxLength && text.length > maxLength && merged.length > 0) {
-      const firstMatch = merged[0];
+      const firstMatch = requireDefined(merged[0]);
       const contextPadding = Math.floor((maxLength - (firstMatch.end - firstMatch.start)) / 2);
       let start = Math.max(0, firstMatch.start - contextPadding);
       let end = Math.min(text.length, start + maxLength);

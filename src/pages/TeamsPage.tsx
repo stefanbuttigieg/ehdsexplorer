@@ -17,7 +17,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useTeams, useTeamMembers, TeamRole, TeamWithMembership } from "@/hooks/useTeams";
 import { useAuth } from "@/hooks/useAuth";
 import { Plus, Users, Settings, MoreVertical, UserPlus, Crown, Shield, User, Eye, LogOut, Trash2, Pencil, Activity } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import TeamActivityFeed from "@/components/TeamActivityFeed";
 
 const roleIcons: Record<TeamRole, React.ElementType> = {

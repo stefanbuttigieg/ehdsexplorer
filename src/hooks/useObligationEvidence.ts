@@ -1,3 +1,4 @@
+import { definedProperties } from "@/lib/defined-properties";
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
@@ -23,10 +24,10 @@ export interface ObligationEvidence {
 }
 
 export interface EvidenceWithProfile extends ObligationEvidence {
-  profile?: {
+  profile?: ({
     display_name: string | null;
     email: string | null;
-  };
+  }) | undefined;
 }
 
 export const useObligationEvidence = (countryCode?: string, obligationId?: string) => {
@@ -79,11 +80,11 @@ export const useObligationEvidence = (countryCode?: string, obligationId?: strin
       obligation_id: string;
       title: string;
       url: string;
-      description?: string;
+      description?: (string) | undefined;
     }) => {
       const { data, error } = await supabase
         .from('obligation_evidence')
-        .insert({
+        .insert(definedProperties({
           country_code: params.country_code,
           obligation_id: params.obligation_id,
           evidence_type: 'link' as EvidenceType,
@@ -91,7 +92,7 @@ export const useObligationEvidence = (countryCode?: string, obligationId?: strin
           url: params.url,
           description: params.description || null,
           uploaded_by: user?.id,
-        })
+        }))
         .select()
         .single();
 
@@ -117,14 +118,14 @@ export const useObligationEvidence = (countryCode?: string, obligationId?: strin
     }) => {
       const { data, error } = await supabase
         .from('obligation_evidence')
-        .insert({
+        .insert(definedProperties({
           country_code: params.country_code,
           obligation_id: params.obligation_id,
           evidence_type: 'note' as EvidenceType,
           title: params.title,
           description: params.description,
           uploaded_by: user?.id,
-        })
+        }))
         .select()
         .single();
 
@@ -147,7 +148,7 @@ export const useObligationEvidence = (countryCode?: string, obligationId?: strin
       obligation_id: string;
       title: string;
       file: File;
-      description?: string;
+      description?: (string) | undefined;
     }) => {
       const { country_code, obligation_id, title, file, description } = params;
       
@@ -166,7 +167,7 @@ export const useObligationEvidence = (countryCode?: string, obligationId?: strin
       // Create evidence record
       const { data, error } = await supabase
         .from('obligation_evidence')
-        .insert({
+        .insert(definedProperties({
           country_code,
           obligation_id,
           evidence_type: 'document' as EvidenceType,
@@ -177,7 +178,7 @@ export const useObligationEvidence = (countryCode?: string, obligationId?: strin
           file_size: file.size,
           file_type: file.type,
           uploaded_by: user?.id,
-        })
+        }))
         .select()
         .single();
 

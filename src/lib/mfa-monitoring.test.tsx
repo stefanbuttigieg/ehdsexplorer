@@ -42,7 +42,7 @@ mock.module('@/components/Layout', () => ({ default: ({ children }: { children: 
 mock.module('@/components/mfa/LoginMFAVerifyDialog', () => ({ LoginMFAVerifyDialog: ({ open, onSuccess }: { open: boolean; onSuccess: () => void }) => open ? <button onClick={() => { verified = true; onSuccess(); }}>Complete verification</button> : null }));
 const { render, renderHook, waitFor, act, cleanup, fireEvent } = await import('@testing-library/react');
 const { QueryClient, QueryClientProvider } = await import('@tanstack/react-query');
-const { MemoryRouter, Routes, Route } = await import('react-router-dom');
+const { createMemoryHistory, createRootRoute, createRoute, createRouter, RouterProvider, Outlet } = await import('@tanstack/react-router');
 const { useMFAEnrollment } = await import('../hooks/useMFAEnrollment');
 const { default: AdminAuthPage } = await import('../pages/AdminAuthPage');
 
@@ -62,7 +62,12 @@ it('dismiss and snooze return only preference columns the caller may read', asyn
 for (const accountRole of ['editor', 'admin', 'super_admin', 'reader']) {
   it(`waits for refreshed verification and sends ${accountRole} to the correct page`, async () => {
     role = accountRole;
-    const view = render(<MemoryRouter initialEntries={['/admin/auth']}><Routes><Route path="/admin/auth" element={<AdminAuthPage />} /><Route path="/admin" element={<p>Admin destination</p>} /><Route path="/" element={<p>Public destination</p>} /></Routes></MemoryRouter>);
+    const root = createRootRoute({ component: () => <Outlet /> });
+    const authRoute = createRoute({ getParentRoute: () => root, path: '/admin/auth', component: AdminAuthPage });
+    const adminRoute = createRoute({ getParentRoute: () => root, path: '/admin', component: () => <p>Admin destination</p> });
+    const publicRoute = createRoute({ getParentRoute: () => root, path: '/', component: () => <p>Public destination</p> });
+    const router = createRouter({ routeTree: root.addChildren([authRoute, adminRoute, publicRoute]), history: createMemoryHistory({ initialEntries: ['/admin/auth'] }) });
+    const view = render(<RouterProvider router={router} />);
     const verify = await view.findByText('Complete verification');
     expect(view.queryByText('Public destination')).toBeNull();
     fireEvent.click(verify);

@@ -4,10 +4,10 @@ import { recoverFromStaleBundle } from "@/lib/staleBundleRecovery";
 
 // Catches pages that fail to load (e.g. after a site update) so the screen is never blank.
 export class PageLoadErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
-  state = { failed: false };
+  override state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
-  componentDidCatch(error: unknown) { console.error("Page failed to load", error); }
-  render() {
+  override componentDidCatch(error: unknown) { console.error("Page failed to load", error); }
+  override render() {
     if (!this.state.failed) return this.props.children;
     return (
       <div role="alert" className="flex min-h-[50vh] flex-col items-center justify-center gap-4 p-6 text-center">

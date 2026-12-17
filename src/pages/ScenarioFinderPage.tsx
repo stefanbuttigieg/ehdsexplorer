@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import Layout from '@/components/Layout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -97,7 +97,7 @@ const ScenarioFinderPage = () => {
 
   const renderIcon = (iconName: string, className?: string) => {
     const IconComponent = iconMap[iconName];
-    return IconComponent ? <IconComponent className={className} /> : null;
+    return IconComponent ? <IconComponent className={className ?? ""} /> : null;
   };
 
   return (

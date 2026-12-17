@@ -1,3 +1,4 @@
+import { useHydratedState } from "@/hooks/useHydratedState";
 import { createContext, useContext, useState, useCallback, ReactNode } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -39,7 +40,7 @@ interface AchievementContextType {
   currentLevel: ReturnType<typeof getUserLevel>;
   unlockedCount: number;
   totalCount: number;
-  getByCategory: (category: string) => Array<DbAchievementDefinition & { isUnlocked: boolean; unlockedAt?: string; progress: number }>;
+  getByCategory: (category: string) => Array<DbAchievementDefinition & { isUnlocked: boolean; unlockedAt?: (string) | undefined; progress: number }>;
   recentUnlock: RecentUnlock | null;
   clearRecentUnlock: () => void;
   isLoggedIn: boolean;
@@ -65,7 +66,7 @@ const setLocalAchievements = (achievements: UserAchievement[]) => {
 export const AchievementProvider = ({ children }: { children: ReactNode }) => {
   const { user } = useAuth();
   const queryClient = useQueryClient();
-  const [localAchievements, setLocalAchievementsState] = useState<UserAchievement[]>(getLocalAchievements);
+  const [localAchievements, setLocalAchievementsState] = useHydratedState<UserAchievement[]>([], getLocalAchievements);
   const [recentUnlock, setRecentUnlock] = useState<RecentUnlock | null>(null);
   // Track achievements already shown this session to prevent repeated popups on login/re-render
   const [shownThisSession] = useState<Set<string>>(() => new Set());

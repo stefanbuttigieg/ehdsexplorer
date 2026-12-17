@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
@@ -129,8 +130,8 @@ export const useSaveTranslation = () => {
       contentType: "article" | "recital";
       contentId: number;
       plainLanguageText: string;
-      isPublished?: boolean;
-      generatedBy?: "ai" | "manual";
+      isPublished?: (boolean) | undefined;
+      generatedBy?: ("ai" | "manual") | undefined;
     }) => {
       const { data: user } = await supabase.auth.getUser();
       
@@ -191,7 +192,7 @@ export const useDeleteTranslation = () => {
       const { error } = await supabase
         .from("plain_language_translations")
         .delete()
-        .eq("id", id);
+        .eq("id", requireDefined(id));
 
       if (error) throw error;
     },
@@ -218,7 +219,7 @@ export interface BatchGenerationProgress {
   total: number;
   completed: number;
   current: { type: string; id: number } | null;
-  results: Array<{ type: string; id: number; success: boolean; error?: string }>;
+  results: Array<{ type: string; id: number; success: boolean; error?: (string) | undefined }>;
 }
 
 export const useBatchGenerateTranslations = () => {
@@ -230,12 +231,12 @@ export const useBatchGenerateTranslations = () => {
       onProgress,
     }: {
       items: Array<{ contentType: "article" | "recital"; contentId: number }>;
-      onProgress?: (progress: BatchGenerationProgress) => void;
+      onProgress?: ((progress: BatchGenerationProgress) => void) | undefined;
     }) => {
       const results: BatchGenerationProgress["results"] = [];
       
       for (let i = 0; i < items.length; i++) {
-        const item = items[i];
+        const item = requireDefined(items[i]);
         
         onProgress?.({
           total: items.length,
@@ -312,7 +313,7 @@ export const useBatchGenerateTranslations = () => {
 export interface BulkPublishProgress {
   total: number;
   completed: number;
-  results: Array<{ type: string; id: number; success: boolean; error?: string }>;
+  results: Array<{ type: string; id: number; success: boolean; error?: (string) | undefined }>;
 }
 
 export const useBulkPublishTranslations = () => {
@@ -326,7 +327,7 @@ export const useBulkPublishTranslations = () => {
     }: {
       translationIds: string[];
       translations: PlainLanguageTranslation[];
-      onProgress?: (progress: BulkPublishProgress) => void;
+      onProgress?: ((progress: BulkPublishProgress) => void) | undefined;
     }) => {
       const results: BulkPublishProgress["results"] = [];
       const { data: user } = await supabase.auth.getUser();
@@ -343,7 +344,7 @@ export const useBulkPublishTranslations = () => {
               reviewed_by: user.user?.id || null,
               reviewed_at: new Date().toISOString(),
             })
-            .eq("id", id);
+            .eq("id", requireDefined(id));
 
           if (error) throw error;
 

@@ -1,5 +1,6 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useState, useCallback } from "react";
-import { useSearchParams, Link } from "react-router-dom";
+import { useSearchParams, Link } from "@/lib/router-compat";
 import { ClipboardPaste } from "lucide-react";
 import { Plus, Pencil, Trash2, Scissors, Eye, EyeOff, ArrowLeft, Table2, Columns, Rows3, ArrowUp, ArrowDown, GripVertical } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -34,6 +35,7 @@ function TableManager({ actId, actTitle }: { actId: string; actTitle: string }) 
     if (from === to || to < 0 || to >= tables.length) return;
     const ids = tables.map(t => t.id);
     const [m] = ids.splice(from, 1);
+    if (m === undefined) return;
     ids.splice(to, 0, m);
     reorderTables.mutate(ids, { onError: (e: any) => toast({ title: "Couldn't save order", description: e.message, variant: "destructive" }) });
   };
@@ -307,6 +309,7 @@ function RowManager({ tableId, table, actId }: { tableId: string; table: DataTab
     if (from === null || from === to) return;
     const ids = rows.map(r => r.id);
     const [moved] = ids.splice(from, 1);
+    if (moved === undefined) return;
     ids.splice(to, 0, moved);
     reorderRows.mutate(ids);
   };
@@ -314,7 +317,7 @@ function RowManager({ tableId, table, actId }: { tableId: string; table: DataTab
     const target = index + delta;
     if (target < 0 || target >= rows.length) return;
     const ids = rows.map(r => r.id);
-    [ids[index], ids[target]] = [ids[target], ids[index]];
+    [ids[index], ids[target]] = [requireDefined(ids[target]), requireDefined(ids[index])];
     reorderRows.mutate(ids);
   };
   const [editingRow, setEditingRow] = useState<{ id: string; values: Record<string, string> } | null>(null);
@@ -337,7 +340,7 @@ function RowManager({ tableId, table, actId }: { tableId: string; table: DataTab
     const lines = text.split(/\r?\n/).filter(l => l.trim());
     if (lines.length === 0) { setPastePreview([]); return; }
 
-    const delimiter = lines[0].includes("\t") ? "\t" : ",";
+    const delimiter = requireDefined(lines[0]).includes("\t") ? "\t" : ",";
     const parsed = lines.map(line => {
       if (delimiter === ",") {
         const fields: string[] = [];
@@ -358,7 +361,7 @@ function RowManager({ tableId, table, actId }: { tableId: string; table: DataTab
     let dataRows: string[][];
 
     if (hasHeader) {
-      const headerRow = parsed[0];
+      const headerRow = requireDefined(parsed[0]);
       headerKeys = headerRow.map(h => {
         const match = columns.find(c =>
           c.name.toLowerCase() === h.toLowerCase() ||
@@ -388,7 +391,7 @@ function RowManager({ tableId, table, actId }: { tableId: string; table: DataTab
     let successCount = 0;
     for (let i = 0; i < pastePreview.length; i++) {
       try {
-        await createRow.mutateAsync({ values: pastePreview[i], sort_order: rows.length + i });
+        await createRow.mutateAsync({ values: requireDefined(pastePreview[i]), sort_order: rows.length + i });
         successCount++;
       } catch (e: any) {
         toast({ title: "Error on row " + (i + 1), description: e.message, variant: "destructive" });
@@ -620,7 +623,7 @@ function RowManager({ tableId, table, actId }: { tableId: string; table: DataTab
                             className="h-7 text-xs"
                             defaultValue={mdMatch ? mdMatch[1] : ""}
                             onChange={e => {
-                              const url = mdMatch ? mdMatch[2] : val;
+                              const url = mdMatch ? mdMatch[2] ?? val : val;
                               const display = e.target.value.trim();
                               const newVal = display ? `[${display}](${url})` : url;
                               setEditingRow(prev => prev ? { ...prev, values: { ...prev.values, [c.column_key]: newVal } } : null);
@@ -695,7 +698,7 @@ const AdminImplementingActDataTablesPage = () => {
   );
 };
 
-function ExportAllButton({ acts }: { acts: { id: string; articleReference?: string; title: string }[] }) {
+function ExportAllButton({ acts }: { acts: { id: string; articleReference?: (string) | undefined; title: string }[] }) {
   const [busy, setBusy] = useState(false);
   const { toast } = useToast();
   const run = async () => {

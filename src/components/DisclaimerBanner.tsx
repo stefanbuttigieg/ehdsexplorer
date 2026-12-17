@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { AlertTriangle, Info, AlertCircle } from 'lucide-react';
 import { useDisclaimers } from '@/hooks/useDisclaimers';
 import { cn } from '@/lib/utils';
@@ -27,9 +28,9 @@ export function DisclaimerBanner({ placement, className }: DisclaimerBannerProps
   return (
     <div className={cn('space-y-3', className)}>
       {disclaimers.map(d => {
-        const style = variantStyles[d.variant] || variantStyles.warning;
+        const style = requireDefined(variantStyles[d.variant] || variantStyles["warning"]);
         const IconComponent = style.icon;
-        const iconColor = iconColors[d.variant] || iconColors.warning;
+        const iconColor = iconColors[d.variant] || iconColors["warning"];
 
         return (
           <div key={d.id} className={cn('flex items-start gap-3 rounded-lg border p-4', style.border, style.bg)}>

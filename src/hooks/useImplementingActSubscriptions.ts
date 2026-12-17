@@ -1,3 +1,4 @@
+import { invokeService } from "@/lib/invoke-service";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -24,10 +25,10 @@ export const useImplementingActSubscriptions = () => {
       subscribeAll = false 
     }: { 
       email: string; 
-      implementingActId?: string;
+      implementingActId?: (string) | undefined;
       subscribeAll?: boolean;
     }) => {
-      const { data, error } = await supabase.functions.invoke("subscribe-implementing-act", {
+      const { data, error } = await invokeService('subscribe-implementing-act', {
         body: {
           email,
           implementing_act_id: subscribeAll ? undefined : implementingActId,
@@ -52,7 +53,7 @@ export const useImplementingActSubscriptions = () => {
   // Unsubscribe using token via edge function (secure)
   const unsubscribe = useMutation({
     mutationFn: async (unsubscribeToken: string) => {
-      const { data, error } = await supabase.functions.invoke("handle-unsubscribe", {
+      const { data, error } = await invokeService('handle-unsubscribe', {
         body: { token: unsubscribeToken, action: "unsubscribe" },
       });
 

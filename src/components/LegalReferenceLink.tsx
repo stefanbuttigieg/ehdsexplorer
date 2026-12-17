@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { useArticle } from '@/hooks/useArticles';
 import { useRecital } from '@/hooks/useRecitals';
 import { useIsMobile } from '@/hooks/use-mobile';

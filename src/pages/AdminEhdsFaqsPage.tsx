@@ -1,5 +1,6 @@
+import { definedProperties } from "@/lib/defined-properties";
 import { useState, useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Search, Pencil, Trash2, ExternalLink, Upload, Plus, History, Table as TableIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -63,7 +64,7 @@ const AdminEhdsFaqsPage = () => {
     }
   };
 
-  const createFaq = async (data: Partial<EhdsFaq> & { faq_number?: number }) => {
+  const createFaq = async (data: Partial<EhdsFaq> & { faq_number?: (number) | undefined }) => {
     const nextNumber = data.faq_number || (faqs.length > 0 ? Math.max(...faqs.map(f => f.faq_number)) + 1 : 1);
     const { error } = await supabase
       .from("ehds_faqs")
@@ -90,11 +91,11 @@ const AdminEhdsFaqsPage = () => {
     }
   };
 
-  const saveFaq = async (updated: Partial<EhdsFaq> & { faq_number?: number }) => {
+  const saveFaq = async (updated: Partial<EhdsFaq> & { faq_number?: (number) | undefined }) => {
     if (!editingFaq) return;
     const { error } = await supabase
       .from("ehds_faqs")
-      .update({
+      .update(definedProperties({
         faq_number: updated.faq_number ?? editingFaq.faq_number,
         question: updated.question,
         answer: updated.answer,
@@ -105,7 +106,7 @@ const AdminEhdsFaqsPage = () => {
         source_articles: updated.source_articles,
         source_recitals: updated.source_recitals,
         document_version: updated.document_version,
-      })
+      }))
       .eq("id", editingFaq.id);
     if (error) {
       toast({ title: "Error saving", description: error.message, variant: "destructive" });
@@ -292,7 +293,7 @@ const AdminEhdsFaqsPage = () => {
       {/* Create Dialog */}
       <EditFaqDialog
         key="create-new"
-        faq={isCreating ? { id: "", faq_number: (faqs.length > 0 ? Math.max(...faqs.map(f => f.faq_number)) + 1 : 1), question: "", answer: "", chapter: "General", is_published: false, rich_content: "", source_articles: [], source_recitals: [], source_references: "", sub_category: "", document_version: "", sort_order: null, created_at: "", updated_at: "", pdf_version: null } as EhdsFaq : null}
+        faq={isCreating ? { id: "", faq_number: (faqs.length > 0 ? Math.max(...faqs.map(f => f.faq_number)) + 1 : 1), question: "", answer: "", chapter: "General", is_published: false, rich_content: "", source_articles: [], source_recitals: [], source_references: "", sub_category: "", document_version: "", sort_order: 0, created_at: "", updated_at: "", pdf_version: null } as EhdsFaq : null}
         onClose={() => setIsCreating(false)}
         onSave={createFaq}
         isCreateMode
@@ -460,11 +461,11 @@ function BulkEditDialog({ open, onClose, selectedIds, versions, chapters, onDone
 function EditFaqDialog({ faq, onClose, onSave, isCreateMode, versions = [] }: {
   faq: EhdsFaq | null;
   onClose: () => void;
-  onSave: (data: Partial<EhdsFaq> & { faq_number?: number }) => void;
-  isCreateMode?: boolean;
-  versions?: EhdsFaqVersion[];
+  onSave: (data: Partial<EhdsFaq> & { faq_number?: (number) | undefined }) => void;
+  isCreateMode?: (boolean) | undefined;
+  versions?: (EhdsFaqVersion[]) | undefined;
 }) {
-  const [form, setForm] = useState<Partial<EhdsFaq> & { _rawArticles?: string; _rawRecitals?: string; faq_number?: number }>({});
+  const [form, setForm] = useState<Partial<EhdsFaq> & { _rawArticles?: (string) | undefined; _rawRecitals?: (string) | undefined; faq_number?: (number) | undefined }>({});
   const initializedIdRef = useRef<string | null>(null);
 
   useEffect(() => {
@@ -507,7 +508,7 @@ function EditFaqDialog({ faq, onClose, onSave, isCreateMode, versions = [] }: {
             <Input
               type="number"
               value={form.faq_number || ""}
-              onChange={e => setForm(p => ({ ...p, faq_number: parseInt(e.target.value) || undefined }))}
+              onChange={e => setForm(p => ({ ...p, faq_number: parseInt(e.target.value) || 0 }))}
               placeholder={isCreateMode ? "Auto-assigned if empty" : "FAQ number"}
             />
           </div>

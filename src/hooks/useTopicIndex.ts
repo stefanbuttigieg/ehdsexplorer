@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 
@@ -54,7 +55,7 @@ export function groupTopicsByCategory(topics: TopicIndexItem[]) {
     if (!acc[topic.category]) {
       acc[topic.category] = [];
     }
-    acc[topic.category].push(topic);
+    requireDefined(acc[topic.category]).push(topic);
     return acc;
   }, {} as Record<string, TopicIndexItem[]>);
 

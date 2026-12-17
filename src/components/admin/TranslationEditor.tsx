@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -33,13 +34,13 @@ interface TranslationEditorProps {
 
 interface SourceItem {
   id: string | number;
-  title?: string;
-  content?: string;
-  term?: string;
-  definition?: string;
-  description?: string;
-  summary?: string;
-  number?: number;
+  title?: (string) | undefined;
+  content?: (string) | undefined;
+  term?: (string) | undefined;
+  definition?: (string) | undefined;
+  description?: (string) | undefined;
+  summary?: (string) | undefined;
+  number?: (number) | undefined;
 }
 
 interface Translation {
@@ -53,7 +54,7 @@ const translationConfigs: Record<ContentType, {
   idColumn: string;
   sourceTable: TableName;
   displayFields: { source: string; translated: string }[];
-  numberField?: string;
+  numberField?: (string) | undefined;
 }> = {
   article: {
     table: 'article_translations',
@@ -207,7 +208,7 @@ const TranslationEditor = ({ contentType, languageCode }: TranslationEditorProps
     const title = item.title?.toLowerCase() || '';
     const content = item.content?.toLowerCase() || '';
     const term = item.term?.toLowerCase() || '';
-    const number = item.number?.toString() || config.numberField ? (item as any)[config.numberField]?.toString() || '' : '';
+    const number = item.number?.toString() || (config.numberField ? (item as any)[config.numberField]?.toString() || '' : '');
     
     return title.includes(searchLower) || 
            content.includes(searchLower) || 
@@ -259,7 +260,7 @@ const TranslationEditor = ({ contentType, languageCode }: TranslationEditorProps
 
   // Save translation mutation
   const saveMutation = useMutation({
-    mutationFn: async (data: { isNew: boolean; translationId?: string }) => {
+    mutationFn: async (data: { isNew: boolean; translationId?: (string) | undefined }) => {
       if (!editingItem) throw new Error('No item selected');
 
       const payload = {
@@ -483,8 +484,8 @@ const TranslationEditor = ({ contentType, languageCode }: TranslationEditorProps
                     <div className="ml-0 sm:ml-[calc(0.75rem+4rem)] pl-0 sm:pl-3 border-l-0 sm:border-l-2 border-primary/20">
                       <p className="text-xs text-muted-foreground line-clamp-2">
                         {(() => {
-                          const firstField = config.displayFields[0];
-                          const translatedValue = translation[firstField.translated];
+                          const firstField = requireDefined(config.displayFields[0]);
+                          const translatedValue = requireDefined(translation[firstField.translated]);
                           if (!translatedValue) return null;
                           const preview = String(translatedValue).substring(0, 150);
                           return (

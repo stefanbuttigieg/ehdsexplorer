@@ -1,5 +1,6 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "@/lib/router-compat";
 import { Plus, Pencil, Trash2, Table as TableIcon, ClipboardPaste } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -72,14 +73,14 @@ function TableEditor({ table, faqId }: { table: FaqDataTable; faqId: string }) {
       return;
     }
 
-    const delimiter = lines[0].includes('\t') ? '\t' : ',';
+    const delimiter = requireDefined(lines[0]).includes('\t') ? '\t' : ',';
     const parsedRows = lines.map(l => l.split(delimiter).map(c => c.trim()));
-    const headers = parsedRows[0];
+    const headers = requireDefined(parsedRows[0]);
     const dataRows = parsedRows.slice(1);
 
     // Create columns first
     for (let i = 0; i < headers.length; i++) {
-      const name = headers[i];
+      const name = requireDefined(headers[i]);
       const key = name.toLowerCase().replace(/\s+/g, "_").replace(/[^a-z0-9_]/g, "");
       try {
         await new Promise<void>((resolve, reject) => {
@@ -101,7 +102,7 @@ function TableEditor({ table, faqId }: { table: FaqDataTable; faqId: string }) {
     for (let i = 0; i < dataRows.length; i++) {
       const vals: Record<string, string> = {};
       colKeys.forEach((key, ci) => {
-        vals[key] = dataRows[i][ci] || "";
+        vals[key] = requireDefined(dataRows[i])[ci] || "";
       });
       try {
         await new Promise<void>((resolve, reject) => {

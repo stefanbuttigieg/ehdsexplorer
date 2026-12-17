@@ -1,3 +1,4 @@
+import { invokeService } from "@/lib/invoke-service";
 import { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { format, subDays } from "date-fns";
@@ -127,7 +128,7 @@ export default function AdminAnalyticsPage() {
   const { data: umami, isLoading: umamiLoading } = useQuery({
     queryKey: ["admin-analytics-umami", startAt, endAt],
     queryFn: async () => {
-      const { data, error } = await supabase.functions.invoke("get-umami-analytics", {
+      const { data, error } = await invokeService('get-umami-analytics', {
         method: "POST",
         body: { startAt, endAt },
       });
@@ -140,7 +141,7 @@ export default function AdminAnalyticsPage() {
   const { data: posthog, isLoading: posthogLoading } = useQuery({
     queryKey: ["admin-analytics-posthog", startDate, endDate],
     queryFn: async () => {
-      const { data, error } = await supabase.functions.invoke("get-posthog-analytics", {
+      const { data, error } = await invokeService('get-posthog-analytics', {
         method: "POST",
         body: { startDate, endDate },
       });

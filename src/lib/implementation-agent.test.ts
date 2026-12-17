@@ -3,7 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { assessEvidence } from '../../supabase/functions/implementation-agent/policy';
 const quote = 'Finland is implementing EHDS through a dedicated national programme.';
 const candidate = { country_code: 'FI', evidence_quote: quote, evidence_date: '2026-10-01', confidence: 0.98, explicitly_ehds: true, obligation_specific: true, proposed_status: 'in_progress', operational: false };
-const source = { official: true, country_code: 'FI' };
+const source: { official: boolean; country_code: string | null } = { official: true, country_code: 'FI' };
 const check = (s = source, c = candidate, text = quote) => assessEvidence(s, c, text, new Date('2026-10-28'));
 describe('automatic country updates', () => {
   test('verified official evidence qualifies for automatic publishing', () => expect(check()).toBe('Verified official country evidence'));

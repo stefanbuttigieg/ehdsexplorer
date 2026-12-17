@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
  import { useState, useCallback } from 'react';
  import { Globe, Loader2, Check, AlertTriangle, ExternalLink } from 'lucide-react';
  import { Button } from '@/components/ui/button';
@@ -38,7 +39,7 @@
      // EUR-Lex URLs contain language code like /TXT/?uri=CELEX:32025R0327&lang=DE
      const langMatch = inputUrl.match(/[?&]lang=([A-Z]{2})/i);
      if (langMatch) {
-       const lang = langMatch[1].toUpperCase();
+       const lang = requireDefined(langMatch[1]).toUpperCase();
        // Find the matching language code
        for (const [code, eurLexCode] of Object.entries(LANG_MAP)) {
          if (eurLexCode === lang) return code;

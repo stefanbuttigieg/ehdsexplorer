@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from '@/lib/router-compat';
 import { ArrowLeft, ArrowUpRight, BookOpen, Check, ChevronDown, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '@/components/ui/sheet';
@@ -58,7 +58,7 @@ export function BetaLayout({ children }: { children: ReactNode }) {
             <SheetContent className="beta-shell w-full overflow-y-auto sm:max-w-lg">
               <SheetHeader><SheetTitle>Browse EHDS</SheetTitle><SheetDescription>Regulation, guidance and tools</SheetDescription></SheetHeader>
               <nav aria-label="Browse all content" className="mt-6 grid gap-1">
-                {[...links.values()].map(item => item.external ? <Button asChild key={item.path} variant="ghost" className="h-auto min-h-11 justify-between whitespace-normal text-left"><a href={item.path} target="_blank" rel="noopener noreferrer">{item.label}<ArrowUpRight className="h-4 w-4 shrink-0" /></a></Button> : <Button asChild key={item.path} variant="ghost" className="h-auto min-h-11 justify-start whitespace-normal text-left"><Link to={item.path} onClick={() => setBrowseOpen(false)}>{item.label}</Link></Button>)}
+                {[...links.values()].map(item => item.external ? <Button asChild key={item.path} variant="ghost" className="h-auto min-h-11 justify-between whitespace-normal text-left"><a href={item.path} target="_blank" rel="noopener noreferrer">{item.label}<ArrowUpRight className="h-4 w-4 shrink-0" /></a></Button> : <Button asChild key={item.path} variant="ghost" className="h-auto min-h-11 justify-start whitespace-normal text-left"><Link to={item.path ?? "/"} onClick={() => setBrowseOpen(false)}>{item.label}</Link></Button>)}
                 <h2 className="mt-5 border-t border-border pt-5 font-serif font-semibold">Chapters</h2>
                 {chapters.map(chapter => <Button asChild key={chapter.id} variant="ghost" className="h-auto min-h-11 justify-start whitespace-normal text-left"><Link to={`/chapter/${chapter.chapter_number}`} onClick={() => setBrowseOpen(false)}>{chapter.chapter_number}. {chapter.title}</Link></Button>)}
                 <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border pt-4"><LanguageSelector /><KidsModeToggle /><UserMenu /></div>

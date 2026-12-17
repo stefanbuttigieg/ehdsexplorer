@@ -1,3 +1,4 @@
+import { invokeService } from "@/lib/invoke-service";
  import { useState, useEffect, useRef } from 'react';
  import { Shield, Loader2, Mail, Smartphone } from 'lucide-react';
  import {
@@ -81,7 +82,7 @@
       sending.current = true;
       setIsSendingEmail(true);
       try {
-        const { data, error } = await supabase.functions.invoke('send-email-otp', {
+        const { data, error } = await invokeService('send-email-otp', {
           body: { action: 'send', purpose: 'login' },
         });
 
@@ -152,7 +153,7 @@
  
       setIsVerifying(true);
       try {
-        const { data, error } = await supabase.functions.invoke('verify-email-otp-login', {
+        const { data, error } = await invokeService('verify-email-otp-login', {
           body: { code },
         });
 

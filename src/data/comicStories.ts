@@ -3,7 +3,7 @@ export type AgeGroup = "10-13" | "14-17";
 export interface ComicPanel {
   id: number;
   narration: string;
-  dialogue?: { character: string; text: string }[];
+  dialogue?: ({ character: string; text: string }[]) | undefined;
   imagePrompt: string;
 }
 

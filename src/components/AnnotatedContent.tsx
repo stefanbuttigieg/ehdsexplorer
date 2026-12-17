@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import { useAnnotations, Annotation } from '@/hooks/useAnnotations';
 import { AnnotationToolbar } from './AnnotationToolbar';
@@ -72,7 +73,7 @@ const HighlightedText = ({
   matches.sort((a, b) => a.start - b.start);
   const nonOverlapping = matches.filter((match, i) => {
     if (i === 0) return true;
-    return match.start >= matches[i - 1].end;
+    return match.start >= requireDefined(matches[i - 1]).end;
   });
 
   for (const match of nonOverlapping) {
@@ -88,7 +89,7 @@ const HighlightedText = ({
         key={`${match.annotation.id}-${match.start}`}
         className={cn(
           'cursor-pointer rounded px-0.5 transition-all hover:ring-2 hover:ring-primary/50',
-          HIGHLIGHT_COLOR_MAP[match.annotation.highlight_color] || HIGHLIGHT_COLOR_MAP.yellow
+          HIGHLIGHT_COLOR_MAP[match.annotation.highlight_color] || HIGHLIGHT_COLOR_MAP["yellow"]
         )}
         onClick={(e) => onAnnotationClick(match.annotation, e)}
         title={match.annotation.comment || 'Click to view annotation'}

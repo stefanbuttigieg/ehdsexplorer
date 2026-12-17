@@ -20,8 +20,8 @@ export interface SubmitETranslationParams {
   sourceLanguage?: string;
   domain?: string;
   targetType?: ETranslationTargetType;
-  targetId?: string;
-  targetField?: string;
+  targetId?: (string) | undefined;
+  targetField?: string | undefined;
   metadata?: Record<string, unknown>;
 }
 

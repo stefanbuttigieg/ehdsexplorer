@@ -1,5 +1,6 @@
+import { requireDefined } from "@/lib/require-defined";
 import { SEOHead, BreadcrumbSchema } from "@/components/seo";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { useState, useMemo } from "react";
 import { ChevronRight, Globe, Clock, ExternalLink, CalendarClock, CalendarX, Search, ArrowUpDown } from "lucide-react";
 import { ComitologyUpdatesCard } from "@/components/ComitologyUpdatesCard";
@@ -20,8 +21,8 @@ const getFeedbackDaysRemaining = (deadline: string) => {
   const parts = deadline.split(" - ");
   if (parts.length !== 2) return null;
   
-  const startDate = parse(parts[0].trim(), "dd MMMM yyyy", new Date());
-  const endDate = parse(parts[1].trim(), "dd MMMM yyyy", new Date());
+  const startDate = parse(requireDefined(parts[0]).trim(), "dd MMMM yyyy", new Date());
+  const endDate = parse(requireDefined(parts[1]).trim(), "dd MMMM yyyy", new Date());
   const now = new Date();
   
   if (isBefore(now, startDate)) {
@@ -39,7 +40,7 @@ const getFeedbackDaysRemaining = (deadline: string) => {
 
 const extractFirstArticleNumber = (ref: string): number => {
   const match = ref.match(/(\d+)/);
-  return match ? parseInt(match[1], 10) : 999;
+  return match ? parseInt(requireDefined(match[1]), 10) : 999;
 };
 
 const ImplementingActsPage = () => {

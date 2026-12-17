@@ -1,3 +1,4 @@
+import { definedProperties } from "@/lib/defined-properties";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -54,10 +55,10 @@ export const useCreateNotification = () => {
       
       const { data, error } = await supabase
         .from("notifications")
-        .insert({
+        .insert(definedProperties({
           ...notification,
           created_by: userData.user?.id,
-        })
+        }))
         .select()
         .single();
 

@@ -1,5 +1,6 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { z } from 'zod';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -53,7 +54,7 @@ const AdminSetPasswordPage = () => {
     if (!validation.success) {
       toast({
         title: 'Validation Error',
-        description: validation.error.errors[0].message,
+        description: requireDefined(validation.error.errors[0]).message,
         variant: 'destructive',
       });
       return;

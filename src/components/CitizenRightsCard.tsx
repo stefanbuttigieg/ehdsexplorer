@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -100,7 +100,7 @@ const RightCard: React.FC<RightCardProps> = ({ right, compact = false }) => {
 };
 
 interface CitizenRightsCardProps {
-  category?: 'access' | 'control' | 'protection' | 'cross-border';
+  category?: ('access' | 'control' | 'protection' | 'cross-border') | undefined;
   limit?: number;
   showHeader?: boolean;
   compact?: boolean;

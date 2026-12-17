@@ -1,3 +1,4 @@
+import { definedProperties } from "@/lib/defined-properties";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -48,11 +49,11 @@ export const useUpdateSiteSettings = () => {
       
       const { data, error } = await supabase
         .from("site_settings")
-        .update({
+        .update(definedProperties({
           ...settings,
           updated_at: new Date().toISOString(),
           updated_by: user?.id,
-        })
+        }))
         .eq("id", "default")
         .select()
         .single();

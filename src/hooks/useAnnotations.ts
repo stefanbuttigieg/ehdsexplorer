@@ -1,3 +1,4 @@
+import { definedProperties } from "@/lib/defined-properties";
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
@@ -15,7 +16,7 @@ export interface Annotation {
   comment: string | null;
   created_at: string;
   updated_at: string;
-  tags?: AnnotationTag[];
+  tags?: (AnnotationTag[]) | undefined;
 }
 
 export interface AnnotationTag {
@@ -32,16 +33,16 @@ interface CreateAnnotationInput {
   selected_text: string;
   start_offset: number;
   end_offset: number;
-  highlight_color?: string;
-  comment?: string;
-  tag_ids?: string[];
+  highlight_color?: (string) | undefined;
+  comment?: (string) | undefined;
+  tag_ids?: (string[]) | undefined;
 }
 
 interface UpdateAnnotationInput {
   id: string;
-  highlight_color?: string;
-  comment?: string;
-  tag_ids?: string[];
+  highlight_color?: (string) | undefined;
+  comment?: (string) | undefined;
+  tag_ids?: (string[]) | undefined;
 }
 
 // Local storage key for annotations when not logged in
@@ -180,10 +181,10 @@ export const useAnnotations = (contentType?: string, contentId?: string) => {
       if (user) {
         const { data, error } = await supabase
           .from('annotations')
-          .update({
+          .update(definedProperties({
             highlight_color: input.highlight_color,
             comment: input.comment,
-          })
+          }))
           .eq('id', input.id)
           .select()
           .single();
@@ -211,7 +212,7 @@ export const useAnnotations = (contentType?: string, contentId?: string) => {
       } else {
         const updated = localAnnotations.map(a => 
           a.id === input.id 
-            ? { ...a, ...input, updated_at: new Date().toISOString() }
+            ? { ...a, ...definedProperties(input), updated_at: new Date().toISOString() }
             : a
         );
         setLocalAnnotations(updated);

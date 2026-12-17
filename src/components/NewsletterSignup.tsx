@@ -1,3 +1,4 @@
+import { invokeService } from "@/lib/invoke-service";
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -10,7 +11,7 @@ interface NewsletterSignupProps {
   variant?: 'inline' | 'card' | 'banner';
   source?: string;
   title?: string;
-  description?: string;
+  description?: (string) | undefined;
 }
 
 export function NewsletterSignup({
@@ -35,7 +36,7 @@ export function NewsletterSignup({
 
     try {
       // Call edge function for secure subscription
-      const { error } = await supabase.functions.invoke('newsletter-subscribe', {
+      const { error } = await invokeService('newsletter-subscribe', {
         body: { email, source },
       });
 

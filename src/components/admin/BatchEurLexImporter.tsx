@@ -1,3 +1,5 @@
+import { requireDefined } from "@/lib/require-defined";
+import { invokeService } from "@/lib/invoke-service";
 import { useState, useCallback, useRef } from 'react';
 import { Globe, Loader2, Check, X, Play, Pause, SkipForward } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -32,7 +34,7 @@ interface LanguageStatus {
   definitions: number;
   annexes: number;
   footnotes: number;
-  error?: string;
+  error?: (string) | undefined;
 }
 
 interface EnglishSource {
@@ -43,8 +45,8 @@ interface EnglishSource {
 }
 
 interface BatchEurLexImporterProps {
-  celexNumber?: string;
-  onComplete?: () => void;
+  celexNumber?: (string) | undefined;
+  onComplete?: (() => void) | undefined;
 }
 
 export function BatchEurLexImporter({ celexNumber = '32025R0327', onComplete }: BatchEurLexImporterProps) {
@@ -56,8 +58,8 @@ export function BatchEurLexImporter({ celexNumber = '32025R0327', onComplete }: 
   const cancelRef = useRef(false);
   const pauseRef = useRef(false);
 
-  const fetchWithFallback = async (langCode: string): Promise<{ content: string; htmlContent?: string; urlUsed: string }> => {
-    const { data, error } = await supabase.functions.invoke('fetch-eurlex-body', {
+  const fetchWithFallback = async (langCode: string): Promise<{ content: string; htmlContent?: (string) | undefined; urlUsed: string }> => {
+    const { data, error } = await invokeService('fetch-eurlex-body', {
       body: {
         celexNumber,
         languageCode: langCode,
@@ -69,11 +71,11 @@ export function BatchEurLexImporter({ celexNumber = '32025R0327', onComplete }: 
     }
 
     const payload = data as {
-      success?: boolean;
-      error?: string;
-      content?: string;
-      html?: string;
-      urlUsed?: string;
+      success?: (boolean) | undefined;
+      error?: (string) | undefined;
+      content?: (string) | undefined;
+      html?: (string) | undefined;
+      urlUsed?: (string) | undefined;
     } | null;
 
     if (!payload?.success) {
@@ -327,7 +329,7 @@ export function BatchEurLexImporter({ celexNumber = '32025R0327', onComplete }: 
       }
       if (cancelRef.current) break;
 
-      const langCode = languages[i];
+      const langCode = requireDefined(languages[i]);
       setCurrentLang(langCode);
       setOverallProgress(Math.round((i / languages.length) * 100));
 

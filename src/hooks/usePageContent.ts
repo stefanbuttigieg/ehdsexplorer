@@ -17,7 +17,7 @@ export interface OverviewContent {
   };
   key_dates: {
     title: string;
-    dates: Array<{ label: string; date: string; category?: KeyDateCategory }>;
+    dates: Array<{ label: string; date: string; category?: (KeyDateCategory) | undefined }>;
   };
 }
 
@@ -58,7 +58,7 @@ export const useUpdatePageContent = () => {
     mutationFn: async ({ id, title, content }: { id: string; title: string; content: OverviewContent | Record<string, unknown> }) => {
       const { error } = await supabase
         .from('page_content')
-        .update({ title, content: content as unknown as Json })
+        .update({ title, content: (content as unknown as Json) ?? {} })
         .eq('id', id);
 
       if (error) throw error;

@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -15,7 +16,7 @@ export type KeyDateCategory =
 interface KeyDate {
   label: string;
   date: string;
-  category?: KeyDateCategory;
+  category?: (KeyDateCategory) | undefined;
 }
 
 interface KeyDatesGanttProps {
@@ -36,11 +37,11 @@ const getCategoryColor = (category?: KeyDateCategory): string => {
 
 const parseDate = (dateStr: string): Date => {
   const parts = dateStr.split(" ");
-  const day = parseInt(parts[0]);
+  const day = parseInt(requireDefined(parts[0]));
   const monthNames = ["January", "February", "March", "April", "May", "June", 
                       "July", "August", "September", "October", "November", "December"];
-  const month = monthNames.indexOf(parts[1]);
-  const year = parseInt(parts[2]);
+  const month = monthNames.indexOf(requireDefined(parts[1]));
+  const year = parseInt(requireDefined(parts[2]));
   return new Date(year, month, day);
 };
 
@@ -78,7 +79,7 @@ export const KeyDatesGantt = ({ dates }: KeyDatesGanttProps) => {
   // Generate year markers
   const startYear = paddedMin.getFullYear();
   const endYear = paddedMax.getFullYear();
-  const yearMarkers = [];
+  const yearMarkers: Array<{ year: number; position: number }> = [];
   for (let year = startYear; year <= endYear; year++) {
     const yearDate = new Date(year, 0, 1);
     if (yearDate >= paddedMin && yearDate <= paddedMax) {

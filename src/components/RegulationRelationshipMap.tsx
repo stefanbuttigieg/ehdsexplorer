@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useMemo } from "react";
 import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
@@ -40,7 +41,7 @@ export const RegulationRelationshipMap = ({
           references: [],
         };
       }
-      acc[ref.regulation_short_name].references.push(ref);
+      requireDefined(acc[ref.regulation_short_name]).references.push(ref);
       return acc;
     }, {} as Record<string, { shortName: string; fullName: string; references: CrossRegulationReference[] }>);
     

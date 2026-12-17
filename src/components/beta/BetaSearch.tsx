@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from '@/lib/router-compat';
 import { ArrowRight, BookOpen, FileText, Search, X } from 'lucide-react';
 import type { FuseResultMatch } from 'fuse.js';
 import { useSearch, getMatchContext, type SearchResults } from '@/hooks/useSearch';
@@ -17,7 +17,7 @@ const TYPES: { key: keyof SearchResults; label: string }[] = [
   { key: 'faqs', label: 'Official FAQs' }, { key: 'definitions', label: 'Definitions' },
   { key: 'implementingActs', label: 'Implementing acts' }, { key: 'chapters', label: 'Chapters' }, { key: 'annexes', label: 'Annexes' },
 ];
-interface Result { id: string; type: keyof SearchResults; label: string; title: string; content: string; to: string; score: number; matches?: readonly FuseResultMatch[] }
+interface Result { id: string; type: keyof SearchResults; label: string; title: string; content: string; to: string; score: number; matches?: (readonly FuseResultMatch[]) | undefined }
 
 function toResults(results: SearchResults): Result[] {
   return [
@@ -94,7 +94,7 @@ export function BetaSearch() {
       </form>
       {!query && <><PopularTopicChips searchOnly maxChips={5} />
         <div className="mt-14 grid gap-0 border-y border-border sm:grid-cols-3">
-          {[['Regulation', 'Articles & recitals', '/articles'], ['Official FAQs', 'European Commission answers', '/faqs'], ['Implementing acts', 'Progress & feedback', '/implementing-acts']].map(([title, subtitle, to]) => <Link key={to} to={to} className="flex min-h-28 items-center justify-between gap-4 border-b border-border py-6 pr-5 last:border-0 hover:text-primary sm:border-b-0 sm:px-5 sm:first:pl-0"><div><h2 className="font-serif text-base font-semibold">{title}</h2><p className="mt-2 text-sm text-muted-foreground">{subtitle}</p></div><ArrowRight className="h-4 w-4 shrink-0 text-primary" /></Link>)}
+          {[['Regulation', 'Articles & recitals', '/articles'], ['Official FAQs', 'European Commission answers', '/faqs'], ['Implementing acts', 'Progress & feedback', '/implementing-acts']].map(([title, subtitle, to]) => <Link key={to} to={to ?? "/"} className="flex min-h-28 items-center justify-between gap-4 border-b border-border py-6 pr-5 last:border-0 hover:text-primary sm:border-b-0 sm:px-5 sm:first:pl-0"><div><h2 className="font-serif text-base font-semibold">{title}</h2><p className="mt-2 text-sm text-muted-foreground">{subtitle}</p></div><ArrowRight className="h-4 w-4 shrink-0 text-primary" /></Link>)}
         </div>
         <div className="mt-10 flex flex-wrap items-center gap-3 text-sm text-muted-foreground"><BookOpen className="h-4 w-4" /><span>Regulation (EU) 2025/327</span><Button asChild variant="link" className="h-auto p-0"><Link to="/overview">Overview <ArrowRight className="ml-2 h-3 w-3" /></Link></Button></div>
       </>}

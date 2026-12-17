@@ -1,5 +1,6 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link } from '@/lib/router-compat';
 import { ArrowLeft, Save, Plus, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -53,21 +54,21 @@ const AdminOverviewPage = () => {
   const updatePoint = (idx: number, field: 'title' | 'description', value: string) => {
     if (!content) return;
     const newPoints = [...content.what_is_ehds.points];
-    newPoints[idx] = { ...newPoints[idx], [field]: value };
+    newPoints[idx] = { ...requireDefined(newPoints[idx]), [field]: value };
     setContent({ ...content, what_is_ehds: { ...content.what_is_ehds, points: newPoints } });
   };
 
   const updateComponent = (idx: number, field: 'title' | 'description', value: string) => {
     if (!content) return;
     const newItems = [...content.key_components.items];
-    newItems[idx] = { ...newItems[idx], [field]: value };
+    newItems[idx] = { ...requireDefined(newItems[idx]), [field]: value };
     setContent({ ...content, key_components: { ...content.key_components, items: newItems } });
   };
 
   const updateDate = (idx: number, field: 'label' | 'date' | 'category', value: string) => {
     if (!content) return;
     const newDates = [...content.key_dates.dates];
-    newDates[idx] = { ...newDates[idx], [field]: field === 'category' ? (value as KeyDateCategory) : value };
+    newDates[idx] = { ...requireDefined(newDates[idx]), [field]: field === 'category' ? (value as KeyDateCategory) : value };
     setContent({ ...content, key_dates: { ...content.key_dates, dates: newDates } });
   };
 

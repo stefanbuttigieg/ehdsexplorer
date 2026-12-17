@@ -1,5 +1,6 @@
+import { invokeService } from "@/lib/invoke-service";
 import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from '@/lib/router-compat';
 import { supabase } from '@/integrations/supabase/client';
 
 interface UmamiConfig {
@@ -57,7 +58,7 @@ const UmamiAnalytics = () => {
 
     const fetchConfig = async () => {
       try {
-        const { data, error } = await supabase.functions.invoke('get-umami-config');
+        const { data, error } = await invokeService('get-umami-config');
         if (error) {
           console.error('Failed to fetch Umami config:', error);
           return;

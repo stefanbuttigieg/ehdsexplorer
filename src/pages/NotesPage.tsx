@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { Plus, Search, Pin, PinOff, Trash2, Tag, StickyNote, Cloud, HardDrive, Download, FileJson, FileText, Copy, Highlighter } from 'lucide-react';
 import Layout from '@/components/Layout';
 import { Button } from '@/components/ui/button';

@@ -28,7 +28,7 @@ export interface HealthAuthority {
   phone?: string;
   website?: string;
   address?: string;
-  description?: string;
+  description?: (string) | undefined;
   ehds_role?: string;
   key_contacts: KeyContact[];
   related_legislation?: string[];

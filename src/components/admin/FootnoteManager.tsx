@@ -9,8 +9,8 @@ import { useCreateFootnote, useDeleteFootnote, Footnote } from '@/hooks/useFootn
 
 interface FootnoteManagerProps {
   footnotes: Footnote[];
-  articleId?: number | null;
-  recitalId?: number | null;
+  articleId?: (number | null) | undefined;
+  recitalId?: (number | null) | undefined;
   implementingActArticleId?: string | null;
   implementingActRecitalId?: string | null;
 }

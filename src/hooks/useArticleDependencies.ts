@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useMemo } from "react";
 import { Article } from "@/hooks/useArticles";
 
@@ -30,7 +31,7 @@ const extractArticleReferences = (content: string, ownNumber: number): number[] 
     while ((match = pattern.exec(content)) !== null) {
       for (let i = 1; i < match.length; i++) {
         if (match[i]) {
-          const num = parseInt(match[i], 10);
+          const num = parseInt(requireDefined(match[i]), 10);
           if (num !== ownNumber && num >= 1 && num <= 105) {
             refs.add(num);
           }
@@ -45,8 +46,8 @@ const extractArticleReferences = (content: string, ownNumber: number): number[] 
   while ((listMatch = listPattern.exec(content)) !== null) {
     const numPattern = /(\d+)/g;
     let numMatch;
-    while ((numMatch = numPattern.exec(listMatch[1])) !== null) {
-      const num = parseInt(numMatch[1], 10);
+    while ((numMatch = numPattern.exec(requireDefined(listMatch[1]))) !== null) {
+      const num = parseInt(requireDefined(numMatch[1]), 10);
       if (num !== ownNumber && num >= 1 && num <= 105) {
         refs.add(num);
       }

@@ -1,3 +1,5 @@
+import { invokeService } from "@/lib/invoke-service";
+import { requireDefined } from "@/lib/require-defined";
 import { useState } from 'react';
 import { AdminPageLayout } from '@/components/admin/AdminPageLayout';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -20,7 +22,7 @@ export default function AdminComicPanelsPage() {
     if (!story) return;
     setGenerating(panelIndex);
     try {
-      const prompt = panelIndex === -1 ? story.coverPrompt : story.panels[panelIndex].imagePrompt;
+      const prompt = panelIndex === -1 ? story.coverPrompt : requireDefined(story.panels[panelIndex]).imagePrompt;
 
       // Collect previous panel summaries for continuity
       const previousPanelSummaries = panelIndex > 0
@@ -32,17 +34,17 @@ export default function AdminComicPanelsPage() {
       if (panelIndex !== -1) {
         // Include cover image as first reference if available
         if (imageMap[-1]) {
-          referenceImageUrls.push(imageMap[-1]);
+          referenceImageUrls.push(requireDefined(imageMap[-1]));
         }
         // Include all previously generated panel images
         for (let i = 0; i < panelIndex; i++) {
           if (imageMap[i]) {
-            referenceImageUrls.push(imageMap[i]);
+            referenceImageUrls.push(requireDefined(imageMap[i]));
           }
         }
       }
 
-      const { data, error } = await supabase.functions.invoke('generate-comic-panel', {
+      const { data, error } = await invokeService('generate-comic-panel', {
         body: {
           imagePrompt: prompt,
           storyTitle: story.title,

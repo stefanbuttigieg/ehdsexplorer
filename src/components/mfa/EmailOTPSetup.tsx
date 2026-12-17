@@ -1,3 +1,4 @@
+import { invokeService } from "@/lib/invoke-service";
 import { useState } from 'react';
 import { Mail, Loader2, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -28,7 +29,7 @@ export function EmailOTPSetup() {
     setStep('sending');
     try {
       // Call our custom edge function to send a real OTP code
-      const { data, error } = await supabase.functions.invoke('send-email-otp', {
+      const { data, error } = await invokeService('send-email-otp', {
         body: { action: 'send', purpose },
       });
 
@@ -57,7 +58,7 @@ export function EmailOTPSetup() {
     setIsVerifying(true);
     try {
       // Call our custom edge function to verify the OTP code
-      const { data, error } = await supabase.functions.invoke('send-email-otp', {
+      const { data, error } = await invokeService('send-email-otp', {
         body: { action: 'verify', purpose, code },
       });
 
@@ -95,7 +96,7 @@ export function EmailOTPSetup() {
   const handleDisable = async () => {
     setPurpose('disable');
     setStep('verifying');
-    const { data, error } = await supabase.functions.invoke('send-email-otp', { body: { action: 'send', purpose: 'disable' } });
+    const { data, error } = await invokeService('send-email-otp', { body: { action: 'send', purpose: 'disable' } });
     if (error || data?.error) {
       setStep('idle');
       toast({ title: 'Unable to send code', description: data?.error || 'Please wait 30 seconds and try again.', variant: 'destructive' });

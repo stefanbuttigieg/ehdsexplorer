@@ -1,5 +1,6 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { UserPlus, ArrowRight, Book, Bookmark, Bell, Users, Star, Sparkles, Check, StickyNote, Highlighter, Share2 } from "lucide-react";
@@ -99,8 +100,8 @@ function OnboardingFlow({ steps, onComplete }: OnboardingFlowProps) {
     );
   }
 
-  const step = steps[currentStep];
-  const IconComponent = iconMap[step.icon] || Star;
+  const step = requireDefined(steps[currentStep]);
+  const IconComponent = requireDefined(iconMap[step.icon]) || Star;
 
   return (
     <div className="py-4">

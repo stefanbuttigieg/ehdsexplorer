@@ -1,5 +1,6 @@
+import { invokeService } from "@/lib/invoke-service";
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from '@/lib/router-compat';
 import { ArrowLeft, Mail, Trash2, Globe, FileText, CheckCircle, XCircle, RefreshCw, Send, Loader2, Newspaper, Sparkles, Wand2, Activity } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -142,7 +143,7 @@ const AdminSubscriptionsPage = () => {
 
   const resendMutation = useMutation({
     mutationFn: async (subscriptionId: string) => {
-      const { error } = await supabase.functions.invoke('send-verification-email', {
+      const { error } = await invokeService('send-verification-email', {
         body: { subscription_id: subscriptionId },
       });
       if (error) throw error;
@@ -157,7 +158,7 @@ const AdminSubscriptionsPage = () => {
 
   const resendNewsletterMutation = useMutation({
     mutationFn: async (subscriptionId: string) => {
-      const { error } = await supabase.functions.invoke('send-verification-email', {
+      const { error } = await invokeService('send-verification-email', {
         body: { subscription_id: subscriptionId, type: 'newsletter' },
       });
       if (error) throw error;
@@ -172,7 +173,7 @@ const AdminSubscriptionsPage = () => {
 
   const sendNewsletterMutation = useMutation({
     mutationFn: async ({ subject, body }: { subject: string; body: string }) => {
-      const { data, error } = await supabase.functions.invoke('send-weekly-newsletter', {
+      const { data, error } = await invokeService('send-weekly-newsletter', {
         body: { subject, body },
       });
       if (error) throw error;
@@ -325,7 +326,7 @@ const AdminSubscriptionsPage = () => {
                   onClick={async () => {
                     setIsGenerating(true);
                     try {
-                      const { data, error } = await supabase.functions.invoke('generate-newsletter-draft', {
+                      const { data, error } = await invokeService('generate-newsletter-draft', {
                         body: { prompt: aiPrompt || undefined, tone: aiTone },
                       });
                       if (error) throw error;
@@ -464,7 +465,7 @@ const AdminSubscriptionsPage = () => {
                             </TableCell>
                             <TableCell className="text-muted-foreground capitalize">{sub.source || 'website'}</TableCell>
                             <TableCell className="text-muted-foreground">
-                              {format(new Date(sub.created_at), 'MMM d, yyyy')}
+                              {sub.created_at ? format(new Date(sub.created_at), 'MMM d, yyyy') : '—'}
                             </TableCell>
                             <TableCell>
                               <div className="flex items-center gap-1">

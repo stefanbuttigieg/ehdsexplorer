@@ -1,3 +1,4 @@
+import { definedProperties } from "@/lib/defined-properties";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -100,7 +101,7 @@ export function useFaqDataTableMutations(faqId: string) {
   };
 
   const createTable = useMutation({
-    mutationFn: async (input: { name: string; description?: string }) => {
+    mutationFn: async (input: { name: string; description?: (string) | undefined }) => {
       const { data, error } = await supabase
         .from("ehds_faq_data_tables")
         .insert({ faq_id: faqId, name: input.name, description: input.description || null })
@@ -113,9 +114,9 @@ export function useFaqDataTableMutations(faqId: string) {
   });
 
   const updateTable = useMutation({
-    mutationFn: async (input: { id: string; name?: string; description?: string; is_published?: boolean; sort_order?: number }) => {
+    mutationFn: async (input: { id: string; name?: string; description?: (string) | undefined; is_published?: boolean; sort_order?: (number) | undefined }) => {
       const { id, ...rest } = input;
-      const { error } = await supabase.from("ehds_faq_data_tables").update(rest).eq("id", id);
+      const { error } = await supabase.from("ehds_faq_data_tables").update(definedProperties(rest)).eq("id", id);
       if (error) throw error;
     },
     onSuccess: invalidate,
@@ -137,19 +138,19 @@ export function useFaqDataColumnMutations(tableId: string) {
   const invalidate = () => qc.invalidateQueries({ queryKey: ["faq-data-columns", tableId] });
 
   const createColumn = useMutation({
-    mutationFn: async (input: { name: string; column_key: string; sort_order?: number }) => {
+    mutationFn: async (input: { name: string; column_key: string; sort_order?: (number) | undefined }) => {
       const { error } = await supabase
         .from("ehds_faq_data_columns")
-        .insert({ table_id: tableId, ...input });
+        .insert(definedProperties({ table_id: tableId, ...input }));
       if (error) throw error;
     },
     onSuccess: invalidate,
   });
 
   const updateColumn = useMutation({
-    mutationFn: async (input: { id: string; name?: string; column_key?: string }) => {
+    mutationFn: async (input: { id: string; name?: string; column_key?: (string) | undefined }) => {
       const { id, ...rest } = input;
-      const { error } = await supabase.from("ehds_faq_data_columns").update(rest).eq("id", id);
+      const { error } = await supabase.from("ehds_faq_data_columns").update(definedProperties(rest)).eq("id", id);
       if (error) throw error;
     },
     onSuccess: invalidate,
@@ -171,7 +172,7 @@ export function useFaqDataRowMutations(tableId: string) {
   const invalidate = () => qc.invalidateQueries({ queryKey: ["faq-data-rows", tableId] });
 
   const createRow = useMutation({
-    mutationFn: async (input: { values: Record<string, string>; sort_order?: number }) => {
+    mutationFn: async (input: { values: Record<string, string>; sort_order?: (number) | undefined }) => {
       const { error } = await supabase
         .from("ehds_faq_data_rows")
         .insert({ table_id: tableId, values: input.values, sort_order: input.sort_order || 0 });

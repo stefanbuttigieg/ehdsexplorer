@@ -1,5 +1,7 @@
+import { requireDefined } from "@/lib/require-defined";
+import { invokeService } from "@/lib/invoke-service";
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { format } from 'date-fns';
 import { ArrowLeft, Sparkles, Trash2, Eye, EyeOff, Loader2, Pencil, Settings, Link, Plus, X, Globe, FileText, Rocket } from 'lucide-react';
 import Layout from '@/components/Layout';
@@ -261,7 +263,7 @@ const AdminNewsPage = () => {
     setScrapedContent(null);
     
     try {
-      const { data, error } = await supabase.functions.invoke('firecrawl-scrape', {
+      const { data, error } = await invokeService('firecrawl-scrape', {
         body: { url: scrapeUrl, options: { formats: ['markdown'] } },
       });
       
@@ -308,7 +310,7 @@ const AdminNewsPage = () => {
   };
 
   const handleRemoveScrapedUrl = (index: number) => {
-    const removed = scrapedUrls[index];
+    const removed = requireDefined(scrapedUrls[index]);
     setScrapedUrls(scrapedUrls.filter((_, i) => i !== index));
     setCreateSources(createSources.filter(s => s !== removed.url));
   };

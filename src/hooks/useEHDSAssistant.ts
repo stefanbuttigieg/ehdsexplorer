@@ -4,7 +4,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import type { AIRole, ExplainLevel } from '@/data/aiRolePrompts';
 
 type Message = {
-  id?: string;
+  id?: (string) | undefined;
   role: 'user' | 'assistant';
   content: string;
 };
@@ -14,11 +14,11 @@ type Conversation = {
   title: string;
   created_at: string;
   updated_at: string;
-  is_favorite?: boolean;
-  share_id?: string | null;
-  tags?: string[];
-  role_used?: string;
-  explain_level_used?: string;
+  is_favorite?: (boolean) | undefined;
+  share_id?: (string | null) | undefined;
+  tags?: (string[]) | undefined;
+  role_used?: (string) | undefined;
+  explain_level_used?: (string) | undefined;
 };
 
 type UsageInfo = {
@@ -27,8 +27,8 @@ type UsageInfo = {
 };
 
 interface SendMessageOptions {
-  role?: AIRole;
-  explainLevel?: ExplainLevel;
+  role?: (AIRole) | undefined;
+  explainLevel?: (ExplainLevel) | undefined;
 }
 
 export const useEHDSAssistant = () => {
@@ -46,7 +46,7 @@ export const useEHDSAssistant = () => {
 
   const fetchUsage = async () => {
     try {
-      const today = new Date().toISOString().split('T')[0];
+      const today = new Date().toISOString().slice(0, 10);
       const { data, error } = await supabase
         .from('ai_daily_usage')
         .select('request_count, daily_limit')
@@ -236,7 +236,7 @@ export const useEHDSAssistant = () => {
 
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ehds-assistant`,
+        `/api/services/ehds-assistant`,
         {
           method: 'POST',
           headers: {

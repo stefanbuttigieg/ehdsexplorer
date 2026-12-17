@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { Plus, Pencil, Trash2, Globe, Phone, Mail, MapPin, ExternalLink, Search } from 'lucide-react';
 import Layout from '@/components/Layout';
 import { Button } from '@/components/ui/button';
@@ -150,7 +150,7 @@ const AdminHealthAuthoritiesPage = () => {
       id: selectedAuthority.id,
       updates: {
         ...formData,
-        country_name: country?.name || formData.country_name,
+        country_name: country?.name || formData.country_name || "",
       }
     }, {
       onSuccess: () => {

@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useState, useMemo } from 'react';
 import { AdminPageLayout, AdminPageLoading } from '@/components/admin/AdminPageLayout';
 import { useAdminGuard } from '@/hooks/useAdminGuard';
@@ -76,7 +77,7 @@ export default function AdminDisclaimersPage() {
     const groups: Record<string, PlacementOption[]> = {};
     for (const opt of allPlacementOptions) {
       if (!groups[opt.group]) groups[opt.group] = [];
-      groups[opt.group].push(opt);
+      requireDefined(groups[opt.group]).push(opt);
     }
     return groups;
   }, [allPlacementOptions]);

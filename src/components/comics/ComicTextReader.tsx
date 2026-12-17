@@ -44,7 +44,7 @@ async function fetchTTSBlob(text: string, voiceId: string): Promise<Blob> {
   const { data: { session } } = await supabase.auth.getSession();
   if (!session) throw new Error('Sign in required');
       const response = await fetch(
-    `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/elevenlabs-tts`,
+    `/api/services/elevenlabs-tts`,
     {
       method: "POST",
       headers: {

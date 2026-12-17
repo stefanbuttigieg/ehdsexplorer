@@ -1,5 +1,6 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useState, useMemo, useCallback, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { Network, ZoomIn, ZoomOut, RotateCcw, FileText, HelpCircle, BookOpen, Layers, ScrollText, Package, Download } from "lucide-react";
 import Layout from "@/components/Layout";
 import { useArticles } from "@/hooks/useArticles";
@@ -84,7 +85,7 @@ const ContentNetworkPage = () => {
     const typeGroups: Record<string, ContentNode[]> = {};
     for (const n of visibleNodes) {
       if (!typeGroups[n.type]) typeGroups[n.type] = [];
-      typeGroups[n.type].push(n);
+      requireDefined(typeGroups[n.type]).push(n);
     }
 
     for (const [type, groupNodes] of Object.entries(typeGroups)) {

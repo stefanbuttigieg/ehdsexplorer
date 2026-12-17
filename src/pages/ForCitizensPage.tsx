@@ -1,6 +1,6 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import Layout from '@/components/Layout';
 import CitizenRightsCard from '@/components/CitizenRightsCard';
 import TopicIndexTable from '@/components/TopicIndexTable';

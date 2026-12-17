@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Bookmark, FileText, ListChecks, Download, FileJson, FileDown } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -21,7 +21,7 @@ interface ExportBookmark {
   type: string;
   id: number | string;
   title: string;
-  description?: string;
+  description?: (string) | undefined;
   addedAt: string;
   url: string;
 }

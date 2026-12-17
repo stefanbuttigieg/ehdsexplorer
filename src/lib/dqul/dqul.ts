@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 /**
  * EHDS Data Quality and Utility Label (DQUL): data, scoring and SVG rendering.
  * Source: draft implementing act under Art. 78 EHDS, Ares(2026)11261333.
@@ -157,13 +158,13 @@ const arc = (r0: number, r1: number, a: number, b: number) => {
 function inkOn(hex: string) {
   const l = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
     .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2] > 0.179 ? '#111111' : '#FFFFFF';
+  return 0.2126 * requireDefined(l[0]) + 0.7152 * requireDefined(l[1]) + 0.0722 * requireDefined(l[2]) > 0.179 ? '#111111' : '#FFFFFF';
 }
 function textBlock(lines: string[], r: number, deg: number, size: number, fill: string) {
   const [x, y] = pt(r, deg).split(' ').map(Number);
   const lh = size * 1.15;
   return `<text text-anchor="middle" font-size="${size}" fill="${fill}" pointer-events="none">${lines.map((t, i) =>
-    `<tspan x="${x}" y="${(y + (i - (lines.length - 1) / 2) * lh + size * 0.35).toFixed(1)}"${i === lines.length - 1 ? ' font-weight="700"' : ''}>${esc(t)}</tspan>`).join('')}</text>`;
+    `<tspan x="${x}" y="${((y ?? 0) + (i - (lines.length - 1) / 2) * lh + size * 0.35).toFixed(1)}"${i === lines.length - 1 ? ' font-weight="700"' : ''}>${esc(t)}</tspan>`).join('')}</text>`;
 }
 function star(x: number, y: number, r: number, fill: string) {
   const p = Array.from({ length: 10 }, (_, i) => {
@@ -180,7 +181,7 @@ export function renderLabelSvg(s: DqulState, selected?: string): string {
   for (const c of CATEGORIES) {
     const start = a;
     for (const d of c.dimensions) {
-      const v = clampScore(scores.dimensions[d.key]), fill = c.bands[bandIndex(v)], mid = a + d.sweep / 2;
+      const v = clampScore(requireDefined(scores.dimensions[d.key])), fill = c.bands[bandIndex(v)], mid = a + d.sweep / 2;
       const path = arc(206, 310, a, a + d.sweep);
       rings += `<path d="${path}" fill="${fill}" stroke="#fff" stroke-width="2" data-dim="${d.key}" style="cursor:pointer"><title>${d.name}: ${displayPct(v)}</title></path>`
         + textBlock([...d.lines, displayPct(v)], 258, mid, d.key === 'representativeness' ? 13.5 : d.sweep < 25 ? 14 : 15.5, inkOn(fill));

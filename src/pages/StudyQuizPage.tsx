@@ -1,5 +1,6 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useState, useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { Brain, ArrowLeft, CheckCircle2, XCircle, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -24,7 +25,7 @@ function shuffleArray<T>(array: T[]): T[] {
   const arr = [...array];
   for (let i = arr.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
+    [arr[i], arr[j]] = [requireDefined(arr[j]), requireDefined(arr[i])];
   }
   return arr;
 }
@@ -37,7 +38,7 @@ function generateDistractors(correctAnswer: string, allAnswers: string[]): strin
 
 function truncateAnswer(text: string, maxLen = 120): string {
   const clean = text.replace(/[#*_`\n]/g, ' ').replace(/\s+/g, ' ').trim();
-  const firstSentence = clean.split(/[.!?]/)[0];
+  const firstSentence = requireDefined(clean.split(/[.!?]/)[0]);
   const result = firstSentence.length > maxLen ? firstSentence.slice(0, maxLen) + '…' : firstSentence;
   return result || clean.slice(0, maxLen);
 }

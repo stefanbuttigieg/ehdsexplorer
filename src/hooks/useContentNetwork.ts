@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useMemo } from "react";
 import { Article } from "@/hooks/useArticles";
 import { EhdsFaq } from "@/hooks/useEhdsFaqs";
@@ -28,7 +29,7 @@ const extractArticleRefsFromText = (text: string): number[] => {
   const pattern = /Articles?\s+(\d+)/gi;
   let match;
   while ((match = pattern.exec(text)) !== null) {
-    const num = parseInt(match[1], 10);
+    const num = parseInt(requireDefined(match[1]), 10);
     if (num >= 1 && num <= 105) refs.add(num);
   }
   return Array.from(refs);
@@ -162,7 +163,7 @@ export function useContentNetwork(
       const tagRefs: number[] = [];
       for (const tag of res.tags || []) {
         const m = tag.match(/^article[- ]?(\d+)$/i);
-        if (m) tagRefs.push(parseInt(m[1], 10));
+        if (m) tagRefs.push(parseInt(requireDefined(m[1]), 10));
       }
       const descRefs = res.description ? extractArticleRefsFromText(res.description) : [];
       const allRefs = [...new Set([...tagRefs, ...descRefs])];

@@ -1,5 +1,6 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import Layout from '@/components/Layout';
 import { useAuth } from '@/hooks/useAuth';
 import { usePageContent, useUpdatePageContent } from '@/hooks/usePageContent';
@@ -70,7 +71,7 @@ const AdminLegalPagesPage = () => {
         const pageInfo = LEGAL_PAGES.find(p => p.id === id);
         newPageData[id] = {
           title: pageInfo?.title || id,
-          content: { last_updated: new Date().toISOString().split('T')[0], sections: [] },
+          content: { last_updated: new Date().toISOString().slice(0, 10), sections: [] },
         };
       }
     });
@@ -88,7 +89,7 @@ const AdminLegalPagesPage = () => {
         title: data.title,
         content: {
           ...data.content,
-          last_updated: new Date().toISOString().split('T')[0],
+          last_updated: new Date().toISOString().slice(0, 10),
         },
       });
       toast.success('Page saved successfully');
@@ -103,7 +104,7 @@ const AdminLegalPagesPage = () => {
       if (!page) return prev;
       
       const newSections = [...page.content.sections];
-      newSections[index] = { ...newSections[index], [field]: value };
+      newSections[index] = { ...requireDefined(newSections[index]), [field]: value };
       
       return {
         ...prev,
@@ -160,7 +161,7 @@ const AdminLegalPagesPage = () => {
       
       if (newIndex < 0 || newIndex >= newSections.length) return prev;
       
-      [newSections[index], newSections[newIndex]] = [newSections[newIndex], newSections[index]];
+      [newSections[index], newSections[newIndex]] = [requireDefined(newSections[newIndex]), requireDefined(newSections[index])];
       
       return {
         ...prev,

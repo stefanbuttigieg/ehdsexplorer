@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowLeft, Languages, Sparkles, FileText, Check, X, Loader2, Eye, EyeOff, Zap, CheckCircle2, XCircle, MessageSquare, ThumbsUp, ThumbsDown, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";

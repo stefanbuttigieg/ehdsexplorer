@@ -1,5 +1,6 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useState, useEffect } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from '@/lib/router-compat';
 import { oauthReturnPath } from '@/lib/oauth-return-path';
 import { z } from 'zod';
 import { Button } from '@/components/ui/button';
@@ -117,7 +118,7 @@ const AdminAuthPage = () => {
     if (!validation.success) {
       toast({
         title: 'Validation Error',
-        description: validation.error.errors[0].message,
+        description: requireDefined(validation.error.errors[0]).message,
         variant: 'destructive',
       });
       return;
@@ -161,13 +162,13 @@ const AdminAuthPage = () => {
          if (hasTotp || hasEmailOtp) {
            // User has MFA enabled - block redirects and show verification dialog
             setAwaitingMFA(true);
-            setMfaTotpFactorId(hasTotp ? verifiedTotpFactors[0].id : null);
+            setMfaTotpFactorId(hasTotp ? requireDefined(verifiedTotpFactors[0]).id : null);
             setMfaEmailEnabled(hasEmailOtp);
             setMfaUserEmail(data.user.email || email);
             setShowMFAVerify(true);
             // Persist so state survives navigation (e.g. switching to email app)
             sessionStorage.setItem('mfa_pending', JSON.stringify({
-              totpFactorId: hasTotp ? verifiedTotpFactors[0].id : null,
+              totpFactorId: hasTotp ? requireDefined(verifiedTotpFactors[0]).id : null,
               emailEnabled: hasEmailOtp,
               userEmail: data.user.email || email,
             }));
@@ -222,7 +223,7 @@ const AdminAuthPage = () => {
     if (!validation.success) {
       toast({
         title: 'Validation Error',
-        description: validation.error.errors[0].message,
+        description: requireDefined(validation.error.errors[0]).message,
         variant: 'destructive',
       });
       return;
@@ -268,7 +269,7 @@ const AdminAuthPage = () => {
     if (!validation.success) {
       toast({
         title: 'Validation Error',
-        description: validation.error.errors[0].message,
+        description: requireDefined(validation.error.errors[0]).message,
         variant: 'destructive',
       });
       return;

@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { FileText, Scale, Book, Layers, ScrollText, FileStack, ArrowRight, Clock, X, Trash2 } from "lucide-react";
 import {
   CommandDialog,

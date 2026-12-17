@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 // AI Role definitions and their specific prompts
 
 export type AIRole = 
@@ -183,11 +184,11 @@ Use simple, everyday language. Avoid jargon or define all terms clearly. Use ana
 ];
 
 export const getRoleById = (id: AIRole): AIRoleConfig => {
-  return AI_ROLES.find(r => r.id === id) || AI_ROLES[0];
+  return AI_ROLES.find(r => r.id === id) || requireDefined(AI_ROLES[0]);
 };
 
 export const getExplainLevelById = (id: ExplainLevel): ExplainLevelConfig => {
-  return EXPLAIN_LEVELS.find(l => l.id === id) || EXPLAIN_LEVELS[1];
+  return EXPLAIN_LEVELS.find(l => l.id === id) || requireDefined(EXPLAIN_LEVELS[1]);
 };
 
 // Build additional context for system prompt

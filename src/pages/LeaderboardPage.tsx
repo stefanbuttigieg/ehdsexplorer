@@ -20,7 +20,7 @@ const MEDAL_ICONS = [Trophy, Medal, Medal];
 
 function RankBadge({ rank }: { rank: number }) {
   if (rank <= 3) {
-    const Icon = MEDAL_ICONS[rank - 1];
+    const Icon = MEDAL_ICONS[rank - 1] ?? Medal;
     return (
       <div className={cn("flex items-center gap-1 font-bold text-lg", MEDAL_COLORS[rank - 1])}>
         <Icon className="h-5 w-5" />

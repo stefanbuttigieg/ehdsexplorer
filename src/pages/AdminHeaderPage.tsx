@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { ArrowUp, ArrowDown, Eye, EyeOff, Monitor, Smartphone, LogIn, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -28,12 +29,12 @@ const AdminHeaderPage = () => {
 
   const handleMoveUp = async (idx: number) => {
     if (idx <= 0) return;
-    await swapOrder(sorted[idx], sorted[idx - 1]);
+    await swapOrder(requireDefined(sorted[idx]), requireDefined(sorted[idx - 1]));
   };
 
   const handleMoveDown = async (idx: number) => {
     if (idx >= sorted.length - 1) return;
-    await swapOrder(sorted[idx], sorted[idx + 1]);
+    await swapOrder(requireDefined(sorted[idx]), requireDefined(sorted[idx + 1]));
   };
 
   const toggleField = async (item: HeaderItem, field: keyof HeaderItem) => {

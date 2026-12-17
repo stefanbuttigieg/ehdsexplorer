@@ -1,5 +1,6 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useEffect, useState, useMemo } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link } from '@/lib/router-compat';
 import { ArrowLeft, Globe, Check, X, GripVertical, Search, Settings2, Power, PowerOff } from 'lucide-react';
 import Layout from '@/components/Layout';
 import { Button } from '@/components/ui/button';
@@ -60,7 +61,7 @@ const AdminLanguagesPage = () => {
           if (!stats[item.language_code]) {
             stats[item.language_code] = { total: 105, translated: 0 };
           }
-          stats[item.language_code].translated++;
+          requireDefined(stats[item.language_code]).translated++;
         });
       }
       

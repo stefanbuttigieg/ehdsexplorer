@@ -27,7 +27,7 @@ export function ImplementationAgentPanel() {
     if(error) throw new Error(error instanceof FunctionsHttpError ? await error.context.text() : error.message);
     if (!data?.success) throw new Error(data?.error || 'Check failed');
     return data;
-  },onSuccess:(result,body)=> { client.invalidateQueries({queryKey:['implementation-agent']}); client.invalidateQueries({queryKey:['country-obligation-statuses']}); toast.success(body.action === 'run' ? `${result.published ?? 0} published; ${result.candidates ?? 0} findings${result.unchanged ? ' — source unchanged' : ''}` : 'Saved'); },onError:(error)=> {toast.error(error.message);client.invalidateQueries({queryKey:['implementation-agent']});} });
+  },onSuccess:(result,body)=> { client.invalidateQueries({queryKey:['implementation-agent']}); client.invalidateQueries({queryKey:['country-obligation-statuses']}); toast.success(body["action"] === 'run' ? `${result.published ?? 0} published; ${result.candidates ?? 0} findings${result.unchanged ? ' — source unchanged' : ''}` : 'Saved'); },onError:(error)=> {toast.error(error.message);client.invalidateQueries({queryKey:['implementation-agent']});} });
   if(isLoading) return <p className="text-muted-foreground">Loading update agent…</p>;
   if(error) return <p className="text-destructive">{error.message}</p>;
   return <div className="space-y-8">

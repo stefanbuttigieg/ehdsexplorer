@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useState, useCallback } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -22,7 +23,7 @@ export function StarterKitWizard() {
   const [orgSize, setOrgSize] = useState<string | null>(null);
 
   const totalSteps = questions.length;
-  const currentQuestion = questions[currentStep];
+  const currentQuestion = requireDefined(questions[currentStep]);
   const progress = totalSteps > 0 ? ((currentStep + 1) / totalSteps) * 100 : 0;
 
   const currentAnswer = currentQuestion ? answers[currentQuestion.id] : undefined;

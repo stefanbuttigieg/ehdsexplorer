@@ -12,14 +12,14 @@ export interface CountryAssignment {
 }
 
 export interface CountryAssignmentWithProfile extends CountryAssignment {
-  profile?: {
+  profile?: ({
     display_name: string | null;
     email: string | null;
-  };
-  assigned_by_profile?: {
+  }) | undefined;
+  assigned_by_profile?: ({
     display_name: string | null;
     email: string | null;
-  };
+  }) | undefined;
 }
 
 export const useCountryAssignments = () => {

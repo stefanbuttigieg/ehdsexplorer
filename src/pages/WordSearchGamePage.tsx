@@ -1,5 +1,6 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useState, useEffect, useCallback, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { Helmet } from "react-helmet-async";
 import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
@@ -63,7 +64,7 @@ const WordSearchGamePage = () => {
 
   // Generate a random letter
   const getRandomLetter = useCallback(() => {
-    return LETTERS[Math.floor(Math.random() * LETTERS.length)];
+    return requireDefined(LETTERS[Math.floor(Math.random() * LETTERS.length)]);
   }, []);
 
   // Check if a word can be placed at position
@@ -90,7 +91,7 @@ const WordSearchGamePage = () => {
       }
       
       if (row >= GRID_SIZE || col >= GRID_SIZE) return false;
-      if (currentGrid[row][col] !== '' && currentGrid[row][col] !== word[i]) return false;
+      if (requireDefined(currentGrid[row])[col] !== '' && requireDefined(currentGrid[row])[col] !== word[i]) return false;
     }
     return true;
   }, []);
@@ -118,7 +119,7 @@ const WordSearchGamePage = () => {
         col += i;
       }
       
-      currentGrid[row][col] = word[i];
+      requireDefined(currentGrid[row])[col] = requireDefined(word[i]);
       cells.push(row * GRID_SIZE + col);
     }
     
@@ -153,7 +154,7 @@ const WordSearchGamePage = () => {
       const maxAttempts = 100;
 
       while (!wordPlaced && attempts < maxAttempts) {
-        const direction = directions[Math.floor(Math.random() * directions.length)];
+        const direction = requireDefined(directions[Math.floor(Math.random() * directions.length)]);
         const maxStartRow = direction === 'horizontal' ? GRID_SIZE : GRID_SIZE - word.length;
         const maxStartCol = direction === 'vertical' ? GRID_SIZE : GRID_SIZE - word.length;
         
@@ -184,8 +185,8 @@ const WordSearchGamePage = () => {
     // Fill remaining cells with random letters
     for (let row = 0; row < GRID_SIZE; row++) {
       for (let col = 0; col < GRID_SIZE; col++) {
-        if (newGrid[row][col] === '') {
-          newGrid[row][col] = getRandomLetter();
+        if (requireDefined(newGrid[row])[col] === '') {
+          requireDefined(newGrid[row])[col] = getRandomLetter();
         }
       }
     }
@@ -231,7 +232,7 @@ const WordSearchGamePage = () => {
       if (selectedCells.length === 0) {
         setSelectedCells([cellIndex]);
       } else {
-        const firstCell = selectedCells[0];
+        const firstCell = requireDefined(selectedCells[0]);
         const firstRow = Math.floor(firstCell / GRID_SIZE);
         const firstCol = firstCell % GRID_SIZE;
         const currentRow = Math.floor(cellIndex / GRID_SIZE);
@@ -334,7 +335,7 @@ const WordSearchGamePage = () => {
     );
     if (unfoundWords.length > 0) {
       const randomIndex = Math.floor(Math.random() * unfoundWords.length);
-      const wordToHint = unfoundWords[randomIndex];
+      const wordToHint = requireDefined(unfoundWords[randomIndex]);
       const idx = placedWords.findIndex(pw => pw.word === wordToHint.word);
       setHintIndex(idx);
       setShowHint(true);

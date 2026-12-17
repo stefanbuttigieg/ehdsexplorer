@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { SEOHead, BreadcrumbSchema } from "@/components/seo";
 import { useState, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
@@ -190,7 +191,7 @@ export default function HealthAuthoritiesPage() {
 
     const obligationsByCategory = obligations.reduce((acc, ob) => {
       if (!acc[ob.category]) acc[ob.category] = [];
-      acc[ob.category].push(ob);
+      requireDefined(acc[ob.category]).push(ob);
       return acc;
     }, {} as Record<string, typeof obligations>);
 
@@ -305,15 +306,15 @@ export default function HealthAuthoritiesPage() {
   // Prepare country details for map tooltips
   const countryDetails = useMemo(() => {
     const details: Record<string, {
-      entities?: Array<{ name: string; type: string; status: string }>;
-      legislation?: Array<{ title: string; type: string; status: string }>;
+      entities?: (Array<{ name: string; type: string; status: string }>) | undefined;
+      legislation?: (Array<{ title: string; type: string; status: string }>) | undefined;
     }> = {};
 
     if (authorities) {
       authorities.forEach(a => {
         if (!details[a.country_code]) details[a.country_code] = {};
-        if (!details[a.country_code].entities) details[a.country_code].entities = [];
-        details[a.country_code].entities!.push({
+        if (!requireDefined(details[a.country_code]).entities) requireDefined(details[a.country_code]).entities = [];
+        requireDefined(details[a.country_code]).entities!.push({
           name: a.name,
           type: a.authority_type === 'digital_health_authority' ? 'DHA' : 'HDAB',
           status: a.status.charAt(0).toUpperCase() + a.status.slice(1),
@@ -324,10 +325,10 @@ export default function HealthAuthoritiesPage() {
     if (legislation) {
       legislation.forEach(l => {
         if (!details[l.country_code]) details[l.country_code] = {};
-        if (!details[l.country_code].legislation) details[l.country_code].legislation = [];
+        if (!requireDefined(details[l.country_code]).legislation) requireDefined(details[l.country_code]).legislation = [];
         const statusLabel = LEGISLATION_STATUSES[l.status as LegislationStatus]?.label || l.status;
         const typeLabel = LEGISLATION_TYPES[l.legislation_type as LegislationType]?.label || l.legislation_type;
-        details[l.country_code].legislation!.push({ title: l.title, type: typeLabel, status: statusLabel });
+        requireDefined(details[l.country_code]).legislation!.push({ title: l.title, type: typeLabel, status: statusLabel });
       });
     }
 

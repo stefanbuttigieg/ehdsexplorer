@@ -1,5 +1,7 @@
+import { invokeService } from "@/lib/invoke-service";
+import { requireDefined } from "@/lib/require-defined";
 import { useState, useCallback, useRef, useMemo } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link } from "@/lib/router-compat";
 import { Linkedin, BookOpen } from "lucide-react";
 import { Plus, Trash2, Edit, Save, X, ArrowLeft, Upload, Loader2, Check, FileText } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -105,8 +107,8 @@ const AdminImplementingActContentPage = () => {
       const regex = /['\u2018\u2019']([^'\u2018\u2019']+)['\u2018\u2019']\s+means\s+([\s\S]*?)(?:;\s*$|;\s*(?=['\u2018\u2019']))/gm;
       let match;
       while ((match = regex.exec(article.content)) !== null) {
-        const term = match[1].trim();
-        let definition = match[2].trim();
+        const term = requireDefined(match[1]).trim();
+        let definition = requireDefined(match[2]).trim();
         // Clean up definition - remove trailing semicolons and whitespace
         definition = definition.replace(/;\s*$/, '').trim();
         if (term && definition) {
@@ -123,8 +125,8 @@ const AdminImplementingActContentPage = () => {
         const altRegex = /(?:\([a-z]\)\s*)?['\u2018\u2019']([^'\u2018\u2019']+)['\u2018\u2019']\s+means\s+([\s\S]*?)(?:;\s*$|;\s*(?=\([a-z]\)))/gm;
         let altMatch;
         while ((altMatch = altRegex.exec(article.content)) !== null) {
-          const term = altMatch[1].trim();
-          let definition = altMatch[2].trim().replace(/;\s*$/, '').trim();
+          const term = requireDefined(altMatch[1]).trim();
+          let definition = requireDefined(altMatch[2]).trim().replace(/;\s*$/, '').trim();
           if (term && definition && !defs.some(d => d.term.toLowerCase() === term.toLowerCase())) {
             defs.push({
               term,
@@ -268,7 +270,7 @@ const AdminImplementingActContentPage = () => {
           const { data: pub } = supabase.storage.from("temp-pdf-imports").getPublicUrl(fileName);
           const publicUrl = pub.publicUrl;
 
-          const { data: fcData, error: fcErr } = await supabase.functions.invoke("parse-implementing-act-pdf", {
+          const { data: fcData, error: fcErr } = await invokeService('parse-implementing-act-pdf', {
             body: { pdfUrl: publicUrl },
           });
           if (fcErr) throw fcErr;
@@ -355,7 +357,7 @@ const AdminImplementingActContentPage = () => {
   const addRecitalMutation = useMutation({
     mutationFn: async (data: typeof newRecital) => {
       const { error } = await supabase.from("implementing_act_recitals").insert({
-        implementing_act_id: id,
+        implementing_act_id: requireDefined(id),
         ...data,
       });
       if (error) throw error;
@@ -400,7 +402,7 @@ const AdminImplementingActContentPage = () => {
   const addSectionMutation = useMutation({
     mutationFn: async (data: typeof newSection) => {
       const { error } = await supabase.from("implementing_act_sections").insert({
-        implementing_act_id: id,
+        implementing_act_id: requireDefined(id),
         ...data,
       });
       if (error) throw error;
@@ -445,7 +447,7 @@ const AdminImplementingActContentPage = () => {
   const addArticleMutation = useMutation({
     mutationFn: async (data: typeof newArticle) => {
       const { error } = await supabase.from("implementing_act_articles").insert({
-        implementing_act_id: id,
+        implementing_act_id: requireDefined(id),
         article_number: data.article_number,
         title: data.title,
         content: data.content,

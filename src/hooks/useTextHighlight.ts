@@ -1,5 +1,6 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useEffect, useState, useCallback } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "@/lib/router-compat";
 
 export const useTextHighlight = () => {
   const location = useLocation();
@@ -11,7 +12,7 @@ export const useTextHighlight = () => {
     if (hash.includes(":~:text=")) {
       const textMatch = hash.match(/:~:text=([^&]+)/);
       if (textMatch) {
-        const decodedText = decodeURIComponent(textMatch[1]);
+        const decodedText = decodeURIComponent(requireDefined(textMatch[1]));
         setHighlightedText(decodedText);
         
         // Wait for content to render, then scroll to and highlight the text

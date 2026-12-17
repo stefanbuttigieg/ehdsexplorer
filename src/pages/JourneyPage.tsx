@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import {
   Flame, BookOpen, Trophy, Bookmark, ArrowRight, Sparkles, Target,
   GraduationCap, Gamepad2, Medal, Heart, Stethoscope, Laptop, Scale,

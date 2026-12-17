@@ -1,3 +1,4 @@
+import { requireDefined } from "@/lib/require-defined";
 import { useEffect, useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
@@ -6,7 +7,7 @@ import { Trophy, Star, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAchievements } from '@/hooks/useAchievements';
 import { LEVEL_THRESHOLDS, getProgressToNextLevel } from '@/data/achievements';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 
 const LEVEL_COLORS = {
   1: 'from-slate-400 to-slate-600',
@@ -50,7 +51,7 @@ export const LevelUpModal = () => {
 
   if (!showModal || previousLevel === null) return null;
 
-  const levelColor = LEVEL_COLORS[currentLevel.level as keyof typeof LEVEL_COLORS] || LEVEL_COLORS[1];
+  const levelColor = requireDefined(LEVEL_COLORS[currentLevel.level as keyof typeof LEVEL_COLORS]) || LEVEL_COLORS[1];
 
   return (
     <Dialog open={showModal} onOpenChange={setShowModal}>
@@ -140,8 +141,8 @@ export const LevelUpModal = () => {
               transition={{ delay: 0.6 }}
               className="text-sm text-muted-foreground"
             >
-              {LEVEL_THRESHOLDS[currentLevel.level]?.minPoints - totalPoints} more points to reach{' '}
-              <span className="font-medium">{LEVEL_THRESHOLDS[currentLevel.level]?.name}</span>
+              {requireDefined(LEVEL_THRESHOLDS[currentLevel.level])?.minPoints - totalPoints} more points to reach{' '}
+              <span className="font-medium">{requireDefined(LEVEL_THRESHOLDS[currentLevel.level])?.name}</span>
             </motion.p>
           )}
 

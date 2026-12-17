@@ -47,13 +47,13 @@ export function EnforcementMeasuresBadges({
     
     switch (measure) {
       case 'administrative_fines':
-        return d.max_amount ? `Up to ${d.currency || '€'}${d.max_amount}` : d.description;
+        return d["max_amount"] ? `Up to ${d["currency"] || '€'}${d["max_amount"]}` : d["description"];
       case 'audits':
-        return d.frequency ? `${d.frequency} audits` : null;
+        return d["frequency"] ? `${d["frequency"]} audits` : null;
       case 'guidelines':
-        return d.title || d.issued_by;
+        return d["title"] || d["issued_by"];
       default:
-        return d.description;
+        return d["description"];
     }
   };
 
@@ -128,7 +128,7 @@ export function EnforcementMeasuresList({
     if (!detail || typeof detail !== 'object') return null;
     
     const d = detail as Record<string, string>;
-    return d.description || d.title;
+    return d["description"] || d["title"];
   };
 
   return (

@@ -72,7 +72,7 @@ import {
   GripVertical
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 
 const CATEGORY_ICONS: Record<ObligationCategory, React.ReactNode> = {
   primary_use: <Heart className="h-4 w-4 text-destructive" />,

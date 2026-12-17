@@ -1,93 +1,41 @@
+// @lovable.dev/vite-tanstack-config already includes the following — do NOT add them manually
+// or the app will break with duplicate plugins:
+//   - TanStack devtools (dev-only, first), tanstackStart, viteReact, tailwindcss, tsConfigPaths,
+//     nitro (build-only using cloudflare as a default target), VITE_* env injection, @ path alias,
+//     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
+// Never set ssr.external or resolve.external: the Worker has no runtime module resolution, so
+// the build fails. Never add compression (compressPublicAssets, vite-plugin-compression):
+// hosting already compresses at the edge.
+// You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
+import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/supabase/vite";
-import { defineConfig, type Plugin } from "vite";
-import react from "@vitejs/plugin-react-swc";
-import path from "path";
-import { componentTagger } from "lovable-tagger";
-import { VitePWA } from "vite-plugin-pwa";
+import type { Plugin } from "vite";
 
-// Generate build timestamp for automatic versioning (includes time for uniqueness)
+// Build timestamp used as the release id shown in the app and checked by open tabs.
 const now = new Date();
 const buildDate = now.toISOString().slice(0, 10);
-const buildHash = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}.${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
+const buildHash = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}.${String(now.getHours()).padStart(2, "0")}${String(now.getMinutes()).padStart(2, "0")}`;
 
-// https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
-  define: {
-    __BUILD_DATE__: JSON.stringify(buildDate),
-    __BUILD_HASH__: JSON.stringify(buildHash),
+// Publishes the current build id so open tabs can detect a newer release.
+const emitVersionJson: Plugin = {
+  name: "emit-version-json",
+  applyToEnvironment: (environment) => environment.name === "client",
+  generateBundle() {
+    this.emitFile({ type: "asset", fileName: "version.json", source: JSON.stringify({ build: buildHash }) });
   },
-  server: {
-    host: "::",
-    port: 8080,
+};
+
+export default defineConfig({
+  tanstackStart: {
+    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
+    // nitro/vite builds from this
+    server: { entry: "server" },
   },
-  plugins: [
-    react(),
-    {
-      // Publishes the current build id so open tabs can detect a newer release.
-      name: "emit-version-json",
-      generateBundle() {
-        this.emitFile({ type: "asset", fileName: "version.json", source: JSON.stringify({ build: buildHash }) });
-      },
-    } as Plugin,
-    mcpPlugin(),
-    mode === "development" && componentTagger(),
-    VitePWA({
-      registerType: "autoUpdate",
-      includeAssets: ["favicon.svg", "favicon.ico", "og-image.png", "robots.txt"],
-      manifest: {
-        name: "EHDS Regulation Explorer",
-        short_name: "EHDS Explorer",
-        description: "Navigate, search, and understand the European Health Data Space (EHDS) Regulation (EU) 2025/327",
-        theme_color: "#0891b2",
-        background_color: "#f8fafc",
-        display: "standalone",
-        orientation: "portrait-primary",
-        scope: "/",
-        start_url: "/",
-        icons: [
-          {
-            src: "/pwa-192x192.png",
-            sizes: "192x192",
-            type: "image/png",
-          },
-          {
-            src: "/pwa-512x512.png",
-            sizes: "512x512",
-            type: "image/png",
-          },
-          {
-            src: "/pwa-512x512.png",
-            sizes: "512x512",
-            type: "image/png",
-            purpose: "any maskable",
-          },
-        ],
-      },
-      injectRegister: null,
-      devOptions: { enabled: false },
-      workbox: {
-        skipWaiting: true,
-        clientsClaim: true,
-        cleanupOutdatedCaches: true,
-        maximumFileSizeToCacheInBytes: 3 * 1024 * 1024, // 3 MB
-        // HTML is never precached: pages always ask the server for the newest
-        // index.html, so it never points at code files deleted by a release.
-        globPatterns: ["**/*.{js,css,ico,png,svg,woff2}"],
-        navigateFallback: null,
-        runtimeCaching: [
-          {
-            urlPattern: ({ request, url }) =>
-              request.mode === "navigate" && !url.pathname.startsWith("/~oauth"),
-            handler: "NetworkFirst",
-            options: { cacheName: "ehds-pages", networkTimeoutSeconds: 4 },
-          },
-        ],
-      },
-    }),
-  ].filter(Boolean),
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
+  vite: {
+    define: {
+      __BUILD_DATE__: JSON.stringify(buildDate),
+      __BUILD_HASH__: JSON.stringify(buildHash),
     },
+    plugins: [emitVersionJson, mcpPlugin()],
   },
-}));
+});

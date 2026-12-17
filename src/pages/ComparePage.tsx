@@ -339,7 +339,7 @@ const ComparePage = () => {
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="flex-shrink-0 h-8 w-8"
+                        className="shrink-0 h-8 w-8"
                         onClick={() => removeItem(item.id, item.type)}
                       >
                         <X className="h-4 w-4" />

@@ -120,7 +120,7 @@ const AdminEmailTemplatesPage = () => {
     <Layout>
       <div className="max-w-4xl mx-auto p-3 sm:p-4 md:p-6 space-y-6">
         <div className="flex items-center gap-2 sm:gap-4">
-          <Button variant="ghost" size="icon" className="h-8 w-8 sm:h-10 sm:w-10 flex-shrink-0" onClick={() => navigate('/admin')}>
+          <Button variant="ghost" size="icon" className="h-8 w-8 sm:h-10 sm:w-10 shrink-0" onClick={() => navigate('/admin')}>
             <ArrowLeft className="h-4 w-4" />
           </Button>
           <div className="min-w-0">
@@ -186,7 +186,7 @@ const AdminEmailTemplatesPage = () => {
             </div>
 
             <div className="bg-muted/50 rounded-lg p-3 flex items-start gap-2">
-              <Info className="h-4 w-4 text-muted-foreground mt-0.5 flex-shrink-0" />
+              <Info className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
               <div className="text-sm text-muted-foreground">
                 <p className="font-medium mb-1">Available variables:</p>
                 <div className="flex flex-wrap gap-1">

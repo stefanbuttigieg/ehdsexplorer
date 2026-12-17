@@ -446,7 +446,7 @@ const QuizGamePage = () => {
                       >
                         <div className="flex items-start gap-3">
                           <div className={cn(
-                            "flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm font-medium",
+                            "shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm font-medium",
                             isSelected && !showAnswer && "bg-primary text-primary-foreground",
                             showCorrect && "bg-green-500 text-white",
                             showIncorrect && "bg-red-500 text-white",

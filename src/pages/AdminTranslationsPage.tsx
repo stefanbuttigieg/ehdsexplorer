@@ -82,7 +82,7 @@ const AdminTranslationsPage = () => {
       <div className="max-w-7xl mx-auto p-3 sm:p-4 md:p-6 animate-fade-in">
         {/* Header */}
         <div className="flex items-start gap-2 sm:gap-4 mb-6">
-          <Link to="/admin" className="flex-shrink-0 mt-1">
+          <Link to="/admin" className="shrink-0 mt-1">
             <Button variant="ghost" size="icon" className="h-8 w-8 sm:h-10 sm:w-10">
               <ArrowLeft className="h-4 w-4" />
             </Button>
@@ -91,14 +91,14 @@ const AdminTranslationsPage = () => {
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0">
                 <h1 className="text-lg sm:text-2xl md:text-3xl font-bold font-serif flex items-center gap-2">
-                  <Globe className="h-5 w-5 sm:h-6 sm:w-6 md:h-8 md:w-8 text-primary flex-shrink-0" />
+                  <Globe className="h-5 w-5 sm:h-6 sm:w-6 md:h-8 md:w-8 text-primary shrink-0" />
                   <span className="truncate">Translation Management</span>
                 </h1>
                 <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2">
                   Manage translations for all content types across EU languages
                 </p>
               </div>
-              <Link to="/admin/translation-import" className="flex-shrink-0">
+              <Link to="/admin/translation-import" className="shrink-0">
                 <Button variant="outline" size="sm" className="gap-2 text-xs sm:text-sm">
                   <Upload className="h-4 w-4" />
                   <span className="hidden sm:inline">Import from PDF or HTML</span>

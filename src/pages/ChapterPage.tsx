@@ -112,7 +112,7 @@ const ChapterPage = () => {
                         <CardContent className="p-4 flex items-center justify-between">
                           <div className="flex items-center gap-3">
                             {isRead(article.article_number) && (
-                              <CheckCircle2 className="h-4 w-4 text-primary flex-shrink-0" />
+                              <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
                             )}
                             <div>
                               <span className="text-sm text-muted-foreground">Article {article.article_number}</span>
@@ -136,7 +136,7 @@ const ChapterPage = () => {
                   <CardContent className="p-4 flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       {isRead(article.article_number) && (
-                        <CheckCircle2 className="h-4 w-4 text-primary flex-shrink-0" />
+                        <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
                       )}
                       <div>
                         <span className="text-sm text-muted-foreground">Article {article.article_number}</span>

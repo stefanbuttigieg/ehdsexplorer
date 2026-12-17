@@ -268,7 +268,7 @@ export default function AdminRolePermissionsPage() {
           return (
             <Card 
               key={role.id}
-              className={`cursor-pointer transition-all flex-shrink-0 w-[200px] sm:w-auto ${
+              className={`cursor-pointer transition-all shrink-0 w-[200px] sm:w-auto ${
                 selectedRole === role.id 
                   ? 'ring-2 ring-primary' 
                   : 'hover:border-primary/50'
@@ -278,7 +278,7 @@ export default function AdminRolePermissionsPage() {
               <CardHeader className="p-3 sm:p-4 pb-2">
                 <div className="flex items-center justify-between gap-2">
                   <CardTitle className="text-sm sm:text-base flex items-center gap-1.5">
-                    <Shield className="h-3.5 w-3.5 sm:h-4 sm:w-4 flex-shrink-0" />
+                    <Shield className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
                     <span className="truncate">{role.label}</span>
                   </CardTitle>
                   {role.id === 'super_admin' && (
@@ -326,7 +326,7 @@ export default function AdminRolePermissionsPage() {
             </div>
             {selectedRole === 'super_admin' && (
               <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                <Info className="h-3.5 w-3.5 flex-shrink-0" />
+                <Info className="h-3.5 w-3.5 shrink-0" />
                 <span>Cannot be modified</span>
               </div>
             )}

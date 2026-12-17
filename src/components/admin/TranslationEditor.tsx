@@ -480,7 +480,7 @@ const TranslationEditor = ({ contentType, languageCode }: TranslationEditorProps
                     </div>
                   </div>
                   {hasTranslation && translation && (
-                    <div className="ml-0 sm:ml-[calc(theme(spacing.3)+4rem)] pl-0 sm:pl-3 border-l-0 sm:border-l-2 border-primary/20">
+                    <div className="ml-0 sm:ml-[calc(0.75rem+4rem)] pl-0 sm:pl-3 border-l-0 sm:border-l-2 border-primary/20">
                       <p className="text-xs text-muted-foreground line-clamp-2">
                         {(() => {
                           const firstField = config.displayFields[0];

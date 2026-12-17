@@ -409,7 +409,7 @@ const AdminDefinitionsPage = () => {
               <select
                 value={newSource}
                 onChange={(e) => { setNewSource(e.target.value as DefinitionSource); setNewImplementingActId(''); }}
-                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <option value="ehds_regulation">EHDS Regulation</option>
                 <option value="eu_ehr_glossary">EU EHR Database</option>
@@ -423,7 +423,7 @@ const AdminDefinitionsPage = () => {
                 <select
                   value={newImplementingActId}
                   onChange={(e) => setNewImplementingActId(e.target.value)}
-                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <option value="">Select an implementing act...</option>
                   {implementingActs.map(ia => (

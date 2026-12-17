@@ -119,7 +119,7 @@ export function ComitologyUpdatesCard() {
                     <span className="text-xs text-muted-foreground">{m.date}</span>
                   </div>
                 </div>
-                <ExternalLink className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 ml-2" />
+                <ExternalLink className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity shrink-0 ml-2" />
               </a>
             ))}
           </div>

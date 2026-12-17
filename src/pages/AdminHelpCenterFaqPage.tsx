@@ -145,7 +145,7 @@ const AdminHelpCenterFaqPage = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 sm:mb-8">
           <div className="flex items-center gap-2 sm:gap-4">
             <Link to="/admin">
-              <Button variant="ghost" size="icon" className="h-8 w-8 sm:h-10 sm:w-10 flex-shrink-0">
+              <Button variant="ghost" size="icon" className="h-8 w-8 sm:h-10 sm:w-10 shrink-0">
                 <ArrowLeft className="h-4 w-4" />
               </Button>
             </Link>

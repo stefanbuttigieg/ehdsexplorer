@@ -154,7 +154,7 @@ const DefinitionsPage = () => {
                   <CardContent className="p-5">
                     <div className="flex items-start justify-between gap-2 mb-2">
                       <h3 className="font-semibold text-lg">{def.term}</h3>
-                      <div className="flex items-center gap-2 flex-shrink-0 flex-wrap justify-end">
+                      <div className="flex items-center gap-2 shrink-0 flex-wrap justify-end">
                         {sources.map(src => (
                           <Badge key={src.id} variant="secondary" className="text-xs">
                             {getSourceLabel(src.source)}

@@ -62,7 +62,7 @@ export const AchievementUnlockedToast = () => {
         exit={{ opacity: 0, y: -20, scale: 0.95 }}
         className={cn(
           'fixed top-4 left-1/2 -translate-x-1/2 z-[100] pointer-events-auto',
-          'rounded-lg border-2 p-4 shadow-2xl backdrop-blur-sm',
+          'rounded-lg border-2 p-4 shadow-2xl backdrop-blur-xs',
           'min-w-[320px] max-w-[420px]',
           tierColors.border,
           tierColors.bg

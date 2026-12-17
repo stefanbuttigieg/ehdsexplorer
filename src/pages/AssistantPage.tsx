@@ -253,7 +253,7 @@ const AssistantPage: React.FC = () => {
                       )}
                       onClick={() => handleSelectConversation(conv.id)}
                     >
-                      <Star className="h-3.5 w-3.5 text-amber-400 fill-amber-400 flex-shrink-0" />
+                      <Star className="h-3.5 w-3.5 text-amber-400 fill-amber-400 shrink-0" />
                       <div className="flex-1 min-w-0">
                         <p className="text-xs font-medium truncate">{conv.title}</p>
                         <p className="text-[10px] text-muted-foreground">
@@ -263,7 +263,7 @@ const AssistantPage: React.FC = () => {
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="h-6 w-6 opacity-0 group-hover:opacity-100 flex-shrink-0"
+                        className="h-6 w-6 opacity-0 group-hover:opacity-100 shrink-0"
                         onClick={(e) => { e.stopPropagation(); deleteConversation(conv.id); }}
                       >
                         <Trash2 className="h-3 w-3 text-muted-foreground hover:text-destructive" />
@@ -288,7 +288,7 @@ const AssistantPage: React.FC = () => {
                       )}
                       onClick={() => handleSelectConversation(conv.id)}
                     >
-                      <MessageCircle className="h-3.5 w-3.5 text-muted-foreground flex-shrink-0" />
+                      <MessageCircle className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
                       <div className="flex-1 min-w-0">
                         <p className="text-xs font-medium truncate">{conv.title}</p>
                         <p className="text-[10px] text-muted-foreground">
@@ -298,7 +298,7 @@ const AssistantPage: React.FC = () => {
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="h-6 w-6 opacity-0 group-hover:opacity-100 flex-shrink-0"
+                        className="h-6 w-6 opacity-0 group-hover:opacity-100 shrink-0"
                         onClick={(e) => { e.stopPropagation(); deleteConversation(conv.id); }}
                       >
                         <Trash2 className="h-3 w-3 text-muted-foreground hover:text-destructive" />
@@ -333,7 +333,7 @@ const AssistantPage: React.FC = () => {
     <div className="flex h-screen bg-background">
       {/* Desktop Sidebar */}
       {!isMobile && sidebarOpen && (
-        <div className="w-72 border-r flex flex-col bg-muted/30 flex-shrink-0">
+        <div className="w-72 border-r flex flex-col bg-muted/30 shrink-0">
           <div className="flex items-center justify-between p-3 border-b">
             <Link to="/" className="flex items-center gap-2 text-sm font-semibold hover:text-primary transition-colors">
               <ArrowLeft className="h-4 w-4" />
@@ -350,7 +350,7 @@ const AssistantPage: React.FC = () => {
       {/* Main Chat Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Bar */}
-        <div className="flex items-center justify-between p-3 border-b bg-background flex-shrink-0">
+        <div className="flex items-center justify-between p-3 border-b bg-background shrink-0">
           <div className="flex items-center gap-2">
             {!isMobile && !sidebarOpen && (
               <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setSidebarOpen(true)}>
@@ -413,7 +413,7 @@ const AssistantPage: React.FC = () => {
               </p>
               <AIContextSuggestions onSendMessage={handleQuickSend} isLoading={isLoading} />
               <div className="mt-6 flex items-start gap-2 p-3 rounded-lg bg-muted/50 border border-border text-left max-w-md">
-                <Info className="h-4 w-4 text-muted-foreground flex-shrink-0 mt-0.5" />
+                <Info className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
                 <p className="text-[11px] text-muted-foreground leading-relaxed">
                   <strong className="text-foreground">AI-generated responses.</strong> Despite our best efforts to curate accurate EHDS knowledge, answers may be incomplete or inaccurate. Always verify against the official regulation. We're continuously working to improve.
                 </p>
@@ -424,7 +424,7 @@ const AssistantPage: React.FC = () => {
               {messages.map((msg, idx) => (
                 <div key={idx} className={cn("flex gap-3", msg.role === 'user' ? "justify-end" : "justify-start")}>
                   {msg.role === 'assistant' && (
-                    <Avatar className="h-8 w-8 flex-shrink-0 mt-1 border border-border">
+                    <Avatar className="h-8 w-8 shrink-0 mt-1 border border-border">
                       <AvatarImage src={getAndreaAvatar(effectiveRole)} alt="Andrea" />
                       <AvatarFallback>A</AvatarFallback>
                     </Avatar>
@@ -454,7 +454,7 @@ const AssistantPage: React.FC = () => {
                     )}
                   </div>
                   {msg.role === 'user' && (
-                    <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center flex-shrink-0 mt-1">
+                    <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center shrink-0 mt-1">
                       <User className="h-4 w-4" />
                     </div>
                   )}
@@ -495,7 +495,7 @@ const AssistantPage: React.FC = () => {
 
               {isLoading && (
                 <div className="flex gap-3">
-                  <Avatar className="h-8 w-8 flex-shrink-0 border border-border">
+                  <Avatar className="h-8 w-8 shrink-0 border border-border">
                     <AvatarImage src={getAndreaAvatar(effectiveRole)} alt="Andrea" />
                     <AvatarFallback>A</AvatarFallback>
                   </Avatar>
@@ -510,7 +510,7 @@ const AssistantPage: React.FC = () => {
 
               {error && (
                 <div className="flex items-center gap-2 p-3 bg-destructive/10 text-destructive rounded-lg text-sm mx-auto max-w-md">
-                  <AlertCircle className="h-4 w-4 flex-shrink-0" />
+                  <AlertCircle className="h-4 w-4 shrink-0" />
                   <p>{error}</p>
                 </div>
               )}
@@ -519,7 +519,7 @@ const AssistantPage: React.FC = () => {
         </div>
 
         {/* Input Area */}
-        <div className="border-t bg-background p-3 flex-shrink-0">
+        <div className="border-t bg-background p-3 shrink-0">
           <form onSubmit={handleSubmit} className="max-w-3xl mx-auto">
             <div className="flex items-end gap-2">
               <div className="flex-1 relative">
@@ -547,7 +547,7 @@ const AssistantPage: React.FC = () => {
                   </Button>
                 </div>
               </div>
-              <Button type="submit" size="icon" className="h-[44px] w-[44px] rounded-xl flex-shrink-0" disabled={!input.trim() || isLoading}>
+              <Button type="submit" size="icon" className="h-[44px] w-[44px] rounded-xl shrink-0" disabled={!input.trim() || isLoading}>
                 <Send className="h-4 w-4" />
               </Button>
             </div>

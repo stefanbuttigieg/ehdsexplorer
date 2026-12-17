@@ -511,7 +511,7 @@ export default function AdminImplementationTrackerPage() {
                                     <h4 className="font-medium text-sm">{ob.name}</h4>
                                     <p className="text-xs text-muted-foreground mt-1">{ob.description}</p>
                                   </div>
-                                  <div className="flex gap-1 flex-shrink-0">
+                                  <div className="flex gap-1 shrink-0">
                                     {ob.article_references.map(ref => (
                                       <Badge key={ref} variant="outline" className="text-[10px]">{ref}</Badge>
                                     ))}
@@ -662,7 +662,7 @@ const ObligationRowWithEvidence = ({
               </div>
               <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">{obligation.description}</p>
             </div>
-            <div className="flex items-center gap-2 flex-shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
               <div className="flex gap-1">
                 {obligation.article_references.map(ref => (
                   <Badge key={ref} variant="outline" className="text-[10px]">{ref}</Badge>

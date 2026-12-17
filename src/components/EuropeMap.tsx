@@ -376,7 +376,7 @@ export function EuropeMap({
   const renderLegend = () => {
     if (mode === 'progress') {
       return (
-        <div className="absolute bottom-4 left-4 bg-background/95 backdrop-blur-sm rounded-lg p-3 text-xs space-y-2 shadow-lg border z-[1000]">
+        <div className="absolute bottom-4 left-4 bg-background/95 backdrop-blur-xs rounded-lg p-3 text-xs space-y-2 shadow-lg border z-[1000]">
           <div className="font-medium text-foreground mb-1">Implementation Progress</div>
           <div className="flex items-center gap-2">
             <div className="h-4 w-4 rounded-full border-2 border-white shadow" style={{ backgroundColor: '#22c55e' }} />
@@ -399,7 +399,7 @@ export function EuropeMap({
     }
 
     return (
-      <div className="absolute bottom-4 left-4 bg-background/95 backdrop-blur-sm rounded-lg p-3 text-xs space-y-2 shadow-lg border z-[1000]">
+      <div className="absolute bottom-4 left-4 bg-background/95 backdrop-blur-xs rounded-lg p-3 text-xs space-y-2 shadow-lg border z-[1000]">
         <div className="font-medium text-foreground mb-1">Legend</div>
         <div className="flex items-center gap-2">
           <div 
@@ -446,7 +446,7 @@ export function EuropeMap({
       {renderLegend()}
 
       {/* Title */}
-      <div className="absolute top-4 left-4 bg-background/95 backdrop-blur-sm rounded-lg px-3 py-2 shadow-lg border z-[1000]">
+      <div className="absolute top-4 left-4 bg-background/95 backdrop-blur-xs rounded-lg px-3 py-2 shadow-lg border z-[1000]">
         <span className="text-sm font-medium">{titleText}</span>
       </div>
     </div>

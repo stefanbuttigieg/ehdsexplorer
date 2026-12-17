@@ -34,7 +34,7 @@ export function AdminPageLayout({
       <div className="max-w-6xl mx-auto p-4 sm:p-6 animate-fade-in">
         {/* Header */}
         <div className="flex items-start gap-2 sm:gap-4 mb-6">
-          <Link to={backTo} className="flex-shrink-0 mt-1">
+          <Link to={backTo} className="shrink-0 mt-1">
             <Button variant="ghost" size="icon" className="h-8 w-8 sm:h-10 sm:w-10">
               <ArrowLeft className="h-4 w-4" />
             </Button>
@@ -45,7 +45,7 @@ export function AdminPageLayout({
                 <h1 className="text-xl sm:text-2xl md:text-3xl font-bold font-serif truncate">{title}</h1>
                 <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2">{description}</p>
               </div>
-              {actions && <div className="flex-shrink-0">{actions}</div>}
+              {actions && <div className="shrink-0">{actions}</div>}
             </div>
           </div>
         </div>

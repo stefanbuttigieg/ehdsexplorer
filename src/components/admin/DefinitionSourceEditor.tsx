@@ -119,7 +119,7 @@ export const DefinitionSourceEditor = ({ definitionId, definitionTerm }: Definit
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="flex h-8 w-full max-w-xs rounded-md border border-input bg-background px-2 py-1 text-xs ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex h-8 w-full max-w-xs rounded-md border border-input bg-background px-2 py-1 text-xs ring-offset-background focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
       >
         <option value="">Select...</option>
         {implementingActs.map(ia => (

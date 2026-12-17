@@ -579,7 +579,7 @@ const AdminTranslationImportPage = () => {
                         {extractedText ? "Extracted text (edit if needed):" : "Or paste text content directly:"}
                       </label>
                       <textarea
-                        className="w-full h-64 p-4 border rounded-md font-mono text-sm resize-none focus:outline-none focus:ring-2 focus:ring-ring"
+                        className="w-full h-64 p-4 border rounded-md font-mono text-sm resize-none focus:outline-hidden focus:ring-2 focus:ring-ring"
                         placeholder="Paste the full text content of the translated regulation here...&#10;&#10;The parser will detect:&#10;- Article markers (Article 1, Artikel 1, Artículo 1, etc.)&#10;- Recital markers ((1), (2), etc.)&#10;- Chapter boundaries (CHAPTER I, KAPITEL I, etc.)"
                         value={extractedText}
                         onChange={(e) => setExtractedText(e.target.value)}

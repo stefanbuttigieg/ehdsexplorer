@@ -133,7 +133,7 @@ export const TeamActivityFeed = ({ teamId }: TeamActivityFeedProps) => {
       <div className="space-y-4">
         {activities.map((activity) => (
           <div key={activity.id} className="flex items-start gap-3 p-3 rounded-lg hover:bg-accent/50 transition-colors">
-            <div className="flex-shrink-0 mt-1">
+            <div className="shrink-0 mt-1">
               <Avatar className="h-8 w-8">
                 <AvatarFallback className="text-xs">
                   {(activity.profile?.display_name || activity.profile?.email || '?').charAt(0).toUpperCase()}

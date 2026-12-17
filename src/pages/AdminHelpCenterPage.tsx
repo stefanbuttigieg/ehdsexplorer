@@ -25,7 +25,7 @@ const AdminHelpCenterPage = () => {
         {/* Header */}
         <div className="flex items-center gap-2 sm:gap-4 mb-6 sm:mb-8">
           <Link to="/admin">
-            <Button variant="ghost" size="icon" className="h-8 w-8 sm:h-10 sm:w-10 flex-shrink-0" aria-label="Go back to admin dashboard">
+            <Button variant="ghost" size="icon" className="h-8 w-8 sm:h-10 sm:w-10 shrink-0" aria-label="Go back to admin dashboard">
               <ArrowLeft className="h-4 w-4" />
             </Button>
           </Link>
@@ -1005,23 +1005,23 @@ const AdminHelpCenterPage = () => {
               <CardContent>
                 <ul className="space-y-2 text-sm text-muted-foreground">
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 flex-shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 shrink-0" />
                     Preview changes before saving when possible
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 flex-shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 shrink-0" />
                     Use Markdown formatting for better readability
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 flex-shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 shrink-0" />
                     Link related articles to recitals for cross-referencing
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 flex-shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 shrink-0" />
                     Keep feedback period dates in the correct format
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 flex-shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 shrink-0" />
                     Add stakeholder tags for personalized filtering
                   </li>
                 </ul>
@@ -1035,23 +1035,23 @@ const AdminHelpCenterPage = () => {
               <CardContent>
                 <ul className="space-y-2 text-sm text-muted-foreground">
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 flex-shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 shrink-0" />
                     Use maintenance mode during large updates
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 flex-shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 shrink-0" />
                     Test bulk imports with a small dataset first
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 flex-shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 shrink-0" />
                     Regularly verify external links are working
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 flex-shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 shrink-0" />
                     Update implementing acts status as they progress
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 flex-shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 shrink-0" />
                     Run QA checks periodically to catch issues
                   </li>
                 </ul>
@@ -1065,19 +1065,19 @@ const AdminHelpCenterPage = () => {
               <CardContent>
                 <ul className="space-y-2 text-sm text-muted-foreground">
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 flex-shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 shrink-0" />
                     Grant minimum necessary permissions
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 flex-shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 shrink-0" />
                     Regularly review user roles and access
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 flex-shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 shrink-0" />
                     Remove access for inactive users
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 flex-shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 shrink-0" />
                     Use country managers for localized content
                   </li>
                 </ul>
@@ -1091,19 +1091,19 @@ const AdminHelpCenterPage = () => {
               <CardContent>
                 <ul className="space-y-2 text-sm text-muted-foreground">
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 flex-shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 shrink-0" />
                     Prioritize high-traffic content for translation
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 flex-shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 shrink-0" />
                     Have translations reviewed before publishing
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 flex-shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 shrink-0" />
                     Keep translations in sync with source content
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 flex-shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 shrink-0" />
                     Use official EU terminology when available
                   </li>
                 </ul>

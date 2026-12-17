@@ -321,7 +321,7 @@ END:VCALENDAR`;
                         <span className="truncate">{item.label}</span>
                       </div>
                       <div 
-                        className={`absolute top-1/2 -translate-y-1/2 bg-background border border-border px-2 py-1 rounded text-xs font-medium shadow-sm transition-all duration-200 whitespace-nowrap ${isHovered ? 'scale-105' : ''}`}
+                        className={`absolute top-1/2 -translate-y-1/2 bg-background border border-border px-2 py-1 rounded text-xs font-medium shadow-xs transition-all duration-200 whitespace-nowrap ${isHovered ? 'scale-105' : ''}`}
                         style={{ left: `calc(${position}% + 8px)` }}
                       >
                         {item.date}
@@ -369,7 +369,7 @@ END:VCALENDAR`;
               >
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-3">
-                    <div className={`w-3 h-3 rounded-full flex-shrink-0 ${getCategoryColor(item.category)}`} />
+                    <div className={`w-3 h-3 rounded-full shrink-0 ${getCategoryColor(item.category)}`} />
                     <span>{item.label}</span>
                   </div>
                 </td>

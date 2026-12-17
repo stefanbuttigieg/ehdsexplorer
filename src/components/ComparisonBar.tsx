@@ -28,7 +28,7 @@ export const ComparisonBar = () => {
     <div className="fixed bottom-0 left-0 right-0 bg-background border-t shadow-lg z-50 p-3 animate-in slide-in-from-bottom-2">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
         <div className="flex items-center gap-2 flex-1 min-w-0">
-          <GitCompare className="h-5 w-5 text-primary flex-shrink-0" />
+          <GitCompare className="h-5 w-5 text-primary shrink-0" />
           <span className="text-sm font-medium hidden sm:inline">Compare:</span>
           
           <div className="flex items-center gap-2 flex-wrap">
@@ -58,7 +58,7 @@ export const ComparisonBar = () => {
           </div>
         </div>
 
-        <div className="flex items-center gap-2 flex-shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <Button
             variant="ghost"
             size="sm"

@@ -530,7 +530,7 @@ const AdminNewsPage = () => {
                 <div className="space-y-2">
                   {editSources.map((source, index) => (
                     <div key={index} className="flex items-center gap-2 p-2 bg-muted rounded-md">
-                      <Link className="h-4 w-4 text-muted-foreground flex-shrink-0" />
+                      <Link className="h-4 w-4 text-muted-foreground shrink-0" />
                       <a
                         href={source}
                         target="_blank"
@@ -775,7 +775,7 @@ const AdminNewsPage = () => {
                 <div className="space-y-2">
                   {createSources.map((source, index) => (
                     <div key={index} className="flex items-center gap-2 p-2 bg-muted rounded-md">
-                      <Link className="h-4 w-4 text-muted-foreground flex-shrink-0" />
+                      <Link className="h-4 w-4 text-muted-foreground shrink-0" />
                       <a
                         href={source}
                         target="_blank"

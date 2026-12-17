@@ -1,0 +1,13 @@
+{
+  "files": [
+    "qa/api-logs.test.ts",
+    "qa/auth-roles.test.ts",
+    "qa/disclaimer-system.test.tsx",
+    "qa/layout-route-mapping.test.ts",
+    "qa/navigation.test.tsx",
+    "qa/posthog-consent.test.tsx",
+    "qa/utils.test.ts",
+    "setup.ts",
+    "utils.tsx"
+  ]
+}

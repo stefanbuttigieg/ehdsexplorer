@@ -548,7 +548,7 @@ const AdminQAPage = () => {
                           <p className="text-xs text-muted-foreground">{check.description}</p>
                         </div>
                         
-                        <div className="flex gap-1 flex-shrink-0">
+                        <div className="flex gap-1 shrink-0">
                           <Button 
                             variant={check.status === "pass" ? "default" : "outline"} 
                             size="sm"

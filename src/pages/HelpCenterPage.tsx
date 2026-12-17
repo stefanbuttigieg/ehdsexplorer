@@ -243,7 +243,7 @@ const HelpCenterPage = () => {
           <Card className="mb-8 bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border-primary/20">
             <CardContent className="pt-6">
               <div className="flex flex-col md:flex-row items-center gap-6">
-                <div className="flex-shrink-0 w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
+                <div className="shrink-0 w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
                   <Sparkles className="h-8 w-8 text-primary" />
                 </div>
                 <div className="flex-1 text-center md:text-left">

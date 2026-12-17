@@ -169,7 +169,7 @@ export const SearchCommand = ({ open, onOpenChange }: SearchCommandProps) => {
                 onSelect={() => handleRecentSelect(searchTerm)}
                 className="group"
               >
-                <Clock className="mr-2 h-4 w-4 text-muted-foreground flex-shrink-0" />
+                <Clock className="mr-2 h-4 w-4 text-muted-foreground shrink-0" />
                 <span className="flex-1 truncate">{searchTerm}</span>
                 <Button
                   variant="ghost"
@@ -192,8 +192,8 @@ export const SearchCommand = ({ open, onOpenChange }: SearchCommandProps) => {
                 value={`chapter-${result.item.chapter_number}-${result.item.title}`}
                 onSelect={() => handleSelect(`/chapter/${result.item.chapter_number}`)}
               >
-                <Layers className="mr-2 h-4 w-4 text-primary flex-shrink-0" />
-                <span className="font-medium mr-2 flex-shrink-0">Chapter {result.item.chapter_number}</span>
+                <Layers className="mr-2 h-4 w-4 text-primary shrink-0" />
+                <span className="font-medium mr-2 shrink-0">Chapter {result.item.chapter_number}</span>
                 <HighlightedText 
                   text={result.item.title} 
                   query={query} 
@@ -214,8 +214,8 @@ export const SearchCommand = ({ open, onOpenChange }: SearchCommandProps) => {
                 className="flex-col items-start gap-1"
               >
                 <div className="flex items-center w-full">
-                  <FileText className="mr-2 h-4 w-4 text-primary flex-shrink-0" />
-                  <span className="font-medium mr-2 flex-shrink-0">Art. {result.item.article_number}</span>
+                  <FileText className="mr-2 h-4 w-4 text-primary shrink-0" />
+                  <span className="font-medium mr-2 shrink-0">Art. {result.item.article_number}</span>
                   <HighlightedText 
                     text={result.item.title} 
                     query={query} 
@@ -245,8 +245,8 @@ export const SearchCommand = ({ open, onOpenChange }: SearchCommandProps) => {
                 className="flex-col items-start gap-1"
               >
                 <div className="flex items-center w-full">
-                  <ScrollText className="mr-2 h-4 w-4 text-secondary flex-shrink-0" />
-                  <span className="font-medium mr-2 flex-shrink-0">{result.item.articleReference}</span>
+                  <ScrollText className="mr-2 h-4 w-4 text-secondary shrink-0" />
+                  <span className="font-medium mr-2 shrink-0">{result.item.articleReference}</span>
                   <HighlightedText 
                     text={result.item.title} 
                     query={query} 
@@ -276,8 +276,8 @@ export const SearchCommand = ({ open, onOpenChange }: SearchCommandProps) => {
                 className="flex-col items-start gap-1"
               >
                 <div className="flex items-center w-full">
-                  <FileStack className="mr-2 h-4 w-4 text-primary flex-shrink-0" />
-                  <span className="font-medium mr-2 flex-shrink-0">Annex {result.item.id}</span>
+                  <FileStack className="mr-2 h-4 w-4 text-primary shrink-0" />
+                  <span className="font-medium mr-2 shrink-0">Annex {result.item.id}</span>
                   <HighlightedText 
                     text={result.item.title} 
                     query={query} 
@@ -305,8 +305,8 @@ export const SearchCommand = ({ open, onOpenChange }: SearchCommandProps) => {
                 value={`recital-${result.item.recital_number}-${result.item.content.substring(0, 50)}`}
                 onSelect={() => handleSelect(`/recital/${result.item.recital_number}`)}
               >
-                <Scale className="mr-2 h-4 w-4 text-secondary flex-shrink-0" />
-                <span className="font-medium mr-2 flex-shrink-0">Recital {result.item.recital_number}</span>
+                <Scale className="mr-2 h-4 w-4 text-secondary shrink-0" />
+                <span className="font-medium mr-2 shrink-0">Recital {result.item.recital_number}</span>
                 <HighlightedText 
                   text={query.trim() ? getMatchContext(result.item.normalizedContent, query, 40) : result.item.content} 
                   query={query} 
@@ -328,7 +328,7 @@ export const SearchCommand = ({ open, onOpenChange }: SearchCommandProps) => {
                 className="flex-col items-start gap-1"
               >
                 <div className="flex items-center">
-                  <Book className="mr-2 h-4 w-4 flex-shrink-0" />
+                  <Book className="mr-2 h-4 w-4 shrink-0" />
                   <HighlightedText 
                     text={result.item.term} 
                     query={query} 

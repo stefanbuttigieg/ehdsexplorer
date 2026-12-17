@@ -52,7 +52,7 @@ export const ComicBookReader = ({ story, onBack }: ComicBookReaderProps) => {
               <img src={coverImage} alt={story.title} className="absolute inset-0 w-full h-full object-cover" />
             ) : null}
 
-            <div className="relative z-10 bg-background/80 backdrop-blur-sm rounded-xl p-8 max-w-lg">
+            <div className="relative z-10 bg-background/80 backdrop-blur-xs rounded-xl p-8 max-w-lg">
               <BookOpen className="h-12 w-12 text-primary mx-auto mb-4" />
               <h1 className="text-3xl sm:text-4xl font-bold font-serif mb-2">{story.title}</h1>
               <p className="text-lg text-muted-foreground mb-2">{story.subtitle}</p>

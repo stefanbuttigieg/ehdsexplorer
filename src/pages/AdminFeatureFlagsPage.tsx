@@ -202,7 +202,7 @@ export default function AdminFeatureFlagsPage() {
                       <p className="text-sm text-muted-foreground mt-1">{flag.description}</p>
                     )}
                   </div>
-                  <div className="flex items-center gap-2 flex-shrink-0">
+                  <div className="flex items-center gap-2 shrink-0">
                     <Button
                       variant="ghost"
                       size="icon"

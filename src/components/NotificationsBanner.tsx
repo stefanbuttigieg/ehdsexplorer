@@ -52,7 +52,7 @@ export const NotificationsBanner = () => {
               styleMap[notification.type]
             )}
           >
-            <Icon className="h-5 w-5 mt-0.5 flex-shrink-0" />
+            <Icon className="h-5 w-5 mt-0.5 shrink-0" />
             <div className="flex-1 min-w-0">
               <p className="font-semibold">{notification.title}</p>
               <p className="text-sm opacity-90">{notification.message}</p>
@@ -60,7 +60,7 @@ export const NotificationsBanner = () => {
             <Button
               variant="ghost"
               size="icon"
-              className="h-6 w-6 flex-shrink-0 hover:bg-transparent opacity-60 hover:opacity-100"
+              className="h-6 w-6 shrink-0 hover:bg-transparent opacity-60 hover:opacity-100"
               onClick={() => handleDismiss(notification.id)}
             >
               <X className="h-4 w-4" />

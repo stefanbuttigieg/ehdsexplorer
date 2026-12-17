@@ -461,7 +461,7 @@ const AIAssistant: React.FC<AIAssistantProps> = ({ className }) => {
                             )}
                             onClick={() => handleSelectConversation(conv.id)}
                           >
-                            <Star className="h-4 w-4 text-amber-400 fill-amber-400 flex-shrink-0" />
+                            <Star className="h-4 w-4 text-amber-400 fill-amber-400 shrink-0" />
                             <div className="flex-1 min-w-0">
                               <p className="text-sm font-medium truncate">{conv.title}</p>
                               <p className="text-xs text-muted-foreground">
@@ -497,7 +497,7 @@ const AIAssistant: React.FC<AIAssistantProps> = ({ className }) => {
                         )}
                         onClick={() => handleSelectConversation(conv.id)}
                       >
-                        <MessageCircle className="h-4 w-4 text-muted-foreground flex-shrink-0" />
+                        <MessageCircle className="h-4 w-4 text-muted-foreground shrink-0" />
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-medium truncate">{conv.title}</p>
                           <p className="text-xs text-muted-foreground">
@@ -531,7 +531,7 @@ const AIAssistant: React.FC<AIAssistantProps> = ({ className }) => {
               <ScrollArea className="flex-1 p-4" ref={scrollRef}>
                 {messages.length === 0 ? (
                   <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground">
-                    <Avatar className="h-16 w-16 mb-3 border-2 border-primary/20 shadow-sm">
+                    <Avatar className="h-16 w-16 mb-3 border-2 border-primary/20 shadow-xs">
                       <AvatarImage src={getAndreaAvatar(effectiveRole)} alt="Andrea, your EHDS assistant" />
                       <AvatarFallback>A</AvatarFallback>
                     </Avatar>
@@ -577,7 +577,7 @@ const AIAssistant: React.FC<AIAssistantProps> = ({ className }) => {
                         )}
                       >
                         {message.role === 'assistant' && (
-                          <Avatar className="flex-shrink-0 h-7 w-7 border border-border">
+                          <Avatar className="shrink-0 h-7 w-7 border border-border">
                             <AvatarImage src={getAndreaAvatar(effectiveRole)} alt="Andrea" />
                             <AvatarFallback>A</AvatarFallback>
                           </Avatar>
@@ -667,7 +667,7 @@ const AIAssistant: React.FC<AIAssistantProps> = ({ className }) => {
                           )}
                         </div>
                         {message.role === 'user' && (
-                          <div className="flex-shrink-0 w-7 h-7 rounded-full bg-primary flex items-center justify-center">
+                          <div className="shrink-0 w-7 h-7 rounded-full bg-primary flex items-center justify-center">
                             <User className="h-4 w-4 text-primary-foreground" />
                           </div>
                         )}
@@ -675,7 +675,7 @@ const AIAssistant: React.FC<AIAssistantProps> = ({ className }) => {
                     ))}
                     {isLoading && messages[messages.length - 1]?.role === 'user' && (
                       <div className="flex gap-3">
-                        <Avatar className="flex-shrink-0 h-7 w-7 border border-border">
+                        <Avatar className="shrink-0 h-7 w-7 border border-border">
                           <AvatarImage src={getAndreaAvatar(effectiveRole)} alt="Andrea" />
                           <AvatarFallback>A</AvatarFallback>
                         </Avatar>
@@ -700,7 +700,7 @@ const AIAssistant: React.FC<AIAssistantProps> = ({ className }) => {
               {error && (
                 <div className="px-4 py-2 bg-destructive/10 border-t border-destructive/20">
                   <div className="flex items-center gap-2 text-destructive text-xs">
-                    <AlertCircle className="h-4 w-4 flex-shrink-0" />
+                    <AlertCircle className="h-4 w-4 shrink-0" />
                     <p>{error}</p>
                   </div>
                 </div>
@@ -714,7 +714,7 @@ const AIAssistant: React.FC<AIAssistantProps> = ({ className }) => {
                     type="button"
                     variant={isRecording ? "destructive" : "outline"}
                     size="icon"
-                    className="h-[44px] w-[44px] flex-shrink-0"
+                    className="h-[44px] w-[44px] shrink-0"
                     onClick={isRecording ? stopRecording : startRecording}
                     disabled={isLoading || isTranscribing}
                     title={isRecording ? "Stop recording" : "Voice input"}
@@ -741,7 +741,7 @@ const AIAssistant: React.FC<AIAssistantProps> = ({ className }) => {
                   <Button
                     type="submit"
                     size="icon"
-                    className="h-[44px] w-[44px] flex-shrink-0"
+                    className="h-[44px] w-[44px] shrink-0"
                     disabled={!input.trim() || isLoading}
                   >
                     {isLoading ? (

@@ -243,13 +243,13 @@ function HealthTechTab() {
                   <CardHeader className="cursor-pointer hover:bg-muted/50 p-3 sm:p-6">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                        {isExpanded ? <ChevronDown className="h-4 w-4 flex-shrink-0" /> : <ChevronRight className="h-4 w-4 flex-shrink-0" />}
+                        {isExpanded ? <ChevronDown className="h-4 w-4 shrink-0" /> : <ChevronRight className="h-4 w-4 shrink-0" />}
                         <div className="min-w-0">
                           <CardTitle className="text-sm sm:text-base truncate">{cat.title}</CardTitle>
                           <CardDescription className="text-xs">{catItems.length} items</CardDescription>
                         </div>
                       </div>
-                      <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0" onClick={(e) => e.stopPropagation()}>
+                      <div className="flex items-center gap-1 sm:gap-2 shrink-0" onClick={(e) => e.stopPropagation()}>
                         <Switch checked={cat.is_active} onCheckedChange={() => upsertCat.mutate({ ...cat, is_active: !cat.is_active })} />
                         <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => { setEditingCat(cat); setIsCatDialogOpen(true); }}>
                           <Pencil className="h-4 w-4" />

@@ -151,7 +151,7 @@ const ImplementingActsPage = () => {
                 </div>
               )}
             </div>
-            <ChevronRight className="h-5 w-5 text-muted-foreground flex-shrink-0" />
+            <ChevronRight className="h-5 w-5 text-muted-foreground shrink-0" />
           </div>
         </CardContent>
       </Card>
@@ -196,7 +196,7 @@ const ImplementingActsPage = () => {
         {/* Stats - scrollable on mobile */}
         <div className="flex gap-3 mb-8 overflow-x-auto pb-2 -mx-2 px-2 snap-x snap-mandatory md:grid md:grid-cols-6 md:overflow-visible md:pb-0 md:mx-0 md:px-0">
           {(['pending', 'preparation', 'feedback', 'feedback-closed', 'progress', 'adopted'] as ActStatus[]).map(status => (
-            <Card key={status} className={`cursor-pointer min-w-[120px] snap-start flex-shrink-0 md:min-w-0 md:flex-shrink ${filterStatus === status ? 'border-primary' : ''}`} onClick={() => setFilterStatus(filterStatus === status ? 'all' : status)}>
+            <Card key={status} className={`cursor-pointer min-w-[120px] snap-start shrink-0 md:min-w-0 md:shrink ${filterStatus === status ? 'border-primary' : ''}`} onClick={() => setFilterStatus(filterStatus === status ? 'all' : status)}>
               <CardContent className="p-3 sm:p-4 text-center">
                 <div className={`text-2xl sm:text-3xl font-bold status-${status}`}>{stats[status] || 0}</div>
                 <div className="text-xs sm:text-sm text-muted-foreground whitespace-nowrap">{statusLabels[status]}</div>
@@ -222,7 +222,7 @@ const ImplementingActsPage = () => {
           <Button
             variant="outline"
             size="sm"
-            className="flex-shrink-0 gap-1.5"
+            className="shrink-0 gap-1.5"
             onClick={() => setSortMode(sortMode === 'theme' ? 'article' : 'theme')}
           >
             <ArrowUpDown className="h-4 w-4" />
@@ -232,9 +232,9 @@ const ImplementingActsPage = () => {
 
         {/* Filters - horizontally scrollable on mobile */}
         <div className="flex gap-2 mb-6 overflow-x-auto pb-2 -mx-2 px-2 md:flex-wrap md:overflow-visible md:pb-0 md:mx-0 md:px-0">
-          <Button variant={filterTheme === 'all' ? 'default' : 'outline'} size="sm" className="flex-shrink-0" onClick={() => setFilterTheme('all')}>All Themes</Button>
+          <Button variant={filterTheme === 'all' ? 'default' : 'outline'} size="sm" className="shrink-0" onClick={() => setFilterTheme('all')}>All Themes</Button>
           {(Object.keys(themeLabels) as ActTheme[]).map(theme => (
-            <Button key={theme} variant={filterTheme === theme ? 'default' : 'outline'} size="sm" className="flex-shrink-0 whitespace-nowrap" onClick={() => setFilterTheme(filterTheme === theme ? 'all' : theme)}>
+            <Button key={theme} variant={filterTheme === theme ? 'default' : 'outline'} size="sm" className="shrink-0 whitespace-nowrap" onClick={() => setFilterTheme(filterTheme === theme ? 'all' : theme)}>
               {themeLabels[theme]}
             </Button>
           ))}

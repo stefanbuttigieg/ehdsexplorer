@@ -303,7 +303,7 @@ const MatchGamePage = () => {
                 "relative aspect-[3/4] rounded-xl transition-all duration-300 transform-gpu",
                 "border-2 p-3 text-left",
                 "hover:scale-[1.02] active:scale-[0.98]",
-                "focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2",
+                "focus:outline-hidden focus:ring-2 focus:ring-primary focus:ring-offset-2",
                 card.isMatched && "opacity-50 cursor-default",
                 card.isFlipped && !card.isMatched && "ring-2 ring-primary",
                 !card.isFlipped && !card.isMatched && "bg-muted/50 hover:bg-muted border-border",

@@ -30,7 +30,7 @@ export function SignupCTA() {
   return (
     <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
       <DialogTrigger asChild>
-        <Button size="sm" className="gap-1.5 shadow-sm">
+        <Button size="sm" className="gap-1.5 shadow-xs">
           <UserPlus className="h-4 w-4" />
           <span className="hidden sm:inline">Sign Up</span>
         </Button>

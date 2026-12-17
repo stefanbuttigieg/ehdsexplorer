@@ -105,7 +105,7 @@ export function BetaSearch() {
         </nav>
         <p role="status" aria-live="polite" className="my-6 text-sm text-muted-foreground">{isLoading ? 'Searching…' : `${visible.length} ${visible.length === 1 ? 'result' : 'results'}${filter === 'all' ? ' · Best matches first' : ''}`}</p>
         {isLoading ? <div className="space-y-4">{[1, 2, 3].map(n => <Skeleton key={n} className="h-28" />)}</div> : <div>
-          {visible.slice(0, limit).map(result => <Link key={result.id} to={result.to} onClick={() => rememberSearch(`${location.pathname}${location.search}`)} className="group block border-t border-border py-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={`${result.label}: ${result.title}`}>
+          {visible.slice(0, limit).map(result => <Link key={result.id} to={result.to} onClick={() => rememberSearch(`${location.pathname}${location.search}`)} className="group block border-t border-border py-6 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring" aria-label={`${result.label}: ${result.title}`}>
             <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase text-secondary"><FileText className="h-3.5 w-3.5" />{result.label}</div>
             <div className="flex items-start justify-between gap-4"><h2 className="line-clamp-3 break-words font-serif text-lg font-semibold leading-relaxed group-hover:text-primary"><HighlightedText text={result.title} query={query} /></h2><ArrowRight className="mt-2 h-4 w-4 shrink-0 text-primary" /></div>
             <p className="mt-2 line-clamp-3 break-words text-sm leading-relaxed text-muted-foreground"><ResultSnippet result={result} query={query} /></p>

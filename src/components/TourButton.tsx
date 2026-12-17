@@ -19,7 +19,7 @@ export const TourButton = ({ onClick, variant = 'icon' }: TourButtonProps) => {
         className="w-full justify-start gap-2 text-muted-foreground"
         onClick={onClick}
       >
-        <HelpCircle className="h-4 w-4 flex-shrink-0" />
+        <HelpCircle className="h-4 w-4 shrink-0" />
         <span className="truncate">Take a Tour</span>
       </Button>
     );

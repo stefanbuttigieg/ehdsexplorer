@@ -178,7 +178,7 @@ const TopicIndexPage = () => {
                           <CardContent className="p-4">
                             <div className="flex items-start justify-between gap-2 mb-2">
                               <h4 className="font-semibold text-lg">{def.term}</h4>
-                              <div className="flex items-center gap-2 flex-shrink-0">
+                              <div className="flex items-center gap-2 shrink-0">
                                 {def.source_article && (
                                   <Link to={`/article/${def.source_article}`}>
                                     <Badge variant="outline" className="text-xs hover:bg-accent cursor-pointer">

@@ -44,8 +44,8 @@ export const fromRoman = (roman: string): number => {
   const upperRoman = roman.toUpperCase();
 
   for (let i = 0; i < upperRoman.length; i++) {
-    const current = requireDefined(romanValues[requireDefined(upperRoman[i])]);
-    const next = romanValues[requireDefined(upperRoman[i + 1])];
+    const current = romanValues[upperRoman.charAt(i)] ?? NaN;
+    const next = romanValues[upperRoman.charAt(i + 1)];
 
     if (next && current < next) {
       result -= current;

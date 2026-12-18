@@ -1,3 +1,4 @@
+import { useHydratedState } from "@/hooks/useHydratedState";
 import { invokeService } from "@/lib/invoke-service";
 import { useEffect, useState } from 'react';
 import { useLocation } from '@/lib/router-compat';
@@ -32,7 +33,7 @@ const getAnalyticsConsent = (): boolean => {
 const UmamiAnalytics = () => {
   const location = useLocation();
   const [config, setConfig] = useState<UmamiConfig | null>(null);
-  const [hasConsent, setHasConsent] = useState(getAnalyticsConsent);
+  const [hasConsent, setHasConsent] = useHydratedState(false, getAnalyticsConsent);
 
   // Listen for cookie preference changes
   useEffect(() => {

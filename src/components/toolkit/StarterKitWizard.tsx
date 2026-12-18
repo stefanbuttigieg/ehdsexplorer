@@ -23,7 +23,7 @@ export function StarterKitWizard() {
   const [orgSize, setOrgSize] = useState<string | null>(null);
 
   const totalSteps = questions.length;
-  const currentQuestion = requireDefined(questions[currentStep]);
+  const currentQuestion = questions[currentStep];
   const progress = totalSteps > 0 ? ((currentStep + 1) / totalSteps) * 100 : 0;
 
   const currentAnswer = currentQuestion ? answers[currentQuestion.id] : undefined;
@@ -100,7 +100,7 @@ export function StarterKitWizard() {
     );
   }
 
-  if (questions.length === 0) {
+  if (questions.length === 0 || !currentQuestion) {
     return (
       <Card>
         <CardContent className="py-12 text-center text-muted-foreground">

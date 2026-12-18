@@ -1,3 +1,4 @@
+import sendUnsubscribeConfirmation from "../send-unsubscribe-confirmation/index.server";
 import { createClient } from "@supabase/supabase-js";
 
 const corsHeaders = {
@@ -115,12 +116,14 @@ export default async (req: Request) => {
       : (subscription.implementing_acts as any)?.title || "an implementing act";
 
     try {
-      await supabaseAdmin.functions.invoke("send-unsubscribe-confirmation", {
-        body: {
+      await sendUnsubscribeConfirmation(new Request(req.url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env["SUPABASE_SERVICE_ROLE_KEY"] ?? ""}` },
+        body: JSON.stringify({
           email: subscription.email,
           unsubscribed_from: unsubscribedFrom,
-        },
-      });
+        }),
+      }));
     } catch (emailError) {
       console.error("Failed to send unsubscribe confirmation email:", emailError);
       // Don't fail the unsubscribe if email fails

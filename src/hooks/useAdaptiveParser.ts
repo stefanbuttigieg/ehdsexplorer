@@ -171,7 +171,7 @@ function romanToNumber(roman: string): number {
   const upper = roman.toUpperCase();
   for (let i = 0; i < upper.length; i++) {
     const current = romanMap[requireDefined(upper[i])] || 0;
-    const next = romanMap[requireDefined(upper[i + 1])] || 0;
+    const next = romanMap[upper.charAt(i + 1)] || 0;
     result += current < next ? -current : current;
   }
   return result;

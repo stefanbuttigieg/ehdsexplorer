@@ -96,7 +96,7 @@ const AdminNewsPage = () => {
   const handleGenerateProductUpdates = async () => {
     try {
       // Import the changelog content directly
-      const changelogModule = await import('/CHANGELOG.md?raw');
+      const changelogModule = await import('../../CHANGELOG.md?raw');
       const changelog = changelogModule.default || '';
       
       if (!changelog) {

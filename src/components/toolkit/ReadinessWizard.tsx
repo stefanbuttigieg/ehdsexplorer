@@ -31,7 +31,7 @@ export function ReadinessWizard() {
   const [result, setResult] = useState<AssessmentResult | null>(null);
 
   const totalSteps = questions.length;
-  const currentQuestion = requireDefined(questions[currentStep]);
+  const currentQuestion = questions[currentStep];
   const progress = totalSteps > 0 ? ((currentStep + 1) / totalSteps) * 100 : 0;
   const hasAnswer = currentQuestion ? !!answers[currentQuestion.id] : false;
 
@@ -92,7 +92,7 @@ export function ReadinessWizard() {
     );
   }
 
-  if (questions.length === 0) {
+  if (questions.length === 0 || !currentQuestion) {
     return (
       <Card>
         <CardContent className="py-12 text-center text-muted-foreground">
@@ -138,7 +138,7 @@ export function ReadinessWizard() {
       <CardHeader className="pb-2">
         <div className="flex items-center gap-2 mb-1">
           <Badge variant="outline" className="text-xs font-normal">
-            {requireDefined(CATEGORY_LABELS[currentQuestion.category]) ?? currentQuestion.category}
+            {CATEGORY_LABELS[currentQuestion.category] ?? currentQuestion.category}
           </Badge>
           {currentQuestion.weight >= 3 && (
             <Badge variant="destructive" className="text-xs">High Weight</Badge>
@@ -152,7 +152,7 @@ export function ReadinessWizard() {
 
       <CardContent className="pb-6">
         <RadioGroup
-          value={requireDefined(answers[currentQuestion.id]) ?? ""}
+          value={answers[currentQuestion.id] ?? ""}
           onValueChange={handleChoice}
           className="space-y-3"
         >
@@ -160,7 +160,7 @@ export function ReadinessWizard() {
             <label
               key={opt.value}
               className={`flex items-start gap-3 p-4 rounded-lg border cursor-pointer transition-colors ${
-                requireDefined(answers[currentQuestion.id]) === opt.value
+                answers[currentQuestion.id] === opt.value
                   ? "border-primary bg-primary/5"
                   : "border-border hover:border-primary/40 hover:bg-muted/30"
               }`}

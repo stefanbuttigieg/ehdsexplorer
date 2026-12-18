@@ -1,3 +1,4 @@
+import { ClientOnly } from "@tanstack/react-router";
 import Joyride, { CallBackProps, STATUS, Step } from 'react-joyride';
 import { useTour } from '@/hooks/useTour';
 
@@ -72,6 +73,7 @@ export const PublicTour = ({ run, onComplete, onClose }: PublicTourProps) => {
   };
 
   return (
+    <ClientOnly fallback={null}>
     <Joyride
       steps={tourSteps}
       run={run}
@@ -128,6 +130,7 @@ export const PublicTour = ({ run, onComplete, onClose }: PublicTourProps) => {
         skip: 'Skip Tour',
       }}
     />
+    </ClientOnly>
   );
 };
 

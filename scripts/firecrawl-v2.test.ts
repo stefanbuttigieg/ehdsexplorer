@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { transpileModule, ScriptTarget, ModuleKind } from 'typescript';
 
 const names = ['firecrawl-scrape', 'check-ehds-faq-updates', 'check-eu-regulation-updates', 'fetch-eurlex-body', 'search-ehds-papers', 'sync-ehdsi-kpis'] as const;
@@ -9,7 +9,10 @@ type Call = { url: string; body: any };
 
 // Run the actual handlers; replace only remote services, database and timers.
 function setup(name: Name, provider: (call: Call) => Response, denied = false) {
-  const source = readFileSync(new URL(`../supabase/functions/${name}/index.ts`, import.meta.url), 'utf8').replace(/^import .*;\r?\n/gm, '');
+  const ported = new URL(`../src/lib/services/${name}/index.server.ts`, import.meta.url);
+  const isPorted = existsSync(ported);
+  let source = readFileSync(isPorted ? ported : new URL(`../supabase/functions/${name}/index.ts`, import.meta.url), 'utf8').replace(/^import .*;\r?\n/gm, '');
+  if (isPorted) source = source.replace('export default async (req: Request) => {', 'serve(async (req: Request) => {').replace(/};\s*$/, '});').replace(/process\.env\["([^"]+)"\]/g, 'Deno.env.get("$1")');
   const compiled = transpileModule(source, { compilerOptions: { target: ScriptTarget.ES2022, module: ModuleKind.None } }).outputText;
   let handler: Handler = async () => new Response(null, { status: 500 });
   const calls: Call[] = [];
@@ -140,3 +143,12 @@ describe('Firecrawl REST v2 migration', () => {
     expect(app.writes).toHaveLength(0);
   });
 });
+
+for (const name of ["check-eu-regulation-updates", "fetch-eurlex-body"] as const) {
+  it(`${name} rejects anonymous calls before scraping or writes`, async () => {
+    const context = setup(name, () => scrape({ markdown: "sample" }), true);
+    expect((await context.run({ url: "https://example.org" })).status).toBe(401);
+    expect(context.calls).toHaveLength(0);
+    expect(context.writes).toHaveLength(0);
+  });
+}

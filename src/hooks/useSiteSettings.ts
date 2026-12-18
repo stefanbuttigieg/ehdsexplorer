@@ -11,8 +11,7 @@ interface SiteSettings {
   updated_by: string | null;
 }
 
-export const useSiteSettings = () => {
-  return useQuery({
+export const siteSettingsQueryOptions = {
     queryKey: ["site-settings"],
     queryFn: async () => {
       // Try the public view first
@@ -37,8 +36,9 @@ export const useSiteSettings = () => {
       return data as SiteSettings;
     },
     staleTime: 1000 * 30, // 30 seconds
-  });
 };
+
+export const useSiteSettings = () => useQuery(siteSettingsQueryOptions);
 
 export const useUpdateSiteSettings = () => {
   const queryClient = useQueryClient();

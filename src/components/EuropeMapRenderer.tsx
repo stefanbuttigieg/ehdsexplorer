@@ -122,7 +122,7 @@ export function EuropeMap({
       return getProgressColor(pct);
     }
 
-    const hasData = requireDefined(countryData[code]) > 0;
+    const hasData = (countryData[code] ?? 0) > 0;
     if (isSelected) {
       return isLegislationView ? '#059669' : '#3b82f6';
     }

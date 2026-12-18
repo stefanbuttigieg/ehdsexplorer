@@ -1,3 +1,4 @@
+import { invokeService } from "@/lib/invoke-service";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -52,7 +53,7 @@ export function useSubmitETranslation() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (params: SubmitETranslationParams) => {
-      const { data, error } = await supabase.functions.invoke(
+      const { data, error } = await invokeService(
         "etranslation-submit",
         { body: params }
       );

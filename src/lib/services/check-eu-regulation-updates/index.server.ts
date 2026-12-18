@@ -1,3 +1,4 @@
+import { requireStaff } from "../_shared/auth-guard.ts";
 import { createClient } from "@supabase/supabase-js";
 
 const corsHeaders = {
@@ -9,6 +10,9 @@ export default async (req: Request) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
+
+  const denied = await requireStaff(req);
+  if (denied) return denied;
 
   try {
     const firecrawlApiKey = process.env["FIRECRAWL_API_KEY"];

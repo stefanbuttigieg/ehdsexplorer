@@ -1,3 +1,4 @@
+import { siteSettingsQueryOptions } from "@/hooks/useSiteSettings";
 import { createRootRouteWithContext, HeadContent, Outlet, Scripts, useRouter, type ErrorComponentProps } from '@tanstack/react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useEffect, type ReactNode } from 'react';
@@ -26,6 +27,7 @@ import { Link } from '@/lib/router-compat';
 import appCss from '../styles.css?url';
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  loader: async ({ context }) => ({ siteSettings: await context.queryClient.ensureQueryData(siteSettingsQueryOptions) }),
   head: () => ({
     meta: [
       { charSet: 'utf-8' },
@@ -78,8 +80,14 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { siteSettings } = Route.useLoaderData();
+  if (!queryClient.getQueryData(siteSettingsQueryOptions.queryKey)) queryClient.setQueryData(siteSettingsQueryOptions.queryKey, siteSettings);
   // ported from main.tsx — only installed once the browser has hydrated.
-  useEffect(() => { installStaleBundleRecovery(); }, []);
+  useEffect(() => {
+    installStaleBundleRecovery();
+    // This legacy navigation cache has a fixed name, not a Workbox scope suffix.
+    void globalThis.caches?.delete("ehds-pages").catch(() => undefined);
+  }, []);
 
   return <HelmetProvider><QueryClientProvider client={queryClient}>
     <ThemeProvider defaultTheme="system" storageKey="ehds-theme">

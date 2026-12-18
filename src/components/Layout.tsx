@@ -103,6 +103,7 @@ const ClassicLayout = ({
   children
 }: LayoutProps) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [isPreview] = useHydratedState(false, () => window.location.hostname.includes("id-preview--") || window.location.hostname.includes("lovableproject.com"));
   const [sidebarCollapsed, setSidebarCollapsed, sidebarHydrated] = useHydratedState(false, () => {
     const stored = localStorage.getItem('sidebar-collapsed');
     return stored === 'true';
@@ -445,7 +446,7 @@ const ClassicLayout = ({
       <ReloadPrompt />
 
       {/* Preview freshness badge – only visible in preview/iframe */}
-      {(window.location.hostname.includes('id-preview--') || window.location.hostname.includes('lovableproject.com')) && (
+      {isPreview && (
         <div className="fixed bottom-16 md:bottom-2 right-2 z-[9999] bg-black/80 text-white text-[10px] px-2 py-1 rounded font-mono pointer-events-none select-none">
           Preview · {typeof __BUILD_HASH__ !== 'undefined' ? __BUILD_HASH__ : '?'} · Test
         </div>

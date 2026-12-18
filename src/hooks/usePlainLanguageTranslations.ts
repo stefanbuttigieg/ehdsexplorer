@@ -1,3 +1,4 @@
+import { invokeService } from "@/lib/invoke-service";
 import { requireDefined } from "@/lib/require-defined";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -84,7 +85,7 @@ export const useGenerateTranslation = () => {
       contentType: "article" | "recital";
       contentId: number;
     }) => {
-      const { data, error } = await supabase.functions.invoke(
+      const { data, error } = await invokeService(
         "generate-plain-language",
         {
           body: { contentType, contentId },
@@ -246,7 +247,7 @@ export const useBatchGenerateTranslations = () => {
         });
 
         try {
-          const { data, error } = await supabase.functions.invoke(
+          const { data, error } = await invokeService(
             "generate-plain-language",
             {
               body: { contentType: item.contentType, contentId: item.contentId },

@@ -485,7 +485,7 @@ const TranslationEditor = ({ contentType, languageCode }: TranslationEditorProps
                       <p className="text-xs text-muted-foreground line-clamp-2">
                         {(() => {
                           const firstField = requireDefined(config.displayFields[0]);
-                          const translatedValue = requireDefined(translation[firstField.translated]);
+                          const translatedValue = translation[firstField.translated];
                           if (!translatedValue) return null;
                           const preview = String(translatedValue).substring(0, 150);
                           return (

@@ -9,6 +9,8 @@ export default defineConfig({
     globals: true,
     setupFiles: ["./src/test/setup.ts"],
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
+    // These focused backend suites use Bun APIs and are run with bun test.
+    exclude: ["src/lib/implementation-agent.test.ts", "src/lib/mfa-policy.test.ts", "src/lib/mfa-monitoring.test.tsx", "src/lib/mcp/faq-content.test.ts", "src/lib/staleBundleRecovery.test.ts"],
   },
   resolve: {
     alias: { "@": path.resolve(__dirname, "./src") },

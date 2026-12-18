@@ -1,274 +1,274 @@
 {
- "functions": [
-  {
-   "name": "api-data",
-   "classification": "external caller",
-   "signal": "Public API with documented outside clients",
-   "outcome": "left"
-  },
-  {
-   "name": "check-ehds-faq-updates",
-   "classification": "cron target",
-   "signal": "Scheduler authorization / periodic endpoint retained",
-   "outcome": "left"
-  },
-  {
-   "name": "check-eu-regulation-updates",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "ehds-assistant",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "elevenlabs-stt",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "elevenlabs-tts",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "etranslation-callback",
-   "classification": "webhook receiver",
-   "signal": "External eTranslation callback",
-   "outcome": "left"
-  },
-  {
-   "name": "etranslation-submit",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "fetch-eurlex-body",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "firecrawl-scrape",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "generate-comic-panel",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "generate-news-summary",
-   "classification": "cron target",
-   "signal": "Live cron job confirmed",
-   "outcome": "left"
-  },
-  {
-   "name": "generate-newsletter-draft",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "generate-plain-language",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "generate-product-updates",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "get-posthog-analytics",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "get-umami-analytics",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "get-umami-config",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "handle-unsubscribe",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "implementation-agent",
-   "classification": "cron target",
-   "signal": "Live cron job confirmed",
-   "outcome": "left"
-  },
-  {
-   "name": "manage-user-password",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "mcp",
-   "classification": "MCP server",
-   "signal": "Public MCP with assistant and Cloudflare proxy callers",
-   "outcome": "left"
-  },
-  {
-   "name": "newsletter-subscribe",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "parse-ehds-faq",
-   "classification": "external caller",
-   "signal": "Called by the retained FAQ scheduled check",
-   "outcome": "left"
-  },
-  {
-   "name": "parse-implementing-act-pdf",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "resend-confirmation-email",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "scrape-comitology",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "search-ehds-papers",
-   "classification": "cron target",
-   "signal": "Live cron job confirmed",
-   "outcome": "left"
-  },
-  {
-   "name": "send-email-otp",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "send-invite",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "send-status-alert",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "send-unsubscribe-confirmation",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "send-verification-email",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "send-weekly-newsletter",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "submit-feedback",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "subscribe-implementing-act",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "sync-act-feedback",
-   "classification": "cron target",
-   "signal": "Scheduler authorization / periodic endpoint retained",
-   "outcome": "left"
-  },
-  {
-   "name": "sync-ehdsi-kpis",
-   "classification": "cron target",
-   "signal": "Live cron job confirmed",
-   "outcome": "left"
-  },
-  {
-   "name": "test-email",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "track-leaderboard",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "translate-ui-strings",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "update-obligation-status",
-   "classification": "unknown",
-   "signal": "Caller not confirmed; retain existing endpoint",
-   "outcome": "left"
-  },
-  {
-   "name": "update-own-password",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "verify-email-otp-login",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  },
-  {
-   "name": "verify-subscription",
-   "classification": "internal-only",
-   "signal": "App-only callers; Responses retain binary/status/body contracts",
-   "outcome": "left"
-  }
- ]
+  "functions": [
+    {
+      "name": "api-data",
+      "classification": "external caller",
+      "signal": "Public API with documented outside clients",
+      "outcome": "left"
+    },
+    {
+      "name": "check-ehds-faq-updates",
+      "classification": "cron target",
+      "signal": "Scheduler authorization / periodic endpoint retained",
+      "outcome": "left"
+    },
+    {
+      "name": "check-eu-regulation-updates",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "ehds-assistant",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "elevenlabs-stt",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "elevenlabs-tts",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "etranslation-callback",
+      "classification": "webhook receiver",
+      "signal": "External eTranslation callback",
+      "outcome": "left"
+    },
+    {
+      "name": "etranslation-submit",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "fetch-eurlex-body",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "firecrawl-scrape",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "generate-comic-panel",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "generate-news-summary",
+      "classification": "cron target",
+      "signal": "Live cron job confirmed",
+      "outcome": "left"
+    },
+    {
+      "name": "generate-newsletter-draft",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "generate-plain-language",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "generate-product-updates",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "get-posthog-analytics",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "get-umami-analytics",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "get-umami-config",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "handle-unsubscribe",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "implementation-agent",
+      "classification": "cron target",
+      "signal": "Live cron job confirmed",
+      "outcome": "left"
+    },
+    {
+      "name": "manage-user-password",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "mcp",
+      "classification": "MCP server",
+      "signal": "Public MCP with assistant and Cloudflare proxy callers",
+      "outcome": "left"
+    },
+    {
+      "name": "newsletter-subscribe",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "parse-ehds-faq",
+      "classification": "external caller",
+      "signal": "Called by the retained FAQ scheduled check",
+      "outcome": "left"
+    },
+    {
+      "name": "parse-implementing-act-pdf",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "resend-confirmation-email",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "scrape-comitology",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "search-ehds-papers",
+      "classification": "cron target",
+      "signal": "Live cron job confirmed",
+      "outcome": "left"
+    },
+    {
+      "name": "send-email-otp",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "send-invite",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "send-status-alert",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "send-unsubscribe-confirmation",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "send-verification-email",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "send-weekly-newsletter",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "submit-feedback",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "subscribe-implementing-act",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "sync-act-feedback",
+      "classification": "cron target",
+      "signal": "Scheduler authorization / periodic endpoint retained",
+      "outcome": "left"
+    },
+    {
+      "name": "sync-ehdsi-kpis",
+      "classification": "cron target",
+      "signal": "Live cron job confirmed",
+      "outcome": "left"
+    },
+    {
+      "name": "test-email",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "track-leaderboard",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "translate-ui-strings",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "update-obligation-status",
+      "classification": "unknown",
+      "signal": "Caller not confirmed; retain existing endpoint",
+      "outcome": "left"
+    },
+    {
+      "name": "update-own-password",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "verify-email-otp-login",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "verify-subscription",
+      "classification": "internal-only",
+      "signal": "App-only callers; Responses retain binary/status/body contracts",
+      "outcome": "migrated"
+    }
+  ]
 }

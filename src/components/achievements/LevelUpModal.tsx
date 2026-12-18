@@ -51,7 +51,7 @@ export const LevelUpModal = () => {
 
   if (!showModal || previousLevel === null) return null;
 
-  const levelColor = requireDefined(LEVEL_COLORS[currentLevel.level as keyof typeof LEVEL_COLORS]) || LEVEL_COLORS[1];
+  const levelColor = LEVEL_COLORS[currentLevel.level as keyof typeof LEVEL_COLORS] || requireDefined(LEVEL_COLORS[1]);
 
   return (
     <Dialog open={showModal} onOpenChange={setShowModal}>
@@ -141,8 +141,8 @@ export const LevelUpModal = () => {
               transition={{ delay: 0.6 }}
               className="text-sm text-muted-foreground"
             >
-              {requireDefined(LEVEL_THRESHOLDS[currentLevel.level])?.minPoints - totalPoints} more points to reach{' '}
-              <span className="font-medium">{requireDefined(LEVEL_THRESHOLDS[currentLevel.level])?.name}</span>
+              {(LEVEL_THRESHOLDS[currentLevel.level]?.minPoints ?? totalPoints) - totalPoints} more points to reach{' '}
+              <span className="font-medium">{LEVEL_THRESHOLDS[currentLevel.level]?.name}</span>
             </motion.p>
           )}
 

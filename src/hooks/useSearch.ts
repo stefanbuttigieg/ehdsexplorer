@@ -15,7 +15,7 @@ export const romanToNumber = (roman: string): number => {
   let result = 0;
   for (let i = 0; i < roman.length; i++) {
     const curr = map[requireDefined(roman[i])] || 0;
-    const next = map[requireDefined(roman[i + 1])] || 0;
+    const next = map[roman.charAt(i + 1)] || 0;
     result += curr < next ? -curr : curr;
   }
   return result;

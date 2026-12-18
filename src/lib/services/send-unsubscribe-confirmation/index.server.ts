@@ -22,7 +22,7 @@ const handler = async (req: Request): Promise<Response> => {
   try {
     const body = await req.json();
     const serviceKey = process.env["SUPABASE_SERVICE_ROLE_KEY"]!;
-    const isInternal = req.headers.get("Authorization")?.replace(/^Bearer\s+/i, "") === serviceKey;
+    const isInternal = !!serviceKey && req.headers.get("Authorization")?.replace(/^Bearer\s+/i, "") === serviceKey;
     let email: string | null = null;
     let unsubscribed_from: string = "an implementing act";
 

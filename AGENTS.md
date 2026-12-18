@@ -25,3 +25,6 @@
 - Staff-only and scheduled edge functions gate through _shared/auth-guard.ts (requireStaff with the user's own token, or x-cron-token matching the service-only scheduler token); public email/callback endpoints require a stored per-record token — prevents anonymous paid calls, spoofed emails and forged callbacks.
 
 - Implementing act text stays plain unless it contains images, Markdown tables or LaTeX ($…$/$$…$$), which RichLegalContent renders with KaTeX; figures upload to the public resources bucket under ia-figures/ (editors only) — keeps existing legal text unchanged and avoids a new public bucket.
+
+- TanStack Start owns page routes and co-deployed internal services; use the router compatibility adapter for legacy callers and keep externally called Cloud endpoints unchanged — preserves existing deep links and scheduler/webhook/MCP addresses.
+- Request-scoped QueryClient and hydration-safe browser preferences keep server rendering isolated; the install manifest remains while the legacy offline shell is retired — avoids cross-user caches and stale SPA HTML.

@@ -1,3 +1,4 @@
+import { requireStaff } from "../_shared/auth-guard.ts";
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
@@ -64,6 +65,9 @@ export default async (req: Request) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
+
+  const denied = await requireStaff(req);
+  if (denied) return denied;
 
   try {
     const { celexNumber, languageCode } = await req.json();

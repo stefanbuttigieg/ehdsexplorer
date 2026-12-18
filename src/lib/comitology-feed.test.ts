@@ -1,6 +1,6 @@
 import { requireDefined } from "@/lib/require-defined";
 import { expect, it } from 'vitest';
-import { fetchCommitteeMeetings } from '../../supabase/functions/scrape-comitology/meetings';
+import { fetchCommitteeMeetings } from './services/scrape-comitology/meetings';
 
 it('fetches later pages so the 11th meeting is included in a ten-record feed', async () => {
   const calls: string[] = [];

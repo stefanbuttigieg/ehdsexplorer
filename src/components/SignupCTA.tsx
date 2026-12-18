@@ -101,7 +101,7 @@ function OnboardingFlow({ steps, onComplete }: OnboardingFlowProps) {
   }
 
   const step = requireDefined(steps[currentStep]);
-  const IconComponent = requireDefined(iconMap[step.icon]) || Star;
+  const IconComponent = iconMap[step.icon] || Star;
 
   return (
     <div className="py-4">

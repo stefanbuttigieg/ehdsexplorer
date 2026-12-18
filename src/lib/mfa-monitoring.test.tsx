@@ -5,7 +5,7 @@ import React from 'react';
 
 const dom = new JSDOM('<!doctype html><html><body></body></html>', { url: 'http://localhost:8080/admin/auth' });
 Object.assign(globalThis, { window: dom.window, document: dom.window.document, navigator: dom.window.navigator, sessionStorage: dom.window.sessionStorage, Event: dom.window.Event, HTMLElement: dom.window.HTMLElement });
-Object.assign(globalThis, { getComputedStyle: dom.window.getComputedStyle.bind(dom.window), requestAnimationFrame: (fn: FrameRequestCallback) => setTimeout(fn, 0), cancelAnimationFrame: clearTimeout });
+Object.assign(globalThis, { getComputedStyle: dom.window.getComputedStyle.bind(dom.window), requestAnimationFrame: (fn: FrameRequestCallback) => setTimeout(fn, 0), cancelAnimationFrame: clearTimeout, scrollTo: () => {} });
 let verified = false;
 let role = 'admin';
 let selected = '';
@@ -37,7 +37,8 @@ const client = {
   },
 };
 mock.module('@/integrations/supabase/client', () => ({ supabase: client }));
-mock.module('@/hooks/use-toast', () => ({ useToast: () => ({ toast() {} }) }));
+const testToast = () => {};
+mock.module('@/hooks/use-toast', () => ({ useToast: () => ({ toast: testToast }) }));
 mock.module('@/components/Layout', () => ({ default: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
 mock.module('@/components/mfa/LoginMFAVerifyDialog', () => ({ LoginMFAVerifyDialog: ({ open, onSuccess }: { open: boolean; onSuccess: () => void }) => open ? <button onClick={() => { verified = true; onSuccess(); }}>Complete verification</button> : null }));
 const { render, renderHook, waitFor, act, cleanup, fireEvent } = await import('@testing-library/react');

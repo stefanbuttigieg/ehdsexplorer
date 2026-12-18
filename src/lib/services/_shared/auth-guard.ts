@@ -19,7 +19,7 @@ export async function isScheduledCall(req: Request): Promise<boolean> {
 export async function requireUser(req: Request): Promise<{ userId: string } | Response> {
   const token = req.headers.get('Authorization')?.replace(/^Bearer\s+/i, '');
   if (!token) return reply('Sign in required', 401);
-  const client = createClient(process.env["SUPABASE_URL"] ?? '', process.env["SUPABASE_ANON_KEY"] ?? '', { global: { headers: { Authorization: `Bearer ${token}` } } });
+  const client = createClient(process.env["SUPABASE_URL"] ?? '', (process.env["SUPABASE_PUBLISHABLE_KEY"] || process.env["SUPABASE_ANON_KEY"]) ?? '', { global: { headers: { Authorization: `Bearer ${token}` } } });
   const { data, error } = await client.auth.getUser(token);
   if (error || !data.user) return reply('Sign in required', 401);
   return { userId: data.user.id };
@@ -35,7 +35,7 @@ export async function requireStaff(req: Request, opts: { allowCron?: boolean; ad
   if (!token) return reply('Sign in required', 401);
   const serviceKey = process.env["SUPABASE_SERVICE_ROLE_KEY"];
   if (serviceKey && token === serviceKey) return null; // internal function-to-function call
-  const client = createClient(process.env["SUPABASE_URL"] ?? '', process.env["SUPABASE_ANON_KEY"] ?? '', { global: { headers: { Authorization: `Bearer ${token}` } } });
+  const client = createClient(process.env["SUPABASE_URL"] ?? '', (process.env["SUPABASE_PUBLISHABLE_KEY"] || process.env["SUPABASE_ANON_KEY"]) ?? '', { global: { headers: { Authorization: `Bearer ${token}` } } });
   const { data, error } = await client.auth.getUser(token);
   if (error || !data.user) return reply('Sign in required', 401);
   const uid = data.user.id;

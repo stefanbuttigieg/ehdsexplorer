@@ -28,7 +28,7 @@ export default async (req: Request) => {
 
     const supabaseUrl = process.env["SUPABASE_URL"]!;
     const supabaseServiceKey = process.env["SUPABASE_SERVICE_ROLE_KEY"]!;
-    const supabaseAnonKey = process.env["SUPABASE_ANON_KEY"]!;
+    const supabaseAnonKey = (process.env["SUPABASE_PUBLISHABLE_KEY"] || process.env["SUPABASE_ANON_KEY"])!;
 
     const userClient = createClient(supabaseUrl, supabaseAnonKey, {
       global: { headers: { Authorization: authHeader } },

@@ -26,7 +26,7 @@ export default async (req: Request) => {
 
     // Auth check
     const authHeader = req.headers.get("Authorization");
-    const supabaseClient = createClient(supabaseUrl, process.env["SUPABASE_ANON_KEY"]!, {
+    const supabaseClient = createClient(supabaseUrl, (process.env["SUPABASE_PUBLISHABLE_KEY"] || process.env["SUPABASE_ANON_KEY"])!, {
       global: { headers: { Authorization: authHeader || "" } },
     });
     const { data: { user }, error: authError } = await supabaseClient.auth.getUser();

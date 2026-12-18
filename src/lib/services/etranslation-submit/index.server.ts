@@ -23,7 +23,7 @@ export default async (req: Request) => {
 
   try {
     const supabaseUrl = process.env["SUPABASE_URL"]!;
-    const anonKey = process.env["SUPABASE_ANON_KEY"]!;
+    const anonKey = (process.env["SUPABASE_PUBLISHABLE_KEY"] || process.env["SUPABASE_ANON_KEY"])!;
     const serviceKey = process.env["SUPABASE_SERVICE_ROLE_KEY"]!;
     const appName = process.env["ETRANSLATION_APP_NAME"];
     const password = process.env["ETRANSLATION_PASSWORD"];

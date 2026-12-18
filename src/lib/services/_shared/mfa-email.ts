@@ -13,7 +13,7 @@ export async function handleEmailMfa(req: Request, loginOnly = false) {
     const token = req.headers.get('Authorization')?.replace(/^Bearer\s+/i, '');
     if (!token) return response({ error: 'Unauthorized' }, 401);
     const url = process.env["SUPABASE_URL"] ?? '';
-    const client = createClient(url, process.env["SUPABASE_ANON_KEY"] ?? '', { global: { headers: { Authorization: `Bearer ${token}` } } });
+    const client = createClient(url, (process.env["SUPABASE_PUBLISHABLE_KEY"] || process.env["SUPABASE_ANON_KEY"]) ?? '', { global: { headers: { Authorization: `Bearer ${token}` } } });
     const { data: auth, error: authError } = await client.auth.getUser(token);
     const { data: claimsData, error: claimsError } = await client.auth.getClaims(token);
     const sid = claimsData?.claims ? sessionIdFromClaims(claimsData.claims) : null;

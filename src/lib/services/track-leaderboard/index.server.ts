@@ -80,7 +80,7 @@ export default async (req: Request) => {
     }
 
     if (authHeader) {
-      const anonKey = process.env["SUPABASE_ANON_KEY"]!;
+      const anonKey = (process.env["SUPABASE_PUBLISHABLE_KEY"] || process.env["SUPABASE_ANON_KEY"])!;
       const userClient = createClient(supabaseUrl, anonKey, {
         global: { headers: { Authorization: authHeader } },
       });

@@ -23,10 +23,10 @@ export function useMFASettings() {
       const { data, error } = await supabase
         .from('mfa_settings')
         .select('*')
-        .single();
+        .maybeSingle();
       
       if (error) throw error;
-      return data as MFASettings;
+      return data as MFASettings | null;
     },
   });
 

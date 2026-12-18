@@ -86,7 +86,7 @@ const CookieConsentBanner = () => {
     <div 
       className={`fixed z-[60] transition-all duration-300 ease-out ${
         isMobile 
-          ? 'bottom-0 left-0 right-0 p-3' 
+          ? 'bottom-[calc(3.5rem_+_env(safe-area-inset-bottom))] left-0 right-0 p-3'
           : 'bottom-4 left-4 max-w-sm'
       } ${isAnimating ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}
     >

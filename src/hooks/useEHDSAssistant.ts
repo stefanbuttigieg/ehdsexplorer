@@ -51,9 +51,9 @@ export const useEHDSAssistant = () => {
         .from('ai_daily_usage')
         .select('request_count, daily_limit')
         .eq('usage_date', today)
-        .single();
+        .maybeSingle();
       
-      if (error && error.code !== 'PGRST116') {
+      if (error) {
         console.error('Error fetching usage:', error);
         return;
       }

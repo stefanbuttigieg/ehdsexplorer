@@ -1,4 +1,5 @@
 import { useHydratedState } from "@/hooks/useHydratedState";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { ReactNode, useState, useEffect, useMemo } from "react";
 import { version } from '../../package.json';
 import { Link, useLocation } from "@/lib/router-compat";
@@ -104,10 +105,12 @@ const ClassicLayout = ({
 }: LayoutProps) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isPreview] = useHydratedState(false, () => window.location.hostname.includes("id-preview--") || window.location.hostname.includes("lovableproject.com"));
-  const [sidebarCollapsed, setSidebarCollapsed, sidebarHydrated] = useHydratedState(false, () => {
+  const [desktopSidebarCollapsed, setSidebarCollapsed, sidebarHydrated] = useHydratedState(false, () => {
     const stored = localStorage.getItem('sidebar-collapsed');
     return stored === 'true';
   });
+  const isMobile = useIsMobile();
+  const sidebarCollapsed = desktopSidebarCollapsed && !isMobile;
   const [chaptersOpen, setChaptersOpen] = useState(true);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -144,8 +147,8 @@ const ClassicLayout = ({
   // Persist collapsed state
   useEffect(() => {
     if (!sidebarHydrated) return;
-    localStorage.setItem('sidebar-collapsed', String(sidebarCollapsed));
-  }, [sidebarCollapsed, sidebarHydrated]);
+    localStorage.setItem('sidebar-collapsed', String(desktopSidebarCollapsed));
+  }, [desktopSidebarCollapsed, sidebarHydrated]);
   useKeyboardShortcuts({
     onHelp: () => setShortcutsOpen(true),
     onSearch: () => setSearchOpen(true)

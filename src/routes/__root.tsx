@@ -1,3 +1,4 @@
+import { getPublicSiteSettings } from "@/lib/site-settings.functions";
 import { siteSettingsQueryOptions } from "@/hooks/useSiteSettings";
 import { createRootRouteWithContext, HeadContent, Outlet, Scripts, useRouter, type ErrorComponentProps } from '@tanstack/react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -27,7 +28,7 @@ import { Link } from '@/lib/router-compat';
 import appCss from '../styles.css?url';
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  loader: async ({ context }) => ({ siteSettings: await context.queryClient.ensureQueryData(siteSettingsQueryOptions) }),
+  loader: async ({ context }) => ({ siteSettings: await context.queryClient.ensureQueryData({ ...siteSettingsQueryOptions, queryFn: async () => (await getPublicSiteSettings()) ?? siteSettingsQueryOptions.queryFn() }) }),
   head: () => ({
     meta: [
       { charSet: 'utf-8' },

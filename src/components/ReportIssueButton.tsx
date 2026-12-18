@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { useLocation } from "@/lib/router-compat";
 import { useHydratedState } from "@/hooks/useHydratedState";
 import { Bug } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -13,7 +15,11 @@ interface ReportIssueButtonProps {
 }
 
 export function ReportIssueButton({ context }: ReportIssueButtonProps) {
-  const [browserInfo] = useHydratedState({ agent: "", url: "" }, () => ({ agent: navigator.userAgent, url: window.location.href }));
+  const [browserInfo, setBrowserInfo] = useHydratedState({ agent: "", url: "" }, () => ({ agent: navigator.userAgent, url: window.location.href }));
+  const location = useLocation();
+  useEffect(() => {
+    setBrowserInfo({ agent: navigator.userAgent, url: window.location.href });
+  }, [location.pathname, location.search, location.hash, setBrowserInfo]);
   const email = "info@stefanbuttigieg.com"; // Replace with your email
   const subject = encodeURIComponent("EHDS Explorer - Issue Report");
   

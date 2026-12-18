@@ -28,3 +28,4 @@
 
 - TanStack Start owns page routes and co-deployed internal services; use the router compatibility adapter for legacy callers and keep externally called Cloud endpoints unchanged — preserves existing deep links and scheduler/webhook/MCP addresses.
 - Request-scoped QueryClient and hydration-safe browser preferences keep server rendering isolated; the install manifest remains while the legacy offline shell is retired — avoids cross-user caches and stale SPA HTML.
+- The phone app in expo/ is independent of the website: it reads a bundled copy of the Regulation (expo/data/regulation.json) and keeps reading progress on the device, with no calls to the website's backend — the owner chose a separate experience; refresh the bundled copy from the articles tables when the legal text changes.

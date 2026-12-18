@@ -4,6 +4,18 @@ import { type ColorValue, DynamicColorIOS, Platform, StyleSheet } from "react-na
 
 export { innerRadius, radius } from "./radius";
 
+// The idea: the Regulation as a pocket Official Journal, a blue masthead over white pages whose articles are found
+// by the number in the margin. Pages turn; nothing fades.
+
+// Sora for numbers and headings, loaded in the root layout; the legal text itself stays in the system face.
+export const fonts = { display: "Sora_700Bold", heading: "Sora_600SemiBold" } as const;
+
+// The masthead: the one surface that carries the blue at full strength, in both appearances.
+export const masthead = {
+  light: { ground: "#14598f", ink: "#ffffff", quiet: "#d3e5f3", track: "#3a78a8" },
+  dark: { ground: "#123f63", ink: "#ffffff", quiet: "#c6dcee", track: "#2f5f86" },
+} as const;
+
 // Spacing steps in pt; the same names as the Tailwind spacing tokens.
 export const space = { inline: 4, stack: 8, item: 12, inset: 16, margin: 20, group: 32, pause: 48, hero: 96 } as const;
 
@@ -13,36 +25,36 @@ export const hairline = StyleSheet.hairlineWidth;
 // Hex mirror of the RGB channels in global.css — change a token in both places.
 export const palette = {
   light: {
-    background: "#f2f2f7",
-    foreground: "#000000",
+    background: "#f8fafc",
+    foreground: "#17212b",
     card: "#ffffff",
-    cardForeground: "#000000",
-    primary: "#0040dd",
+    cardForeground: "#17212b",
+    primary: "#14598f",
     primaryForeground: "#ffffff",
-    secondary: "#e5e5ea",
-    secondaryForeground: "#000000",
-    muted: "#e5e5ea",
-    mutedForeground: "#5c5c61",
-    destructive: "#d70015",
+    secondary: "#e8ecf0",
+    secondaryForeground: "#17212b",
+    muted: "#e8ecf0",
+    mutedForeground: "#4e5c6a",
+    destructive: "#be1e2d",
     destructiveForeground: "#ffffff",
-    border: "#e7e7e8",
-    input: "#e5e5ea",
+    border: "#dee4ea",
+    input: "#e8ecf0",
   },
   dark: {
-    background: "#000000",
-    foreground: "#ffffff",
-    card: "#1c1c1e",
-    cardForeground: "#ffffff",
-    primary: "#409cff",
-    primaryForeground: "#000000",
-    secondary: "#2c2c2e",
-    secondaryForeground: "#ffffff",
-    muted: "#2c2c2e",
-    mutedForeground: "#98989d",
-    destructive: "#ff453a",
-    destructiveForeground: "#000000",
-    border: "#38383a",
-    input: "#2c2c2e",
+    background: "#0c131a",
+    foreground: "#eef3f7",
+    card: "#16202a",
+    cardForeground: "#eef3f7",
+    primary: "#6eb8ec",
+    primaryForeground: "#091621",
+    secondary: "#1e2a36",
+    secondaryForeground: "#eef3f7",
+    muted: "#1e2a36",
+    mutedForeground: "#9dadbb",
+    destructive: "#ff7068",
+    destructiveForeground: "#210604",
+    border: "#283542",
+    input: "#1e2a36",
   },
 } as const;
 
@@ -64,6 +76,10 @@ export function useThemeColors(): ThemeColors {
  * iOS swaps it natively when the appearance changes. Android and web return the value for the scheme at the time
  * of the call, so call it while rendering a component that re-renders on a scheme change (one using `useThemeColors`).
  */
+export function useMasthead() {
+  return masthead[useAppColorScheme()];
+}
+
 export function dynamicColor(light: string, dark: string): ColorValue {
   if (Platform.OS === "ios") return DynamicColorIOS({ light, dark });
   return colorScheme.get() === "dark" ? dark : light;

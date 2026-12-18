@@ -1,0 +1,117 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react"],
+  "categories": {
+    "correctness": "off"
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "no-restricted-globals": [
+      "error",
+      {
+        "name": "localStorage",
+        "message": "A phone has no localStorage. Use @react-native-async-storage/async-storage, or move this code to a *.web.ts(x) file."
+      },
+      {
+        "name": "sessionStorage",
+        "message": "A phone has no sessionStorage. Keep the value in memory or in @react-native-async-storage/async-storage, or move this code to a *.web.ts(x) file."
+      },
+      {
+        "name": "indexedDB",
+        "message": "A phone has no indexedDB. Use @react-native-async-storage/async-storage, or move this code to a *.web.ts(x) file."
+      },
+      {
+        "name": "document",
+        "message": "A phone has no DOM. Move this code to a *.web.ts(x) file with a sibling without the suffix."
+      }
+    ],
+    "no-restricted-properties": [
+      "error",
+      {
+        "object": "globalThis",
+        "property": "localStorage",
+        "message": "A phone has no localStorage. Use @react-native-async-storage/async-storage, or move this code to a *.web.ts(x) file."
+      },
+      {
+        "object": "window",
+        "property": "localStorage",
+        "message": "A phone has no localStorage. Use @react-native-async-storage/async-storage, or move this code to a *.web.ts(x) file."
+      },
+      {
+        "object": "globalThis",
+        "property": "sessionStorage",
+        "message": "A phone has no sessionStorage. Keep the value in memory or in @react-native-async-storage/async-storage, or move this code to a *.web.ts(x) file."
+      },
+      {
+        "object": "window",
+        "property": "sessionStorage",
+        "message": "A phone has no sessionStorage. Keep the value in memory or in @react-native-async-storage/async-storage, or move this code to a *.web.ts(x) file."
+      },
+      {
+        "object": "globalThis",
+        "property": "indexedDB",
+        "message": "A phone has no indexedDB. Use @react-native-async-storage/async-storage, or move this code to a *.web.ts(x) file."
+      },
+      {
+        "object": "window",
+        "property": "indexedDB",
+        "message": "A phone has no indexedDB. Use @react-native-async-storage/async-storage, or move this code to a *.web.ts(x) file."
+      },
+      {
+        "object": "globalThis",
+        "property": "document",
+        "message": "A phone has no DOM. Move this code to a *.web.ts(x) file with a sibling without the suffix."
+      },
+      {
+        "object": "window",
+        "property": "document",
+        "message": "A phone has no DOM. Move this code to a *.web.ts(x) file with a sibling without the suffix."
+      }
+    ],
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "react-dom",
+            "message": "react-dom does not run on a phone. Render with react-native components, or move this code to a *.web.ts(x) file."
+          },
+          {
+            "name": "react-dom/client",
+            "message": "react-dom does not run on a phone. Render with react-native components, or move this code to a *.web.ts(x) file."
+          },
+          {
+            "name": "react-router-dom",
+            "message": "react-router-dom needs a DOM. Navigate with expo-router."
+          },
+          {
+            "name": "react-native",
+            "importNames": ["InteractionManager"],
+            "message": "React Native removed InteractionManager. Defer work with requestIdleCallback."
+          },
+          {
+            "name": "react-native-gesture-handler",
+            "importNames": ["Swipeable"],
+            "message": "react-native-gesture-handler removed Swipeable from its root. Default-import react-native-gesture-handler/ReanimatedSwipeable."
+          },
+          {
+            "name": "react-native-gesture-handler",
+            "importNames": ["DrawerLayout"],
+            "message": "react-native-gesture-handler removed DrawerLayout from its root. Default-import react-native-gesture-handler/ReanimatedDrawerLayout."
+          }
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["**/*.web.ts", "**/*.web.tsx"],
+      "rules": {
+        "no-restricted-globals": "off",
+        "no-restricted-properties": "off",
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "ignorePatterns": ["node_modules", "dist", ".expo", ".oj-cache", "ios", "android"]
+}

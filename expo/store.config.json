@@ -7,5 +7,38 @@
       "ascAppId": "6850861538",
       "firstPushedAt": "2026-12-22T20:55:33Z"
     }
+  },
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "EHDS Explorer",
+        "subtitle": "Read the health data regulatio",
+        "description": "Make sense of the European Health Data Space Regulation without wading through a PDF.\n\nEHDS Explorer organizes all 105 articles into chapters, so you can see how the law is structured and jump straight to the part you need. Key provisions are surfaced on the home screen to give you a quick way in.\n\nFind what matters. Search the text, open any article, and keep reading where you left off. The app tracks which articles you have read and tells you when you have covered all 105.\n\nSave for later. Bookmark the articles you want to come back to and find them together in one place.\n\nCheck the dates. A dedicated screen covers the dates of application in Article 105, with a direct link to read the article in full. Every date listed there has now passed.\n\nBuilt for compliance teams, health professionals, researchers, developers, and anyone curious about how European health data rules work.",
+        "keywords": [
+          "legal",
+          "law",
+          "article",
+          "chapter",
+          "compliance",
+          "privacy",
+          "europe",
+          "EU",
+          "medical",
+          "bookmark",
+          "provisions",
+          "reader"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "EHDS Explorer",
+        "shortDescription": "Read, search and save the European Health Data Space Regulation by chapter.",
+        "fullDescription": "EHDS Explorer is a reader for the European Health Data Space Regulation. It turns a long legal text into something you can browse, search and revisit.\n\nBrowse by chapter\nThe regulation has 105 articles, grouped into chapters. Open a chapter to see its articles, or start from the key provisions on the home screen for a quick overview of the rules that matter most.\n\nSearch the text\nLooking for a specific topic or article? Use the search tab to locate the relevant provisions without scrolling through the whole document.\n\nSave articles for later\nBookmark the articles you want to return to. They are collected in a saved list, which makes it easy to build a personal reference set for your work or study.\n\nTrack your reading\nThe app keeps track of the articles you have read, so you can pick up where you stopped. When you finish, it lets you know that all 105 articles are read.\n\nCheck the application dates\nA dedicated dates screen summarizes the timeline from Article 105 and links to the full article. Every date of application it lists has already passed.\n\nWho it is for\nCompliance officers, legal teams, health professionals, researchers, software developers and curious citizens can all use this reader to understand how European rules on health data are laid out. Open it, pick a chapter and start reading."
+      }
+    }
   }
 }

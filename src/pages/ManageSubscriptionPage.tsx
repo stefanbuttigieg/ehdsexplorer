@@ -8,18 +8,15 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import Layout from "@/components/Layout";
-import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { format } from "date-fns";
 
 interface Subscription {
   id: string;
-  email: string;
   implementing_act_id: string | null;
   subscribe_all: boolean;
   verified: boolean;
   created_at: string;
-  unsubscribe_token: string;
   implementing_acts: { id: string; title: string } | null;
 }
 
@@ -42,42 +39,21 @@ const ManageSubscriptionPage = () => {
     }
 
     try {
-      // First, find the email associated with this token
-      const { data: tokenData, error: tokenError } = await supabase
-        .from("implementing_act_subscriptions")
-        .select("email")
-        .eq("unsubscribe_token", token)
-        .single();
+      const { data, error: listError } = await invokeService('handle-unsubscribe', {
+        body: { token, action: "list" },
+      });
 
-      if (tokenError || !tokenData) {
+      if (listError || !data?.success) {
         setError("This link is invalid or has expired.");
         setLoading(false);
         return;
       }
 
-      setEmail(tokenData.email);
-
-      // Then fetch all subscriptions for this email
-      const { data, error: fetchError } = await supabase
-        .from("implementing_act_subscriptions")
-        .select(`
-          id,
-          email,
-          implementing_act_id,
-          subscribe_all,
-          verified,
-          created_at,
-          unsubscribe_token,
-          implementing_acts (
-            id,
-            title
-          )
-        `)
-        .eq("email", tokenData.email)
-        .order("created_at", { ascending: false });
-
-      if (fetchError) throw fetchError;
-      setSubscriptions(data || []);
+      setEmail(data.email);
+      setSubscriptions((data.subscriptions ?? []).map((s: any) => ({
+        ...s,
+        implementing_acts: s.implementing_act_title ? { id: s.implementing_act_id, title: s.implementing_act_title } : null,
+      })));
     } catch (err) {
       setError("Something went wrong. Please try again later.");
     } finally {
@@ -95,17 +71,11 @@ const ManageSubscriptionPage = () => {
       const subscription = subscriptions.find(s => s.id === subscriptionId);
       if (!subscription) return;
 
-      // Send confirmation email first, while the subscription still proves ownership
-      await invokeService('send-unsubscribe-confirmation', {
-        body: { token: subscription.unsubscribe_token },
-      }).catch(() => {});
+      const { data, error } = await invokeService('handle-unsubscribe', {
+        body: { token, subscription_id: subscriptionId },
+      });
 
-      const { error } = await supabase
-        .from("implementing_act_subscriptions")
-        .delete()
-        .eq("unsubscribe_token", subscription.unsubscribe_token);
-
-      if (error) throw error;
+      if (error || !data?.success) throw error ?? new Error("Failed to unsubscribe");
 
       setSubscriptions(prev => prev.filter(s => s.id !== subscriptionId));
       toast({
@@ -126,21 +96,11 @@ const ManageSubscriptionPage = () => {
   const handleUnsubscribeAll = async () => {
     setDeletingId("all");
     try {
-      // Send confirmation email first, while a subscription still proves ownership
-      if (subscriptions[0]) {
-        await invokeService('send-unsubscribe-confirmation', {
-          body: { token: subscriptions[0].unsubscribe_token, unsubscribed_from: "all" },
-        }).catch(() => {});
-      }
+      const { data, error } = await invokeService('handle-unsubscribe', {
+        body: { token, all: true },
+      });
 
-      // Delete all subscriptions for this email
-      for (const subscription of subscriptions) {
-        await supabase
-          .from("implementing_act_subscriptions")
-          .delete()
-          .eq("unsubscribe_token", subscription.unsubscribe_token);
-      }
-
+      if (error || !data?.success) throw error ?? new Error("Failed to unsubscribe");
 
       setSubscriptions([]);
       toast({

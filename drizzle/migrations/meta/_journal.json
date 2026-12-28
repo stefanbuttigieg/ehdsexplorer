@@ -99,6 +99,13 @@
       "when": 1798486389472,
       "tag": "0013_auto_close_feedback_periods",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1798486816176,
+      "tag": "0014_feedback_close_alert_flag",
+      "breakpoints": true
     }
   ]
 }

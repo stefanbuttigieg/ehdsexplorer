@@ -1,4 +1,5 @@
 import { isScheduledCall } from '../_shared/auth-guard.ts';
+import { sendFeedbackClosedAlerts } from './close-alerts.ts';
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const corsHeaders = {
@@ -232,6 +233,7 @@ Deno.serve(async (req) => {
 
   const results: any[] = [];
   let closed: string[] = [];
+  let alerts: Record<string, unknown> | null = null;
   try {
     let acts: any[] = [];
     if (scheduled && !actId) {
@@ -241,6 +243,14 @@ Deno.serve(async (req) => {
       if (closeError) throw new Error(`Closing feedback periods failed: ${closeError.message}`);
       const dueIds: string[] = (due ?? []).map((d: any) => d.act_id);
       closed = (due ?? []).filter((d: any) => d.newly_closed).map((d: any) => d.act_id);
+      // Email subscribers once about every act that closed automatically (claimed first, so never twice).
+      const { data: toAnnounce } = await sb.from("implementing_acts").update({ feedback_close_alert_pending: false })
+        .eq("feedback_close_alert_pending", true).eq("status", "feedback-closed").select("id, title, feedback_deadline");
+      if (toAnnounce?.length) {
+        const { data: subscribers } = await sb.from("implementing_act_subscriptions")
+          .select("email, unsubscribe_token, implementing_act_id, subscribe_all, verified").eq("verified", true).limit(5000);
+        alerts = await sendFeedbackClosedAlerts(Deno.env.get("RESEND_API_KEY"), toAnnounce, subscribers ?? [], Deno.env.get("SITE_URL") || "https://ehdsexplorer.eu");
+      }
       const cols = "id, feedback_link, official_link, status";
       const dueActs = dueIds.length ? (await sb.from("implementing_acts").select(cols).in("id", dueIds)).data ?? [] : [];
       const openActs = (await sb.from("implementing_acts").select(cols).eq("status", "feedback")).data ?? [];
@@ -270,5 +280,5 @@ Deno.serve(async (req) => {
     // A single-act refresh must not postpone the nightly run.
     await sb.from("feedback_sync_lock").upsert({ id: "act-feedback", locked_until: new Date().toISOString(), ...(actId ? {} : { last_run_at: new Date().toISOString() }) });
   }
-  return json({ success: true, closed, results });
+  return json({ success: true, closed, alerts, results });
 });

@@ -3261,6 +3261,7 @@ export type Database = {
           deliverable_name: string | null
           description: string
           entry_into_force_date: string | null
+          feedback_close_alert_pending: boolean
           feedback_deadline: string | null
           feedback_link: string | null
           id: string
@@ -3284,6 +3285,7 @@ export type Database = {
           deliverable_name?: string | null
           description: string
           entry_into_force_date?: string | null
+          feedback_close_alert_pending?: boolean
           feedback_deadline?: string | null
           feedback_link?: string | null
           id: string
@@ -3306,6 +3308,7 @@ export type Database = {
           deliverable_name?: string | null
           description?: string
           entry_into_force_date?: string | null
+          feedback_close_alert_pending?: boolean
           feedback_deadline?: string | null
           feedback_link?: string | null
           id?: string

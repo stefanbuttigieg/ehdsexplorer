@@ -19,7 +19,7 @@ export default async (req: Request) => {
   }
 
   try {
-    const { token, action = "unsubscribe" } = await req.json();
+    const { token, action = "unsubscribe", subscription_id, all } = await req.json();
 
     // Validate token
     if (!isValidToken(token)) {
@@ -30,7 +30,7 @@ export default async (req: Request) => {
     }
 
     // Validate action
-    const validActions = ["unsubscribe", "get-details"];
+    const validActions = ["unsubscribe", "get-details", "list"];
     if (!validActions.includes(action)) {
       return new Response(
         JSON.stringify({ error: "Invalid action" }),
@@ -43,6 +43,79 @@ export default async (req: Request) => {
       process.env["SUPABASE_URL"] ?? "",
       process.env["SUPABASE_SERVICE_ROLE_KEY"] ?? ""
     );
+
+    if (action === "list" || subscription_id !== undefined || all === true) {
+      // Manage page: the token (sent only to the subscriber's inbox) proves ownership of the address.
+      const { data: owner } = await supabaseAdmin
+        .from("implementing_act_subscriptions")
+        .select("email")
+        .eq("unsubscribe_token", token)
+        .maybeSingle();
+      if (!owner) {
+        return new Response(
+          JSON.stringify({ error: "Subscription not found or already unsubscribed" }),
+          { status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+      const { data: rows, error: listError } = await supabaseAdmin
+        .from("implementing_act_subscriptions")
+        .select("id, implementing_act_id, subscribe_all, verified, created_at, implementing_acts(title)")
+        .eq("email", owner.email)
+        .order("created_at", { ascending: false });
+      if (listError) throw listError;
+      const mine = rows ?? [];
+
+      if (action === "list") {
+        return new Response(
+          JSON.stringify({
+            success: true,
+            email: owner.email,
+            subscriptions: mine.map((r) => ({
+              id: r.id, implementing_act_id: r.implementing_act_id, subscribe_all: r.subscribe_all,
+              verified: r.verified, created_at: r.created_at,
+              implementing_act_title: (r.implementing_acts as any)?.title ?? null,
+            })),
+          }),
+          { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+
+      const targets = all === true ? mine : mine.filter((r) => r.id === subscription_id);
+      if (!targets.length) {
+        return new Response(
+          JSON.stringify({ error: "Subscription not found or already unsubscribed" }),
+          { status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+      const { error: removeError } = await supabaseAdmin
+        .from("implementing_act_subscriptions")
+        .delete()
+        .eq("email", owner.email)
+        .in("id", targets.map((r) => r.id));
+      if (removeError) {
+        return new Response(
+          JSON.stringify({ error: "Failed to unsubscribe" }),
+          { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+      const only = targets[0]!;
+      try {
+        await sendUnsubscribeConfirmation(new Request(req.url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env["SUPABASE_SERVICE_ROLE_KEY"] ?? ""}` },
+          body: JSON.stringify({
+            email: owner.email,
+            unsubscribed_from: all === true || only.subscribe_all ? "all" : (only.implementing_acts as any)?.title || "an implementing act",
+          }),
+        }));
+      } catch (emailError) {
+        console.error("Failed to send unsubscribe confirmation email:", emailError);
+      }
+      return new Response(
+        JSON.stringify({ success: true, removed: targets.map((r) => r.id) }),
+        { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
 
     if (action === "get-details") {
       // Get subscription details for display before unsubscribe

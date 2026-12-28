@@ -59,7 +59,7 @@ export default async (req: Request) => {
       }
       const { data: rows, error: listError } = await supabaseAdmin
         .from("implementing_act_subscriptions")
-        .select("id, implementing_act_id, subscribe_all, verified, created_at, implementing_acts(title)")
+        .select("id, unsubscribe_token, implementing_act_id, subscribe_all, verified, created_at, implementing_acts(title)")
         .eq("email", owner.email)
         .order("created_at", { ascending: false });
       if (listError) throw listError;
@@ -112,7 +112,15 @@ export default async (req: Request) => {
         console.error("Failed to send unsubscribe confirmation email:", emailError);
       }
       return new Response(
-        JSON.stringify({ success: true, removed: targets.map((r) => r.id) }),
+        // If the alert this link belonged to was removed, hand back another of the same
+        // subscriber's links so the page keeps working for their remaining alerts.
+        JSON.stringify({
+          success: true,
+          removed: targets.map((r) => r.id),
+          ...(targets.some((r) => r.unsubscribe_token === token)
+            ? { next_token: mine.find((r) => !targets.includes(r))?.unsubscribe_token ?? null }
+            : {}),
+        }),
         { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }

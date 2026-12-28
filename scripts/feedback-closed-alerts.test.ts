@@ -96,6 +96,13 @@ describe('manage alerts page', () => {
 
   it('removes one alert, or all of them, and confirms by email to the owner', async () => {
     expect((await call({ token: mine, subscription_id: 'b' })).body).toEqual({ success: true, removed: ['b'] });
+    rows.push({ id: 'd', email: 'me@example.org', unsubscribe_token: '55555555-5555-4555-8555-555555555555', implementing_act_id: 'art-40', subscribe_all: false, verified: true, created_at: '2026-01-01', implementing_acts: { title: 'Labelling' } });
+    // removing the alert the link belongs to hands back a working link for the remaining alert
+    const moved = (await call({ token: mine, subscription_id: 'a' })).body;
+    expect(moved.next_token).toBe('55555555-5555-4555-8555-555555555555');
+    expect((await call({ token: moved.next_token, action: 'list' })).body.subscriptions.map((x: any) => x.id)).toEqual(['d']);
+    rows.unshift({ id: 'a', email: 'me@example.org', unsubscribe_token: mine, implementing_act_id: null, subscribe_all: true, verified: true, created_at: '2026-01-02', implementing_acts: null });
+    rows = rows.filter(r => r.id !== 'd');
     expect(rows.map(r => r.id)).toEqual(['a', 'c']);
     expect(mails[0].to).toEqual(['me@example.org']);
     expect((await call({ token: mine, all: true })).body.removed).toEqual(['a']);

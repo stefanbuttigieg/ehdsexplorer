@@ -22,7 +22,13 @@ interface Subscription {
 
 const ManageSubscriptionPage = () => {
   const [searchParams] = useSearchParams();
-  const token = searchParams.get("token");
+  const [token, setToken] = useState(searchParams.get("token"));
+  // Removing the alert this link belongs to gives a replacement link for the remaining alerts.
+  const adoptToken = (next?: string | null) => {
+    if (!next) return;
+    setToken(next);
+    window.history.replaceState(null, "", `${window.location.pathname}?token=${encodeURIComponent(next)}`);
+  };
   const { toast } = useToast();
   
   const [loading, setLoading] = useState(true);
@@ -77,6 +83,7 @@ const ManageSubscriptionPage = () => {
 
       if (error || !data?.success) throw error ?? new Error("Failed to unsubscribe");
 
+      adoptToken(data.next_token);
       setSubscriptions(prev => prev.filter(s => s.id !== subscriptionId));
       toast({
         title: "Unsubscribed",

@@ -92,6 +92,13 @@
       "when": 1796288876990,
       "tag": "0012_ia_figure_uploads",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1798486389472,
+      "tag": "0013_auto_close_feedback_periods",
+      "breakpoints": true
     }
   ]
 }

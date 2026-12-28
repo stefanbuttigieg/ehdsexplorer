@@ -5710,7 +5710,10 @@ export type Database = {
     Functions: {
       close_expired_feedback_periods: {
         Args: Record<PropertyKey, never>
-        Returns: number
+        Returns: {
+          act_id: string
+          newly_closed: boolean
+        }[]
       }
       consume_mfa_email_challenge: {
         Args: {
@@ -5721,6 +5724,7 @@ export type Database = {
         }
         Returns: string
       }
+      feedback_period_end: { Args: { deadline: string }; Returns: string }
       has_permission: {
         Args: { _action: string; _content_type: string; _user_id: string }
         Returns: boolean

@@ -223,19 +223,35 @@ Deno.serve(async (req) => {
   if (!scheduled && !isAdmin) return json({ error: "Forbidden" }, 403);
 
   // Single-flight lock; scheduled runs at most once per 20h
-  const { data: lock } = await sb.from("feedback_sync_lock").select("*").eq("id", "act-feedback").single();
+  const { data: lock } = await sb.from("feedback_sync_lock").select("*").eq("id", "act-feedback").maybeSingle();
   const now = Date.now();
   if (lock && new Date(lock.locked_until).getTime() > now) return json({ error: "A sync is already running, try again shortly." }, 409);
   if (scheduled && lock?.last_run_at && now - new Date(lock.last_run_at).getTime() < 20 * 3600_000) return json({ skipped: "ran recently" });
   if (scheduled && lock?.paused_reason) return json({ skipped: `paused: ${lock.paused_reason}` });
-  await sb.from("feedback_sync_lock").update({ locked_until: new Date(now + 10 * 60_000).toISOString(), ...(isAdmin ? { paused_reason: null } : {}) }).eq("id", "act-feedback");
+  await sb.from("feedback_sync_lock").upsert({ id: "act-feedback", locked_until: new Date(now + 10 * 60_000).toISOString(), ...(isAdmin ? { paused_reason: null } : {}) });
 
   const results: any[] = [];
+  let closed: string[] = [];
   try {
-    let q = sb.from("implementing_acts").select("id, feedback_link, official_link, status");
-    q = actId ? q.eq("id", actId) : q.or("feedback_link.ilike.%initiatives/%,official_link.ilike.%initiatives/%");
-    const { data: acts } = await q;
-    for (const act of acts ?? []) {
+    let acts: any[] = [];
+    if (scheduled && !actId) {
+      // Nightly run: close feedback periods whose deadline has passed, then refresh
+      // those acts first, followed by the acts still open for feedback.
+      const { data: due, error: closeError } = await sb.rpc("close_expired_feedback_periods");
+      if (closeError) throw new Error(`Closing feedback periods failed: ${closeError.message}`);
+      const dueIds: string[] = (due ?? []).map((d: any) => d.act_id);
+      closed = (due ?? []).filter((d: any) => d.newly_closed).map((d: any) => d.act_id);
+      const cols = "id, feedback_link, official_link, status";
+      const dueActs = dueIds.length ? (await sb.from("implementing_acts").select(cols).in("id", dueIds)).data ?? [] : [];
+      const openActs = (await sb.from("implementing_acts").select(cols).eq("status", "feedback")).data ?? [];
+      dueActs.sort((x: any, y: any) => dueIds.indexOf(x.id) - dueIds.indexOf(y.id));
+      acts = [...dueActs, ...openActs.filter((o: any) => !dueIds.includes(o.id))];
+    } else {
+      let q = sb.from("implementing_acts").select("id, feedback_link, official_link, status");
+      q = actId ? q.eq("id", actId) : q.or("feedback_link.ilike.%initiatives/%,official_link.ilike.%initiatives/%");
+      acts = (await q).data ?? [];
+    }
+    for (const act of acts) {
       try {
         results.push(await processAct(sb, apiKey, act));
       } catch (e) {
@@ -248,8 +264,11 @@ Deno.serve(async (req) => {
         }
       }
     }
+  } catch (e) {
+    return json({ error: e instanceof Error ? e.message : String(e) }, 500);
   } finally {
-    await sb.from("feedback_sync_lock").update({ locked_until: new Date().toISOString(), last_run_at: new Date().toISOString() }).eq("id", "act-feedback");
+    // A single-act refresh must not postpone the nightly run.
+    await sb.from("feedback_sync_lock").upsert({ id: "act-feedback", locked_until: new Date().toISOString(), ...(actId ? {} : { last_run_at: new Date().toISOString() }) });
   }
-  return json({ success: true, results });
+  return json({ success: true, closed, results });
 });
